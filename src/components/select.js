@@ -2,6 +2,7 @@ import {escape as e} from '../utils/format.js';
 import {icon} from './icons.js';
 import {socialLogo} from './social.js';
 import {filterValues} from '../data/metrics.js';
+import {scaledPixels} from '../utils/layout.js';
 
 export function selectField({id,label,options,value='',filter='',networks=false,cls='',multiple=false}) {
   if(multiple)return multiSelect({id,label,options,value,filter,networks,cls});
@@ -44,9 +45,10 @@ function open(control,last=false) {
   document.querySelectorAll('.select-control.is-open').forEach(other=>{if(other!==control)close(other);});
   control.classList.add('is-open');
   const popup=control.querySelector('.select-popup'),bounds=control.getBoundingClientRect();
-  const below=window.innerHeight-bounds.bottom-16,above=below<240&&bounds.top>below;
+  const gap=scaledPixels(16);
+  const below=window.innerHeight-bounds.bottom-gap,above=below<scaledPixels(240)&&bounds.top>below;
   popup.classList.toggle('opens-above',above);
-  popup.style.maxHeight=Math.max(120,Math.min(340,(above?bounds.top:below)-16))+'px';
+  popup.style.maxHeight=Math.max(scaledPixels(120),Math.min(scaledPixels(340),(above?bounds.top:below)-gap))+'px';
   popup.hidden=false;
   control.querySelector('[data-select-trigger]').setAttribute('aria-expanded','true');
   const options=selectable(control);

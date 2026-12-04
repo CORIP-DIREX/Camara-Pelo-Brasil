@@ -11,7 +11,7 @@ import {initMaps} from './charts/brazil-map.js';
 import {dateRange,escape as e,csvValue,number as n} from './utils/format.js';
 const state={filters:{...EMPTY_FILTERS},page:1,order:'date',mapUf:''};
 const newsState={search:'',network:[],order:'newest'};
-let filtersExpanded=!window.matchMedia('(max-width:780px)').matches;
+let filtersExpanded=!window.matchMedia('(max-width:53.625em)').matches;
 let data;
 let feedbackTimer;
 initSelects();

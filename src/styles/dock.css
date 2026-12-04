@@ -1,49 +1,49 @@
 @layer components {
-  html{scroll-padding-top:calc(var(--dock-height,80px) + 32px)}
-  .dashboard-dock{position:sticky;top:14px;z-index:50;display:flex;flex-direction:column;border:1px solid #c8dedd;border-radius:18px;background:#f6fbf9;box-shadow:0 8px 28px #153e4712;isolation:isolate}
+  html{scroll-padding-top:calc(var(--dock-height,5rem) + 2rem)}
+  .dashboard-dock{position:sticky;top:0.875rem;z-index:50;display:flex;flex-direction:column;border:0.0625rem solid #c8dedd;border-radius:1.125rem;background:#f6fbf9;box-shadow:0 0.5rem 1.75rem #153e4712;isolation:isolate}
   .dock-navigation.navigation{border:0;background:transparent;border-radius:0}
-  .dock-toolbar.navigation-inner{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:none;padding:8px 18px;min-height:62px}
-  .dock-navigation [role=tablist]{display:flex;gap:6px;width:auto}
-  .dock-navigation [role=tab]{display:flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border:1px solid transparent;border-radius:10px;font-size:.875rem;color:#587471}
+  .dock-toolbar.navigation-inner{display:flex;justify-content:space-between;align-items:center;gap:0.875rem;max-width:none;padding:0.5rem 1.125rem;min-height:3.875rem}
+  .dock-navigation [role=tablist]{display:flex;gap:0.375rem;width:auto}
+  .dock-navigation [role=tab]{display:flex;align-items:center;gap:0.5rem;min-height:2.625rem;padding:0.5625rem 1rem;border:0.0625rem solid transparent;border-radius:0.625rem;font-size:.875rem;color:#587471}
   .dock-navigation [role=tab][aria-selected=true]{background:#e0f2e9;border-color:#bddccc;color:#076449}
   .dock-navigation [role=tab]::after{display:none}
-  .dock-navigation [role=tab] svg{width:18px;height:18px}
-  .dock-toggle{display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid #cbdfd8;border-radius:10px;font-size:.8125rem;color:#35665a;background:#fff}
-  .dock-toggle>.icon{width:17px;height:17px}.dock-chevron{transition:transform .18s}.dock-toggle[aria-expanded=true] .dock-chevron{transform:rotate(180deg)}
-  .dock-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding-inline:5px;background:#08775b;color:white;border-radius:20px;font-size:.6875rem;font-weight:700}
-  #dock-filters{border-top:1px solid #d9e8e2;min-width:0}
-  .dock-filter-content{position:relative;min-width:0;padding:15px 18px 17px}
-  .dashboard-dock .filter-heading{margin-bottom:12px}.dashboard-dock .filter-help{max-width:none}
-  .dashboard-dock .active-filters{max-height:82px;overflow-y:auto;margin-top:12px;padding-top:12px;scrollbar-width:thin}
-  .dashboard-dock .news-controls{border:0;border-radius:0 0 18px 18px;background:transparent;padding:15px 18px 17px}
-  .news-intro{padding-top:30px}
-  .select-help{padding:7px 8px 10px;color:#688078;font-size:.75rem;font-weight:400}
-  .select-checkbox{display:flex;align-items:center;gap:10px;min-height:44px;border-radius:8px;padding:8px;cursor:pointer;font-size:.875rem;font-weight:400;color:#31594f}
+  .dock-navigation [role=tab] svg{width:1.125rem;height:1.125rem}
+  .dock-toggle{display:flex;align-items:center;gap:0.4375rem;min-height:2.625rem;padding:0.5rem 0.6875rem;border:0.0625rem solid #cbdfd8;border-radius:0.625rem;font-size:.8125rem;color:#35665a;background:#fff}
+  .dock-toggle>.icon{width:1.0625rem;height:1.0625rem}.dock-chevron{transition:transform .18s}.dock-toggle[aria-expanded=true] .dock-chevron{transform:rotate(180deg)}
+  .dock-count{display:inline-grid;place-items:center;min-width:1.3125rem;height:1.3125rem;padding-inline:0.3125rem;background:#08775b;color:white;border-radius:1.25rem;font-size:.6875rem;font-weight:700}
+  #dock-filters{border-top:0.0625rem solid #d9e8e2;min-width:0}
+  .dock-filter-content{position:relative;min-width:0;padding:0.9375rem 1.125rem 1.0625rem}
+  .dashboard-dock .filter-heading{margin-bottom:0.75rem}.dashboard-dock .filter-help{max-width:none}
+  .dashboard-dock .active-filters{max-height:5.125rem;overflow-y:auto;margin-top:0.75rem;padding-top:0.75rem;scrollbar-width:thin}
+  .dashboard-dock .news-controls{border:0;border-radius:0 0 1.125rem 1.125rem;background:transparent;padding:0.9375rem 1.125rem 1.0625rem}
+  .news-intro{padding-top:1.875rem}
+  .select-help{padding:0.4375rem 0.5rem 0.625rem;color:#688078;font-size:.75rem;font-weight:400}
+  .select-checkbox{display:flex;align-items:center;gap:0.625rem;min-height:2.75rem;border-radius:0.5rem;padding:0.5rem;cursor:pointer;font-size:.875rem;font-weight:400;color:#31594f}
   .select-checkbox:has(input:checked){background:#e6f5ee;font-weight:600;color:#00664f}
-  .select-checkbox:hover{background:#eef7f3}.select-checkbox:focus-within{box-shadow:inset 0 0 0 2px #00856c}
-  .select-checkbox input{appearance:auto;accent-color:#08775b;flex:0 0 17px;width:17px;height:17px;min-height:0;padding:0;margin:0;border-radius:4px}
+  .select-checkbox:hover{background:#eef7f3}.select-checkbox:focus-within{box-shadow:inset 0 0 0 0.125rem #00856c}
+  .select-checkbox input{appearance:auto;accent-color:#08775b;flex:0 0 1.0625rem;width:1.0625rem;height:1.0625rem;min-height:0;padding:0;margin:0;border-radius:0.25rem}
   .select-checkbox input:focus-visible{outline:none}
   .select-checkbox .select-option-label>span:last-child{white-space:normal}
-  .multi-select .select-popup{padding:6px 6px 0;max-width:min(350px,calc(100vw - 36px));width:max(100%,240px)}
-  .select-footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 5px;margin-top:5px;border-top:1px solid #dce9e2;background:#fff}
-  .select-footer button{min-height:34px;padding:6px 10px;border-radius:7px;font-size:.75rem;font-weight:600;color:#547569}
-  .select-footer [data-select-done]{display:flex;align-items:center;gap:5px;color:white;background:#08775b}.select-footer .icon{width:14px;height:14px}
-  .map-guide-panel .map-legend{grid-template-columns:minmax(160px,1fr) 1fr;gap:18px}
+  .multi-select .select-popup{padding:0.375rem 0.375rem 0;max-width:min(21.875rem,calc(100vw - 2.25rem));width:max(100%,15rem)}
+  .select-footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.5625rem 0.3125rem;margin-top:0.3125rem;border-top:0.0625rem solid #dce9e2;background:#fff}
+  .select-footer button{min-height:2.125rem;padding:0.375rem 0.625rem;border-radius:0.4375rem;font-size:.75rem;font-weight:600;color:#547569}
+  .select-footer [data-select-done]{display:flex;align-items:center;gap:0.3125rem;color:white;background:#08775b}.select-footer .icon{width:0.875rem;height:0.875rem}
+  .map-guide-panel .map-legend{grid-template-columns:minmax(10rem,1fr) 1fr;gap:1.125rem}
 }
 @layer responsive {
-  @media(max-width:780px){
-    .dashboard-dock{top:8px;border-radius:15px}.dock-toolbar.navigation-inner{padding:8px 10px;gap:8px;min-height:60px}
-    .dock-navigation [role=tab]{min-height:42px;padding:9px 11px;gap:6px}.dock-navigation [role=tablist]{width:auto;gap:3px}
-    .dock-filter-content,.dashboard-dock .news-controls{padding:13px 14px 15px}.dashboard-dock .filter-help{max-width:none;text-align:left}
-    .dashboard-dock .active-filters{max-height:66px}.dashboard-dock .filter-heading{display:block}.dashboard-dock .filter-help{display:block;margin-top:4px}
+  @media(max-width:53.625em){
+    .dashboard-dock{top:0.5rem;border-radius:0.9375rem}.dock-toolbar.navigation-inner{padding:0.5rem 0.625rem;gap:0.5rem;min-height:3.75rem}
+    .dock-navigation [role=tab]{min-height:2.625rem;padding:0.5625rem 0.6875rem;gap:0.375rem}.dock-navigation [role=tablist]{width:auto;gap:0.1875rem}
+    .dock-filter-content,.dashboard-dock .news-controls{padding:0.8125rem 0.875rem 0.9375rem}.dashboard-dock .filter-help{max-width:none;text-align:left}
+    .dashboard-dock .active-filters{max-height:4.125rem}.dashboard-dock .filter-heading{display:block}.dashboard-dock .filter-help{display:block;margin-top:0.25rem}
   }
-  @media(max-width:540px){
-    .dock-navigation [role=tab]{padding:9px 8px;font-size:.8125rem}.dock-navigation [role=tab] svg{width:16px;height:16px}
-    .dock-toggle{padding:8px;gap:5px;font-size:.75rem}.dock-toggle>.icon:first-child{display:none}.dock-toggle>.dock-chevron{width:14px}
-    .multi-select .select-popup{width:max(100%,220px)}
+  @media(max-width:37.125em){
+    .dock-navigation [role=tab]{padding:0.5625rem 0.5rem;font-size:.8125rem}.dock-navigation [role=tab] svg{width:1rem;height:1rem}
+    .dock-toggle{padding:0.5rem;gap:0.3125rem;font-size:.75rem}.dock-toggle>.icon:first-child{display:none}.dock-toggle>.dock-chevron{width:0.875rem}
+    .multi-select .select-popup{width:max(100%,13.75rem)}
     .select-control[data-select="filter-proposal"] .select-popup,.select-control[data-select="news-network"] .select-popup{left:auto;right:0}
-    .select-checkbox{font-size:.8125rem;padding:8px 6px;gap:8px}.select-checkbox .social-logo{width:25px;height:25px;flex-basis:25px;padding:4px}
-    .map-guide-panel .map-legend{grid-template-columns:1fr;gap:13px}
+    .select-checkbox{font-size:.8125rem;padding:0.5rem 0.375rem;gap:0.5rem}.select-checkbox .social-logo{width:1.5625rem;height:1.5625rem;flex-basis:1.5625rem;padding:0.25rem}
+    .map-guide-panel .map-legend{grid-template-columns:1fr;gap:0.8125rem}
   }
   @media print{.dashboard-dock{display:none!important}html{scroll-padding-top:0}}
 }

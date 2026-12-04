@@ -1,6 +1,7 @@
 import {brazilStates,mapViewBox} from '../data/brazil-states.js';
 import {byState} from '../data/metrics.js';
 import {escape as e,number as n} from '../utils/format.js';
+import {scaledPixels} from '../utils/layout.js';
 
 export const engagementColors=['#d5eae3','#a4cdbc','#6eaf92','#368160','#075438'];
 export function stateFill(item,max) {
@@ -54,11 +55,12 @@ function show(root,state,event,tooltip=true) {
 function position(root,state,event) {
   const frame=root.querySelector('.map-canvas').getBoundingClientRect(),popup=root.querySelector('.map-tooltip'),rect=state.getBoundingClientRect();
   const x=event?.clientX||rect.left+rect.width/2,y=event?.clientY||rect.top+rect.height/2;
-  let left=x-frame.left+16,top=y-frame.top+16;
-  if(left+popup.offsetWidth>frame.width-8)left=x-frame.left-popup.offsetWidth-16;
-  if(top+popup.offsetHeight>frame.height-8)top=y-frame.top-popup.offsetHeight-16;
-  popup.style.left=Math.max(8,Math.min(frame.width-popup.offsetWidth-8,left))+'px';
-  popup.style.top=Math.max(8,Math.min(frame.height-popup.offsetHeight-8,top))+'px';
+  const gap=scaledPixels(16),edge=scaledPixels(8);
+  let left=x-frame.left+gap,top=y-frame.top+gap;
+  if(left+popup.offsetWidth>frame.width-edge)left=x-frame.left-popup.offsetWidth-gap;
+  if(top+popup.offsetHeight>frame.height-edge)top=y-frame.top-popup.offsetHeight-gap;
+  popup.style.left=Math.max(edge,Math.min(frame.width-popup.offsetWidth-edge,left))+'px';
+  popup.style.top=Math.max(edge,Math.min(frame.height-popup.offsetHeight-edge,top))+'px';
 }
 function restore(root) {
   const state=root.querySelector(`[data-map-uf="${root.dataset.pinned||''}"]`)||(root.contains(document.activeElement)?document.activeElement.closest('.map-state'):null);
