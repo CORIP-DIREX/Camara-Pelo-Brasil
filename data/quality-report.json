@@ -1,194 +1,290 @@
 {
-  "records": 127,
+  "records": 210,
   "metrics": {
     "views": {
-      "total": 145320,
-      "known": 119,
-      "missing": 8,
-      "outlierThreshold": 2696.5,
+      "total": 278535,
+      "known": 200,
+      "missing": 10,
+      "outlierThreshold": 3190.5,
       "outlierRows": [
         5,
-        37,
-        42,
-        55,
-        66,
-        74,
-        91,
-        93,
-        97,
-        103,
-        127
-      ]
-    },
-    "likes": {
-      "total": 1069,
-      "known": 87,
-      "missing": 40,
-      "outlierThreshold": 24.75,
-      "outlierRows": [
-        2,
-        5,
-        37,
-        42,
-        55,
-        66,
-        74,
-        75,
-        77,
-        93,
-        97,
-        103,
-        127
-      ]
-    },
-    "comments": {
-      "total": 634,
-      "known": 87,
-      "missing": 40,
-      "outlierThreshold": 5.0,
-      "outlierRows": [
-        5,
-        25,
-        42,
-        55,
-        57,
-        66,
-        74,
-        83,
-        90,
-        93,
-        97,
-        100,
-        103,
-        124,
-        127,
-        128
-      ]
-    },
-    "shares": {
-      "total": 267,
-      "known": 127,
-      "missing": 0,
-      "outlierThreshold": 5.0,
-      "outlierRows": [
-        2,
-        4,
-        14,
-        37,
+        20,
+        21,
+        22,
+        51,
         53,
+        54,
         55,
         56,
         57,
-        66,
-        74,
         75,
-        76,
-        91,
-        93,
-        127
+        116,
+        119,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        196,
+        211
+      ]
+    },
+    "likes": {
+      "total": 2995,
+      "known": 143,
+      "missing": 67,
+      "outlierThreshold": 44.75,
+      "outlierRows": [
+        5,
+        20,
+        21,
+        22,
+        38,
+        53,
+        54,
+        55,
+        56,
+        57,
+        105,
+        107,
+        108,
+        109,
+        116,
+        118,
+        119,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        196,
+        211
+      ]
+    },
+    "comments": {
+      "total": 1335,
+      "known": 143,
+      "missing": 67,
+      "outlierThreshold": 12.5,
+      "outlierRows": [
+        5,
+        20,
+        21,
+        22,
+        42,
+        43,
+        44,
+        53,
+        54,
+        55,
+        56,
+        57,
+        109,
+        116,
+        118,
+        119,
+        131,
+        133,
+        134,
+        135,
+        211
+      ]
+    },
+    "shares": {
+      "total": 963,
+      "known": 210,
+      "missing": 0,
+      "outlierThreshold": 7.5,
+      "outlierRows": [
+        5,
+        12,
+        13,
+        18,
+        19,
+        21,
+        38,
+        48,
+        55,
+        56,
+        75,
+        105,
+        107,
+        109,
+        116,
+        118,
+        119,
+        129,
+        132,
+        133,
+        136,
+        143,
+        179,
+        186,
+        192,
+        194,
+        195,
+        199,
+        211
       ]
     }
   },
-  "missingProposal": 23,
-  "invalidLinks": 42,
-  "withoutPlace": 27,
+  "missingProposal": 55,
+  "invalidLinks": 69,
+  "withoutPlace": 62,
   "networks": {
-    "YouTube": 19,
-    "Instagram": 52,
-    "Facebook": 19,
-    "X": 15,
-    "Threads": 14,
-    "Bluesky": 8
+    "Facebook": 32,
+    "Instagram": 86,
+    "X": 12,
+    "YouTube": 59,
+    "Threads": 11,
+    "Bluesky": 10
   },
-  "completeInteractions": 87,
+  "completeInteractions": 143,
   "proposalTextMismatches": [
     {
-      "row": 4,
+      "row": 18,
+      "column": "Múltiplos",
+      "text": [
+        "PL 5405/2025",
+        "PL 6583/2013",
+        "PL 94/2026"
+      ]
+    },
+    {
+      "row": 22,
+      "column": "Múltiplos",
+      "text": [
+        "PL 5405/2025",
+        "PL 6583/2013",
+        "PL 94/2026"
+      ]
+    },
+    {
+      "row": 125,
+      "column": "PLP 108/2021",
+      "text": [
+        "PLP 108/202"
+      ]
+    },
+    {
+      "row": 148,
+      "column": "PLP 108/2021",
+      "text": [
+        "PL 108/2021"
+      ]
+    },
+    {
+      "row": 195,
       "column": "PLP 108/2021",
       "text": [
         "PLP 10/2021"
       ]
-    },
-    {
-      "row": 70,
-      "column": "PLP 108/2021",
-      "text": [
-        "PLP 108/202"
-      ]
-    },
-    {
-      "row": 71,
-      "column": "PLP 108/2021",
-      "text": [
-        "PLP 108/202"
-      ]
-    },
-    {
-      "row": 72,
-      "column": "PLP 108/2021",
-      "text": [
-        "PLP 108/202"
-      ]
     }
   ],
-  "newsInBase": 6,
+  "newsInBase": 0,
   "ignoredBlankRows": {
     "Base": [],
     "Notícia Programa": []
   },
   "newsQuality": {
-    "records": 6,
+    "records": 60,
     "metrics": {
       "views": {
-        "total": 8007,
-        "known": 6,
-        "missing": 0,
-        "outlierThreshold": 1458.125,
+        "total": 66864,
+        "known": 53,
+        "missing": 7,
+        "outlierThreshold": 2723.0,
         "outlierRows": [
-          5
+          2,
+          22,
+          38,
+          61
         ]
       },
       "likes": {
-        "total": 100,
-        "known": 5,
-        "missing": 1,
-        "outlierThreshold": 92.5,
-        "outlierRows": []
+        "total": 1383,
+        "known": 60,
+        "missing": 0,
+        "outlierThreshold": 26.25,
+        "outlierRows": [
+          2,
+          6,
+          17,
+          18,
+          19,
+          22,
+          36,
+          38,
+          39,
+          51,
+          61
+        ]
       },
       "comments": {
-        "total": 11,
-        "known": 5,
-        "missing": 1,
-        "outlierThreshold": 2.5,
+        "total": 566,
+        "known": 60,
+        "missing": 0,
+        "outlierThreshold": 5.0,
         "outlierRows": [
-          5
+          2,
+          21,
+          22,
+          36,
+          38,
+          39,
+          51,
+          60,
+          61
         ]
       },
       "shares": {
-        "total": 30,
-        "known": 6,
+        "total": 239,
+        "known": 60,
         "missing": 0,
-        "outlierThreshold": 17.5,
+        "outlierThreshold": 3.125,
         "outlierRows": [
-          2
+          2,
+          6,
+          8,
+          17,
+          18,
+          19,
+          20,
+          22,
+          36,
+          38,
+          51,
+          61
         ]
       }
     },
-    "missingProposal": 2,
-    "invalidLinks": 1,
-    "withoutPlace": 1,
+    "missingProposal": 17,
+    "invalidLinks": 0,
+    "withoutPlace": 25,
     "networks": {
-      "YouTube": 3,
+      "Facebook": 8,
+      "X": 13,
+      "YouTube": 17,
+      "Threads": 13,
       "Instagram": 2,
-      "Facebook": 1
+      "Bluesky": 7
     },
-    "completeInteractions": 5,
+    "completeInteractions": 60,
     "proposalTextMismatches": [
       {
-        "row": 4,
+        "row": 43,
         "column": "PLP 108/2021",
         "text": [
-          "PLP 10/2021"
+          "PLP 108/202"
+        ]
+      },
+      {
+        "row": 50,
+        "column": "PLP 108/2021",
+        "text": [
+          "PLP 108/202"
         ]
       }
     ]

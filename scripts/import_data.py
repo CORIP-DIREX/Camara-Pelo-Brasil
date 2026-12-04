@@ -4,6 +4,7 @@ from datetime import datetime, date, timezone
 from collections import Counter
 from urllib.parse import urlparse
 import argparse
+from io import BytesIO
 import hashlib
 import json
 import math
@@ -15,6 +16,19 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[1]
 HEADERS = ['Data', 'Rede', 'Rede Local Post', 'Post - Descrição', 'Post - Link', 'Proposta', 'Visualização', 'Curtida', 'Comentário', 'Compartilhamento']
 METRICS = dict(zip(HEADERS[6:], ['views', 'likes', 'comments', 'shares']))
+
+def resolve_source(config, override=None, root=ROOT):
+    chosen = override
+    if chosen is None:
+        local_file = root/'data/config/source.local.json'
+        if local_file.exists():
+            local = json.loads(local_file.read_text(encoding='utf-8'))
+            chosen = local.get('workbook')
+            if not isinstance(chosen, str) or not chosen.strip():
+                raise ValueError('source.local.json: informe o caminho do arquivo em workbook.')
+    chosen = config['workbook'] if chosen is None else chosen
+    source = Path(chosen).expanduser()
+    return (source if source.is_absolute() else root/source).resolve()
 
 def fold(value):
     return ''.join(c for c in unicodedata.normalize('NFD', value.casefold()) if unicodedata.category(c) != 'Mn')
@@ -126,9 +140,10 @@ def main():
     parser.add_argument('--source', help='Caminho alternativo do XLSX')
     args = parser.parse_args()
     config = json.loads((ROOT/'data/config/source.json').read_text(encoding='utf-8'))
-    source = Path(args.source).resolve() if args.source else ROOT/config['workbook']
+    source = resolve_source(config, args.source, ROOT)
     dictionary = json.loads((ROOT/config['places']).read_text(encoding='utf-8'))
-    workbook = openpyxl.load_workbook(source, data_only=False)
+    source_bytes = source.read_bytes()
+    workbook = openpyxl.load_workbook(BytesIO(source_bytes), data_only=False)
     records, blanks = read_sheet(workbook, config['analyticsSheet'], dictionary)
     news_records, news_blanks = read_sheet(workbook, config['newsSheet'], dictionary)
     if not records:
@@ -145,7 +160,14 @@ def main():
     report['ignoredBlankRows'] = {config['analyticsSheet']:blanks, config['newsSheet']:news_blanks}
     report['newsQuality'] = quality(news_records)
     dates = sorted(r['date'] for r in records)
-    data = {'schemaVersion':1, 'meta':{'sourceFile':source.name,'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'importedAt':datetime.now(timezone.utc).isoformat(),'dateStart':dates[0],'dateEnd':dates[-1],'metricCollectionDate':None}, 'quality':report, 'records':records, 'news':news}
+    data = {'schemaVersion':1, 'meta':{'sourceFile':source.name,'sourceSha256':hashlib.sha256(source_bytes).hexdigest(),'importedAt':datetime.now(timezone.utc).isoformat(),'dateStart':dates[0],'dateEnd':dates[-1],'metricCollectionDate':None}, 'quality':report, 'records':records, 'news':news}
+    # Preserva os mesmos bytes usados na importação, sem escrever na fonte externa.
+    snapshot = (ROOT/config['workbook']).resolve()
+    if source != snapshot and snapshot.is_relative_to(ROOT):
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        snapshot_temp = snapshot.with_suffix(snapshot.suffix+'.tmp')
+        snapshot_temp.write_bytes(source_bytes)
+        snapshot_temp.replace(snapshot)
     output = ROOT/config['output']
     output.parent.mkdir(parents=True,exist_ok=True)
     temporary = output.with_suffix('.tmp')

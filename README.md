@@ -88,6 +88,12 @@ Fluxo: **XLSX original → transformação Python → JSON validado → métrica
 
 ## Atualizar a planilha
 
+Para usar uma planilha de outra pasta do computador ou de uma unidade de rede, copie `data/config/source.local.example.json` para `data/config/source.local.json` e preencha `workbook` com o caminho completo. Essa configuração é local e não é enviada ao GitHub. Opcionalmente, informe `python` nesse arquivo para escolher um executável; a variável `PYTHON` tem prioridade.
+
+Com a fonte local configurada, `npm run data:update` lê esse arquivo, valida as abas e colunas e atualiza os dados do painel. Após a validação, mantém uma cópia idêntica da planilha em `data/source/Camara_Pelo_Brasil.xlsx` para conferência e reprodução da versão publicada. O arquivo externo é apenas lido. Se o caminho estiver indisponível ou a planilha for inválida, a importação falha sem usar silenciosamente a base antiga. Para uma importação pontual, `npm run data:update -- --source "C:\Dados\Outra_base.xlsx"` tem prioridade sobre a configuração local.
+
+Depois da importação, execute as verificações e publique os arquivos atualizados no repositório. O GitHub Pages recebe os dados importados; não acessa diretamente a unidade de rede do computador.
+
 Instale Python 3.10+ e, uma única vez, a dependência de importação:
 
 ```sh

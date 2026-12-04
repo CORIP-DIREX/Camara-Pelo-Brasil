@@ -26,6 +26,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -33,6 +37,9 @@ jobs:
       - name: Build dashboard
         run: |
           npm ci
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -p test_importer.py
+          python scripts/verify_data.py
           npm test
           npm run build
       - name: Upload Pages artifact
