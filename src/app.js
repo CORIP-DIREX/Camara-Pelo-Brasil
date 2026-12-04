@@ -5,12 +5,14 @@ import {renderDashboard} from './pages/dashboard.js';
 import {newsControls,renderNews} from './pages/news.js';
 import {showPost,showMethodology,showSummary} from './components/modal.js';
 import {initSelects,closeSelects} from './components/select.js';
+import {initMaps} from './charts/brazil-map.js';
 import {dateRange,escape as e,csvValue,number as n} from './utils/format.js';
 const state={filters:{...EMPTY_FILTERS},page:1,order:'date'};
 const newsState={search:'',network:'',order:'newest'};
 let data;
 let feedbackTimer;
 initSelects();
+initMaps();
 const analytics=document.querySelector('#analytics-panel'),news=document.querySelector('#news-panel');
 function renderAnalytics(restoreId) {
   analytics.innerHTML=renderDashboard(data,state);

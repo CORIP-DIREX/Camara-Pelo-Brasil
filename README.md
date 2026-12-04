@@ -4,6 +4,12 @@ Projeto completo para abrir no VS Code. Contém exatamente duas abas principais:
 
 O painel descreve **publicações nas redes sociais**, que são a unidade de análise disponível. Não estima pessoas únicas, eventos realizados ou municípios atendidos. As cidades são identificadas como **menções explícitas nos textos**. A metodologia também pode ser consultada dentro da interface.
 
+## Mapa de engajamento por UF
+
+O mapa usa a malha das 27 UFs do IBGE e acompanha os filtros do painel. Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou toque em um estado para consultar postagens e engajamento; pelo teclado, use Tab para entrar no mapa e as setas para navegar.
+
+As UFs vêm das cidades reconhecidas nos textos. Uma postagem conta uma vez em cada UF citada, mesmo quando menciona várias cidades do mesmo estado. Postagens sem cidade identificada ficam fora do mapa. Estados sem postagens, métricas ausentes e engajamento zero têm tratamentos distintos. A fonte geográfica e a geração do SVG estão em [data/geography/README.md](data/geography/README.md).
+
 ## Executar no VS Code
 
 Requisito para visualizar: **Node.js 22 ou superior**, com npm, e um navegador atualizado. Abra esta pasta (`dashboard`) no VS Code e use o terminal integrado:

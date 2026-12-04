@@ -1,0 +1,83 @@
+import {brazilStates,mapViewBox} from '../data/brazil-states.js';
+import {byState} from '../data/metrics.js';
+import {escape as e,number as n} from '../utils/format.js';
+
+export const engagementColors=['#d5eae3','#a4cdbc','#6eaf92','#368160','#075438'];
+export function stateFill(item,max) {
+  if(!item?.count)return '#e8eef0';
+  if(item.engagement===null)return 'url(#map-missing-metrics)';
+  return engagementColors[max>0?Math.min(4,Math.floor(item.engagement/max*5)):0];
+}
+const offsets={DF:[35,-13],ES:[30,-1],RJ:[23,18],SE:[38,13],AL:[45,1],PB:[40,0],RN:[30,-12],PE:[20,13]};
+function details(state,item,compact=false) {
+  const engagement=item.count ? n(item.engagement) : '—';
+  return `<div class="map-detail-heading"><span class="map-uf">${state.uf}</span><strong>${e(state.name)}</strong></div><dl class="map-detail-values"><div><dt>Postagens</dt><dd>${n(item.count)}</dd></div><div><dt>Engajamento</dt><dd ${item.count&&item.engagement===null?'class="map-unavailable"':''}>${engagement}</dd></div></dl>${compact?'':`<p class="map-detail-caption">Curtidas + comentários + compartilhamentos informados.${item.count?` ${n(item.complete)} de ${n(item.count)} postagens com as três métricas completas.`:''}</p>`}`;
+}
+export function brazilMap(records) {
+  const items=byState(records),lookup=new Map(items.map(item=>[item.uf,item]));
+  const max=Math.max(0,...items.map(item=>item.engagement??0));
+  const [,,width,height]=mapViewBox.split(' ').map(Number);
+  const shapes=brazilStates.map((state,index)=>{
+    const item=lookup.get(state.uf)||{count:0,engagement:null,complete:0};
+    const fill=stateFill(item,max),offset=offsets[state.uf];
+    const [x,y]=offset?[state.x+offset[0],state.y+offset[1]]:[state.x,state.y];
+    const labelColor=!offset&&engagementColors.indexOf(fill)>=3?'#fff':'#264c55';
+    const label=`${state.name} (${state.uf}): ${n(item.count)} postagens; ${item.count?n(item.engagement)+' interações informadas':'sem postagens identificadas'}.`;
+    return `<g class="map-state" data-map-uf="${state.uf}" tabindex="${index===0?'0':'-1'}" role="button" aria-pressed="false" aria-label="${e(label)}"><path class="map-state-shape" d="${state.d}" fill="${fill}" fill-rule="evenodd"/>${state.uf==='DF'?`<circle class="map-df-marker" cx="${state.x}" cy="${state.y}" r="5.5" fill="${fill}"/>`:''}${offset?`<path class="map-label-line" d="M${state.x},${state.y}L${x-9},${y}"/>`:''}<text class="map-state-label" x="${x}" y="${y}" fill="${labelColor}" text-anchor="middle" dominant-baseline="central">${state.uf}</text></g>`;
+  }).join('');
+  const templates=brazilStates.map(state=>{
+    const item=lookup.get(state.uf)||{count:0,engagement:null,complete:0};
+    return `<template data-map-detail="${state.uf}">${details(state,item)}</template><template data-map-tooltip="${state.uf}">${details(state,item,true)}</template>`;
+  }).join('');
+  return `<div class="engagement-map"><div class="map-canvas"><svg class="brazil-map" viewBox="0 0 ${width+50} ${height}" role="group" aria-labelledby="brazil-map-title brazil-map-description"><title id="brazil-map-title">Mapa do engajamento por unidade da federação</title><desc id="brazil-map-description">Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou use as setas do teclado para consultar postagens e engajamento. Toque para fixar um estado.</desc><defs><pattern id="map-missing-metrics" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f4f1e6"/><path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="#b8b7a6" stroke-width="1.5"/></pattern></defs>${shapes}</svg><div class="map-tooltip" role="tooltip" hidden></div></div><div class="map-legend"><div class="map-scale"><span>Engajamento informado</span>${max>0?`<div class="map-scale-bar" aria-label="Escala de zero a ${n(max)} interações">${engagementColors.map(color=>`<i style="background:${color}"></i>`).join('')}</div><div class="map-scale-values"><span>0</span><span>${n(max)} interações</span></div>`:`<p>${items.some(item=>item.engagement===0)?'Engajamento informado: 0.':'Sem valores de engajamento informados nesta seleção.'}</p>`}</div><div class="map-legend-missing"><span><i class="no-state-posts"></i>Sem postagens identificadas</span>${items.some(item=>item.engagement===null)?'<span><i class="no-state-metrics"></i>Engajamento não informado</span>':''}</div></div><div class="map-readout" aria-live="polite" aria-atomic="true"><p class="map-idle"><strong>Explore os estados</strong>Passe o mouse, use as setas do teclado ou toque no mapa para consultar os números.</p></div><template data-map-idle><p class="map-idle"><strong>Explore os estados</strong>Passe o mouse, use as setas do teclado ou toque no mapa para consultar os números.</p></template>${templates}</div>`;
+}
+
+function show(root,state,event,tooltip=true) {
+  root.querySelectorAll('.map-state').forEach(item=>item.classList.toggle('is-hovered',item===state));
+  root.querySelector('.map-readout').replaceChildren(root.querySelector(`[data-map-detail="${state.dataset.mapUf}"]`).content.cloneNode(true));
+  const popup=root.querySelector('.map-tooltip');
+  popup.replaceChildren(root.querySelector(`[data-map-tooltip="${state.dataset.mapUf}"]`).content.cloneNode(true));
+  popup.hidden=!tooltip;
+  if(tooltip)position(root,state,event);
+}
+function position(root,state,event) {
+  const frame=root.querySelector('.map-canvas').getBoundingClientRect(),popup=root.querySelector('.map-tooltip'),rect=state.getBoundingClientRect();
+  const x=event?.clientX||rect.left+rect.width/2,y=event?.clientY||rect.top+rect.height/2;
+  let left=x-frame.left+16,top=y-frame.top+16;
+  if(left+popup.offsetWidth>frame.width-8)left=x-frame.left-popup.offsetWidth-16;
+  if(top+popup.offsetHeight>frame.height-8)top=y-frame.top-popup.offsetHeight-16;
+  popup.style.left=Math.max(8,Math.min(frame.width-popup.offsetWidth-8,left))+'px';
+  popup.style.top=Math.max(8,Math.min(frame.height-popup.offsetHeight-8,top))+'px';
+}
+function restore(root) {
+  const state=root.querySelector(`[data-map-uf="${root.dataset.pinned||''}"]`)||(root.contains(document.activeElement)?document.activeElement.closest('.map-state'):null);
+  if(state){show(root,state,null,false);return;}
+  root.querySelector('.map-tooltip').hidden=true;
+  root.querySelectorAll('.map-state').forEach(item=>item.classList.remove('is-hovered'));
+  root.querySelector('.map-readout').replaceChildren(root.querySelector('[data-map-idle]').content.cloneNode(true));
+}
+function pin(root,state,event) {
+  const already=root.dataset.pinned===state.dataset.mapUf;
+  root.dataset.pinned=already?'':state.dataset.mapUf;
+  root.querySelectorAll('.map-state').forEach(item=>{const selected=item.dataset.mapUf===root.dataset.pinned;item.classList.toggle('is-selected',selected);item.setAttribute('aria-pressed',String(selected));});
+  show(root,state,event);
+}
+export function initMaps() {
+  document.addEventListener('pointerover',event=>{const state=event.target.closest('.map-state');if(state)show(state.closest('.engagement-map'),state,event);});
+  document.addEventListener('pointermove',event=>{const state=event.target.closest('.map-state');if(state)position(state.closest('.engagement-map'),state,event);});
+  document.addEventListener('pointerout',event=>{const root=event.target.closest('.engagement-map');if(root&&!root.querySelector('.map-canvas').contains(event.relatedTarget))restore(root);});
+  document.addEventListener('focusin',event=>{const state=event.target.closest('.map-state');if(!state)return;const root=state.closest('.engagement-map');root.querySelectorAll('.map-state').forEach(item=>item.setAttribute('tabindex',item===state?'0':'-1'));show(root,state);});
+  document.addEventListener('focusout',event=>{const root=event.target.closest('.engagement-map');if(root&&!root.contains(event.relatedTarget))restore(root);});
+  document.addEventListener('click',event=>{const state=event.target.closest('.map-state');if(state)pin(state.closest('.engagement-map'),state,event);});
+  document.addEventListener('keydown',event=>{
+    const state=event.target.closest('.map-state');if(!state)return;
+    const root=state.closest('.engagement-map');
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();pin(root,state);}
+    if(event.key==='Escape'){root.dataset.pinned='';root.querySelectorAll('.map-state').forEach(item=>{item.classList.remove('is-selected');item.setAttribute('aria-pressed','false');});restore(root);}
+    if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(event.key)) {
+      event.preventDefault();const states=[...root.querySelectorAll('.map-state')],index=states.indexOf(state);
+      const next=event.key==='Home'?0:event.key==='End'?states.length-1:(index+(['ArrowRight','ArrowDown'].includes(event.key)?1:-1)+states.length)%states.length;
+      states[next].focus({preventScroll:true});
+    }
+  });
+}

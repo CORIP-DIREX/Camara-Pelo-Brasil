@@ -1,9 +1,10 @@
-import {overview,byNetwork,byCity,monthSeries,topPost,filterRecords,sortRecords} from '../data/metrics.js';
+import {overview,byNetwork,monthSeries,topPost,filterRecords,sortRecords} from '../data/metrics.js';
 import {escape as e,number as n,date,fullMonth,percent,shorten,plain} from '../utils/format.js';
 import {filterBar} from '../components/filters.js';
 import {statCards} from '../components/stat-cards.js';
 import {monthlyChart} from '../charts/monthly.js';
-import {networkChart,cityChart} from '../charts/ranking.js';
+import {networkChart} from '../charts/ranking.js';
+import {brazilMap} from '../charts/brazil-map.js';
 import {postList} from '../components/post-list.js';
 import {icon} from '../components/icons.js';
 import {selectField} from '../components/select.js';
@@ -13,7 +14,6 @@ export function renderDashboard(data,state) {
   const stats=overview(rows),networks=byNetwork(rows),top=topPost(rows);
   const series=monthSeries(filterRecords(data.records,{...state.filters,period:''}),data.meta.dateStart,data.meta.dateEnd);
   const networkComparison=byNetwork(filterRecords(data.records,{...state.filters,network:''}));
-  const cityComparison=byCity(filterRecords(data.records,{...state.filters,city:''}));
   const peak=[...series].sort((a,b)=>b.count-a.count)[0];
   const leader=networks.find(r=>r.value!==null);
   const active=Object.values(state.filters).filter(Boolean).length;
@@ -27,7 +27,7 @@ export function renderDashboard(data,state) {
       <section class="panel"><div class="section-heading"><span class="eyebrow">Entre as redes</span><h3>Onde estão as visualizações?</h3><p>Volume informado em cada plataforma.</p><span class="chart-hint">${icon('filter')}Selecione uma rede para filtrar</span></div>${networkChart(networkComparison,state.filters.network)}<p class="chart-footnote">A comparação entre redes mantém os filtros de período, cidade e proposta. As plataformas medem visualizações de maneiras diferentes; os valores não representam pessoas únicas.</p></section>
     </div>
     <div class="territory-grid">
-      <section class="panel territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3>Quais cidades aparecem nas publicações?</h3><p>${n(stats.located)} de ${n(stats.count)} publicações da seleção citam cidades reconhecidas nos textos.</p><span class="chart-hint">${icon('filter')}Selecione uma cidade para filtrar</span></div>${cityComparison.length?cityChart(cityComparison,state.filters.city):`<p class="small-empty">Nenhuma cidade identificada nos textos desta seleção.</p>`}<p class="chart-footnote"><strong>${n(stats.count-stats.located)} publicações sem cidade identificada na seleção.</strong> A comparação entre cidades mantém os filtros de período, rede e proposta. São menções nos textos; uma publicação pode citar mais de uma cidade.</p></section>
+      <section class="panel territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3>Engajamento das publicações pelo Brasil</h3><p>${n(stats.located)} de ${n(stats.count)} postagens da seleção têm cidades identificadas nos textos.</p><span class="chart-hint">${icon('pin')}Passe sobre uma UF para ver postagens e engajamento</span></div>${brazilMap(rows)}<p class="chart-footnote"><strong>${n(stats.count-stats.located)} postagens sem cidade identificada ficam fora do mapa.</strong> Engajamento é a soma das curtidas, comentários e compartilhamentos informados. Cada postagem conta uma vez por UF citada; pode aparecer em mais de uma UF. O mapa acompanha todos os filtros.</p><a class="map-source" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener noreferrer">Malha geográfica: IBGE</a></section>
       <aside class="highlight-panel"><div class="highlight-top">${icon('eye')}<span>Destaque da seleção</span></div><h3>A publicação com mais visualizações informadas</h3>${top?`<div class="highlight-metric">${n(top.views)}<span>visualizações informadas</span></div><span class="highlight-meta">${e(top.network)} · ${date(top.date)}</span><p>${e(shorten(plain(top.description),235))}</p><button class="button light-button" data-post="${e(top.id)}">Conhecer a publicação</button><span class="highlight-source">Critério: maior valor de visualizações disponível na seleção.</span>`:'<p>Não há visualizações informadas para ordenar as publicações desta seleção.</p>'}</aside>
     </div>
     <section class="panel publications-panel"><div class="list-heading"><div><span class="eyebrow">Por trás dos números</span><h3>Explore as publicações</h3><p>Abra um registro para consultar o texto, as métricas e a fonte.</p></div><div class="list-actions">${selectField({id:'post-order',label:'Ordenar por',options:[['date','Mais recentes'],['views','Mais visualizações']],value:state.order,cls:'sort-label'})}<button class="button subtle" id="download-csv">${icon('download')}Baixar seleção</button></div></div>${postList(sortRecords(rows,state.order),state.page)}</section>

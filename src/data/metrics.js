@@ -34,6 +34,20 @@ export function byCity(records) {
   }
   return [...groups.values()].sort((a,b)=>b.count-a.count||a.city.localeCompare(b.city,'pt-BR'));
 }
+export function byState(records) {
+  const groups=new Map();
+  for(const record of records)for(const uf of new Set(record.places.map(place=>place.uf).filter(Boolean))) {
+    if(!groups.has(uf))groups.set(uf,[]);
+    groups.get(uf).push(record);
+  }
+  const keys=['likes','comments','shares'];
+  return [...groups].map(([uf,rows])=>{
+    const summary=overview(rows);
+    return {uf,count:rows.length,engagement:summary.interactions,likes:summary.likes.value,comments:summary.comments.value,shares:summary.shares.value,
+      known:rows.filter(row=>keys.some(key=>row[key]!==null&&row[key]!==undefined)).length,
+      complete:rows.filter(row=>keys.every(key=>row[key]!==null&&row[key]!==undefined)).length};
+  });
+}
 export function monthSeries(records,start,end) {
   const counts=new Map();
   for (const r of records) {const key=r.date.slice(0,7);counts.set(key,(counts.get(key)||0)+1);}
