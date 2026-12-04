@@ -1,17 +1,19 @@
-import {overview,byNetwork,monthSeries,topPost,filterRecords,sortRecords} from '../data/metrics.js';
-import {escape as e,number as n,date,fullMonth,percent,shorten,plain} from '../utils/format.js';
+import {overview,byNetwork,monthSeries,filterRecords,sortRecords} from '../data/metrics.js';
+import {escape as e,number as n,date,fullMonth,percent} from '../utils/format.js';
 import {filterBar} from '../components/filters.js';
 import {statCards} from '../components/stat-cards.js';
 import {monthlyChart} from '../charts/monthly.js';
 import {networkChart} from '../charts/ranking.js';
-import {brazilMap} from '../charts/brazil-map.js';
+import {mapParts} from '../charts/brazil-map.js';
+import {engagementRanking} from '../components/engagement-ranking.js';
 import {postList} from '../components/post-list.js';
 import {icon} from '../components/icons.js';
 import {selectField} from '../components/select.js';
 
 export function renderDashboard(data,state) {
   const rows=filterRecords(data.records,state.filters);
-  const stats=overview(rows),networks=byNetwork(rows),top=topPost(rows);
+  const stats=overview(rows),networks=byNetwork(rows);
+  const map=rows.length?mapParts(rows):null;
   const series=monthSeries(filterRecords(data.records,{...state.filters,period:''}),data.meta.dateStart,data.meta.dateEnd);
   const networkComparison=byNetwork(filterRecords(data.records,{...state.filters,network:''}));
   const peak=[...series].sort((a,b)=>b.count-a.count)[0];
@@ -26,9 +28,9 @@ export function renderDashboard(data,state) {
       <section class="panel timeline-panel"><div class="section-heading"><span class="eyebrow">Ao longo do tempo</span><h3>Quando as publicações se concentram?</h3><p>${e(fullMonth(peak.key).replace(/^./,c=>c.toUpperCase()))} ${series.filter(s=>s.count===peak.count).length>1?'está entre os meses com mais registros, com':'reúne'} <strong>${n(peak.count)} publicações</strong> na comparação mensal.</p><span class="chart-hint">${icon('filter')}Selecione um mês para filtrar</span></div>${monthlyChart(series,state.filters.period)}<div class="chart-footnote">A comparação entre meses mantém os filtros de rede, cidade e proposta. A base começa em ${date(data.meta.dateStart)} e termina em ${date(data.meta.dateEnd)}. Meses vazios não comprovam ausência de atividades.</div></section>
       <section class="panel"><div class="section-heading"><span class="eyebrow">Entre as redes</span><h3>Onde estão as visualizações?</h3><p>Volume informado em cada plataforma.</p><span class="chart-hint">${icon('filter')}Selecione uma rede para filtrar</span></div>${networkChart(networkComparison,state.filters.network)}<p class="chart-footnote">A comparação entre redes mantém os filtros de período, cidade e proposta. As plataformas medem visualizações de maneiras diferentes; os valores não representam pessoas únicas.</p></section>
     </div>
-    <div class="territory-grid">
-      <section class="panel territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3>Engajamento das publicações pelo Brasil</h3><p>${n(stats.located)} de ${n(stats.count)} postagens da seleção têm cidades identificadas nos textos.</p><span class="chart-hint">${icon('pin')}Passe sobre uma UF para ver postagens e engajamento</span></div>${brazilMap(rows)}<p class="chart-footnote"><strong>${n(stats.count-stats.located)} postagens sem cidade identificada ficam fora do mapa.</strong> Engajamento é a soma das curtidas, comentários e compartilhamentos informados. Cada postagem conta uma vez por UF citada; pode aparecer em mais de uma UF. O mapa acompanha todos os filtros.</p><a class="map-source" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener noreferrer">Malha geográfica: IBGE</a></section>
-      <aside class="highlight-panel"><div class="highlight-top">${icon('eye')}<span>Destaque da seleção</span></div><h3>A publicação com mais visualizações informadas</h3>${top?`<div class="highlight-metric">${n(top.views)}<span>visualizações informadas</span></div><span class="highlight-meta">${e(top.network)} · ${date(top.date)}</span><p>${e(shorten(plain(top.description),235))}</p><button class="button light-button" data-post="${e(top.id)}">Conhecer a publicação</button><span class="highlight-source">Critério: maior valor de visualizações disponível na seleção.</span>`:'<p>Não há visualizações informadas para ordenar as publicações desta seleção.</p>'}</aside>
+    <div class="territory-grid engagement-map">
+      <section class="panel territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3>Engajamento das publicações pelo Brasil</h3><p>${n(stats.located)} de ${n(stats.count)} postagens da seleção têm cidades identificadas nos textos.</p><span class="chart-hint">${icon('pin')}Passe sobre uma UF para ver postagens e engajamento</span></div>${map.canvas}${map.templates}</section>
+      <aside class="territory-sidebar" aria-label="Legenda do mapa e ranking de postagens"><section class="panel map-guide-panel" aria-labelledby="map-legend-title"><div class="section-heading"><span class="eyebrow">Como ler o mapa</span><h3 id="map-legend-title">Legenda do mapa</h3></div>${map.legend}${map.readout}<p class="map-explanation">Tons mais escuros indicam um total maior de interações informadas.</p><p class="map-explanation"><strong>${n(stats.count-stats.located)} postagens sem cidade identificada ficam fora do mapa.</strong> Cada postagem conta uma vez por UF citada e pode aparecer em mais de uma UF. Todos os filtros são aplicados.</p><a class="map-source" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener noreferrer">Malha geográfica: IBGE</a></section>${engagementRanking(rows)}</aside>
     </div>
     <section class="panel publications-panel"><div class="list-heading"><div><span class="eyebrow">Por trás dos números</span><h3>Explore as publicações</h3><p>Abra um registro para consultar o texto, as métricas e a fonte.</p></div><div class="list-actions">${selectField({id:'post-order',label:'Ordenar por',options:[['date','Mais recentes'],['views','Mais visualizações']],value:state.order,cls:'sort-label'})}<button class="button subtle" id="download-csv">${icon('download')}Baixar seleção</button></div></div>${postList(sortRecords(rows,state.order),state.page)}</section>
     <div class="data-transparency">${icon('info')}<div><strong>Uma leitura transparente da base</strong><p>${n(stats.views.missing)} publicações sem visualizações informadas nesta seleção. As notícias usam uma seleção própria e não são somadas a estes indicadores.</p></div><button class="text-button" data-methodology>Entenda os dados</button></div>`;

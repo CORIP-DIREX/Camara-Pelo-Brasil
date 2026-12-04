@@ -13,7 +13,7 @@ function details(state,item,compact=false) {
   const engagement=item.count ? n(item.engagement) : '—';
   return `<div class="map-detail-heading"><span class="map-uf">${state.uf}</span><strong>${e(state.name)}</strong></div><dl class="map-detail-values"><div><dt>Postagens</dt><dd>${n(item.count)}</dd></div><div><dt>Engajamento</dt><dd ${item.count&&item.engagement===null?'class="map-unavailable"':''}>${engagement}</dd></div></dl>${compact?'':`<p class="map-detail-caption">Curtidas + comentários + compartilhamentos informados.${item.count?` ${n(item.complete)} de ${n(item.count)} postagens com as três métricas completas.`:''}</p>`}`;
 }
-export function brazilMap(records) {
+export function mapParts(records) {
   const items=byState(records),lookup=new Map(items.map(item=>[item.uf,item]));
   const max=Math.max(0,...items.map(item=>item.engagement??0));
   const [,,width,height]=mapViewBox.split(' ').map(Number);
@@ -29,7 +29,16 @@ export function brazilMap(records) {
     const item=lookup.get(state.uf)||{count:0,engagement:null,complete:0};
     return `<template data-map-detail="${state.uf}">${details(state,item)}</template><template data-map-tooltip="${state.uf}">${details(state,item,true)}</template>`;
   }).join('');
-  return `<div class="engagement-map"><div class="map-canvas"><svg class="brazil-map" viewBox="0 0 ${width+50} ${height}" role="group" aria-labelledby="brazil-map-title brazil-map-description"><title id="brazil-map-title">Mapa do engajamento por unidade da federação</title><desc id="brazil-map-description">Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou use as setas do teclado para consultar postagens e engajamento. Toque para fixar um estado.</desc><defs><pattern id="map-missing-metrics" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f4f1e6"/><path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="#b8b7a6" stroke-width="1.5"/></pattern></defs>${shapes}</svg><div class="map-tooltip" role="tooltip" hidden></div></div><div class="map-legend"><div class="map-scale"><span>Engajamento informado</span>${max>0?`<div class="map-scale-bar" aria-label="Escala de zero a ${n(max)} interações">${engagementColors.map(color=>`<i style="background:${color}"></i>`).join('')}</div><div class="map-scale-values"><span>0</span><span>${n(max)} interações</span></div>`:`<p>${items.some(item=>item.engagement===0)?'Engajamento informado: 0.':'Sem valores de engajamento informados nesta seleção.'}</p>`}</div><div class="map-legend-missing"><span><i class="no-state-posts"></i>Sem postagens identificadas</span>${items.some(item=>item.engagement===null)?'<span><i class="no-state-metrics"></i>Engajamento não informado</span>':''}</div></div><div class="map-readout" aria-live="polite" aria-atomic="true"><p class="map-idle"><strong>Explore os estados</strong>Passe o mouse, use as setas do teclado ou toque no mapa para consultar os números.</p></div><template data-map-idle><p class="map-idle"><strong>Explore os estados</strong>Passe o mouse, use as setas do teclado ou toque no mapa para consultar os números.</p></template>${templates}</div>`;
+  const canvas=`<div class="map-canvas"><svg class="brazil-map" viewBox="0 0 ${width+50} ${height}" role="group" aria-labelledby="brazil-map-title brazil-map-description"><title id="brazil-map-title">Mapa do engajamento por unidade da federação</title><desc id="brazil-map-description">Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou use as setas do teclado para consultar postagens e engajamento. Toque para fixar um estado.</desc><defs><pattern id="map-missing-metrics" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f4f1e6"/><path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="#b8b7a6" stroke-width="1.5"/></pattern></defs>${shapes}</svg><div class="map-tooltip" role="tooltip" hidden></div></div>`;
+  const legend=`<div class="map-legend"><div class="map-scale"><span>Engajamento informado</span>${max>0?`<div class="map-scale-bar" aria-label="Escala de zero a ${n(max)} interações">${engagementColors.map(color=>`<i style="background:${color}"></i>`).join('')}</div><div class="map-scale-values"><span>0</span><span>${n(max)} interações</span></div>`:`<p>${items.some(item=>item.engagement===0)?'Engajamento informado: 0.':'Sem valores de engajamento informados nesta seleção.'}</p>`}</div><div class="map-legend-missing"><span><i class="no-state-posts"></i>Sem postagens identificadas</span>${items.some(item=>item.engagement===null)?'<span><i class="no-state-metrics"></i>Engajamento não informado</span>':''}</div></div>`;
+  const readout=`<div class="map-readout" aria-live="polite" aria-atomic="true"><p class="map-idle"><strong>Explore os estados</strong>Passe o mouse, use as setas do teclado ou toque no mapa para consultar os números.</p></div>`;
+  const detailTemplates=`<template data-map-idle><p class="map-idle"><strong>Explore os estados</strong>Passe o mouse, use as setas do teclado ou toque no mapa para consultar os números.</p></template>${templates}`;
+  return {canvas,legend,readout,templates:detailTemplates};
+}
+
+export function brazilMap(records) {
+  const map=mapParts(records);
+  return `<div class="engagement-map">${map.canvas}${map.legend}${map.readout}${map.templates}</div>`;
 }
 
 function show(root,state,event,tooltip=true) {
@@ -67,7 +76,7 @@ export function initMaps() {
   document.addEventListener('pointermove',event=>{const state=event.target.closest('.map-state');if(state)position(state.closest('.engagement-map'),state,event);});
   document.addEventListener('pointerout',event=>{const root=event.target.closest('.engagement-map');if(root&&!root.querySelector('.map-canvas').contains(event.relatedTarget))restore(root);});
   document.addEventListener('focusin',event=>{const state=event.target.closest('.map-state');if(!state)return;const root=state.closest('.engagement-map');root.querySelectorAll('.map-state').forEach(item=>item.setAttribute('tabindex',item===state?'0':'-1'));show(root,state);});
-  document.addEventListener('focusout',event=>{const root=event.target.closest('.engagement-map');if(root&&!root.contains(event.relatedTarget))restore(root);});
+  document.addEventListener('focusout',event=>{const root=event.target.closest('.engagement-map');if(root&&!event.relatedTarget?.closest?.('.map-state'))restore(root);});
   document.addEventListener('click',event=>{const state=event.target.closest('.map-state');if(state)pin(state.closest('.engagement-map'),state,event);});
   document.addEventListener('keydown',event=>{
     const state=event.target.closest('.map-state');if(!state)return;

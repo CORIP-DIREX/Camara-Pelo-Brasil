@@ -64,3 +64,11 @@ export function sortRecords(records,order='date') {
   return [...records].sort((a,b)=>order==='views' ? (b.views??-1)-(a.views??-1)||b.date.localeCompare(a.date) : b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
 }
 export function topPost(records) { return sortRecords(records.filter(r=>r.views!==null),'views')[0] ?? null; }
+export function postEngagement(record) {
+  const values=['likes','comments','shares'].map(key=>record[key]).filter(value=>value!==null&&value!==undefined);
+  return values.length?values.reduce((sum,value)=>sum+value,0):null;
+}
+export function mostEngagedPosts(records,limit=5) {
+  return records.map(record=>({...record,engagement:postEngagement(record)})).filter(record=>record.engagement!==null)
+    .sort((a,b)=>b.engagement-a.engagement||b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).slice(0,limit);
+}
