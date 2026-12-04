@@ -1,10 +1,10 @@
 # Câmara pelo Brasil — painel de comunicação
 
-Projeto completo para abrir no VS Code. Contém exatamente duas abas principais: **Visão geral** e **Notícias**. A planilha original e os dados já processados estão incluídos; não há dados fictícios na aplicação.
+Projeto completo para abrir no VS Code. Contém exatamente duas abas principais: **Do Programa** e **Sobre o Programa**. A planilha original e os dados já processados estão incluídos; não há dados fictícios na aplicação.
 
 O painel descreve **publicações nas redes sociais**, que são a unidade de análise disponível. Não estima pessoas únicas, eventos realizados ou municípios atendidos. As cidades são identificadas como **menções explícitas nos textos**. A metodologia também pode ser consultada dentro da interface.
 
-A navegação e os filtros compartilham uma ilha que acompanha a rolagem. Use **Filtros** para abrir ou recolher as caixas. Cada caixa permite marcar várias opções: as escolhas de uma mesma caixa são somadas, e os filtros de caixas diferentes são combinados. Os indicadores, gráficos, mapa, ranking e exportação CSV acompanham a seleção. As notícias mantêm filtros próprios na mesma ilha.
+A navegação e os filtros compartilham uma ilha que acompanha a rolagem. Use **Filtros** para abrir ou recolher as caixas. Cada caixa permite marcar várias opções: as escolhas de uma mesma caixa são somadas, e os filtros de caixas diferentes são combinados. Os indicadores, gráficos, mapa, ranking e exportação CSV acompanham a seleção. As duas visões mantêm filtros e totais próprios na mesma ilha.
 
 O build publica os estilos e módulos em uma pasta identificada pelo conteúdo da versão. Isso evita misturar o HTML novo com arquivos da interface anterior que ainda estejam em cache. O GitHub Actions executa os testes antes de publicar.
 
@@ -64,15 +64,14 @@ dashboard/
 ├── public/
 │   ├── config.json                 # Fontes JSON lidas pelo navegador
 │   └── data/
-│       ├── dashboard.json          # Gerado a partir do XLSX; não editar manualmente
-│       └── news.json               # Edição opcional e independente das notícias
+│       └── dashboard.json          # Gerado a partir do XLSX; não editar manualmente
 ├── src/
 │   ├── app.js                      # Estado, navegação e eventos
 │   ├── components/                 # Filtros, cards, listas, ícones e diálogos
-│   ├── pages/                      # Visão geral e Notícias
+│   ├── pages/                      # Comunicação direta e repercussão
 │   ├── charts/                     # Barras mensais, redes e cidades
-│   ├── data/                       # Métricas, filtros e agrupamento de notícias
-│   ├── services/data.js            # Carregamento, validação e conteúdo editorial
+│   ├── data/                       # Métricas, filtros e seleção por visão
+│   ├── services/data.js            # Carregamento e validação das duas fontes
 │   ├── utils/format.js             # Formatação, escape e CSV
 │   └── styles/main.css             # Design, responsividade e impressão
 ├── scripts/                        # Importação, conferência, servidor e build
@@ -133,37 +132,16 @@ npm run data:update
 
 Para expandir o reconhecimento de cidades, revise `data/config/places.json`, acrescente somente nomes e aliases inequívocos e execute a importação novamente. Não use UF de parlamentares como local do evento. Esse dicionário não é um cadastro de presença do programa.
 
-## Atualizar as notícias
+## As duas visões do Programa
 
-Há duas formas complementares:
+- **Do Programa** usa exclusivamente as linhas da aba `Base`: publicações produzidas diretamente no âmbito do Câmara pelo Brasil. Inclui indicadores, distribuição mensal e por rede, mapa por UF, ranking geográfico e exploração das publicações.
+- **Sobre o Programa** usa exclusivamente as linhas da aba `Notícia Programa`: postagens indiretas que citam, comentam ou repercutem o Programa. Apresenta um panorama mais simples com os mesmos três indicadores, distribuição mensal, interações por rede e lista ordenada por engajamento.
 
-**Pela planilha:** atualize a aba `Notícia Programa` e execute `npm run data:update`. Os títulos e resumos são excertos das descrições, sem conteúdo inventado. Textos idênticos na mesma data são reunidos na interface, mantendo cada link e proposta. Na base inicial há seis publicações, apresentadas em cinco conteúdos. Esse agrupamento não altera o XLSX nem soma suas métricas.
+A classificação vem da aba da planilha. Cada linha é uma publicação; textos iguais e redes diferentes não reduzem sua contagem. As duas visões aplicam as mesmas fórmulas e mantêm filtros independentes de período, rede, cidade e proposta. A busca da segunda aba também filtra seus indicadores e gráficos. Trocar de aba preserva a seleção de cada visão.
 
-**Por edição independente:** edite `public/data/news.json`. O arquivo incluído tem `mode: "merge"` e uma lista vazia, por isso usa somente as notícias reais da planilha. Pode adicionar itens ou revisar os existentes sem mexer nas páginas/componentes.
+Publicações são contagens de registros; visualizações somam valores informados; interações somam curtidas, comentários e compartilhamentos conhecidos. Ausências permanecem ausências, e zero informado continua sendo zero. Os gráficos mensais e de redes mantêm os demais filtros para permitir comparação. Os períodos disponíveis são calculados a partir dos registros de cada visão.
 
-- `mode: "merge"`: preserva as notícias da planilha e aplica os itens editoriais pelo campo `id`.
-- `mode: "replace"`: mostra exclusivamente os itens desse arquivo. Uma lista vazia deixa a aba sem notícias, com mensagem clara.
-- Para editar um item importado, copie seu `id` de `public/data/dashboard.json` → `news` e informe apenas os campos que deseja substituir. Para ocultar, use `{"id":"ID_REAL","hidden":true}`.
-- Para inserir conteúdo novo, escolha um `id` único e preencha os campos abaixo com informação verificada. Não há exemplo fictício carregado na aplicação.
-
-| Campo | Uso |
-| --- | --- |
-| `id` | Identidade única e estável; não usar título como identificador |
-| `title` | Título obrigatório |
-| `date` | Data real em `AAAA-MM-DD`, obrigatória |
-| `summary` | Resumo opcional |
-| `description` | Texto completo opcional, mostrado nos detalhes |
-| `category` | Tema/categoria editorial opcional |
-| `network` | Canal ou nome da fonte; padrão “Editorial” |
-| `url` | Link HTTP(S) opcional; ausente não gera link fictício |
-| `image` | Caminho como `assets/noticias/foto.jpg` ou URL HTTP(S), opcional |
-| `imageAlt` | Descrição alternativa, obrigatória quando há imagem |
-| `featured` | `true` para destaque editorial; use preferencialmente em um item |
-| `hidden` | `true` para retirar o item da exibição |
-
-Imagens locais ficam em `assets/noticias/`. A planilha original não contém imagens; o painel inicial usa cards tipográficos. Se nenhum item tiver destaque editorial, a aba destaca o conteúdo mais recente da seleção (ou o mais antigo, quando essa ordenação for escolhida). Havendo mais de um destaque, a ordem selecionada desempata. Itens editoriais têm identidade própria e não são automaticamente agrupados.
-
-As notícias têm busca, filtro de rede e ordenação independentes da Visão geral. Atualizações do JSON aparecem ao recarregar a página. **Para produção, execute `npm run build` e substitua o conteúdo publicado de `dist/`.** O frontend não tem editor administrativo, login ou banco de dados; a manutenção é feita pelos arquivos.
+Para atualizar, edite a aba correspondente da planilha e execute `npm run data:update`. O carregamento analítico usa apenas `public/data/dashboard.json`; a antiga configuração editorial em `public/data/news.json` não alimenta os indicadores nem substitui as publicações da planilha. As exportações CSV identificam a visão, o engajamento informado e a aba/linha de origem.
 
 ## Build e produção
 
@@ -174,7 +152,7 @@ npm run preview
 
 O build copia a interface, os assets e os dados públicos para `dist/`. A prévia usa a mesma porta padrão, portanto encerre `npm run dev` antes. Publique o **conteúdo** de `dist/` em hospedagem estática. Nenhum serviço foi publicado automaticamente nesta entrega.
 
-Os caminhos são relativos, permitindo hospedagem sob uma subpasta. O build não reimporta o XLSX automaticamente: execute `npm run data:update` primeiro quando a planilha mudar. Para trocar as fontes normalizadas, ajuste `public/config.json`; preserve o contrato em `docs/CONTRATO_DE_DADOS.md`. Fontes remotas precisam permitir CORS. Dados e notícias são buscados uma vez ao abrir a página, sem atualização periódica automática.
+Os caminhos são relativos, permitindo hospedagem sob uma subpasta. O build não reimporta o XLSX automaticamente: execute `npm run data:update` primeiro quando a planilha mudar. Para trocar as fontes normalizadas, ajuste `public/config.json`; preserve o contrato em `docs/CONTRATO_DE_DADOS.md`. Fontes remotas precisam permitir CORS. As duas coleções são carregadas juntas uma vez ao abrir a página, sem atualização periódica automática.
 
 `dist/` já está incluído. Para publicar versões sucessivas, substitua o diretório da hospedagem por completo; isso evita manter assets antigos que você removeu do projeto.
 
@@ -186,7 +164,7 @@ python -m unittest discover -s tests -p "test_*.py"
 python scripts/verify_data.py
 ```
 
-Os testes JavaScript cobrem agregações, ausência versus zero, filtros combinados, intervalos sem registros, múltiplas cidades, atualização/agrupamento de notícias e validação de links/textos. Os testes Python cobrem o importador. A conferência independente compara cada publicação e seus quatro indicadores com o XLSX e verifica a assinatura SHA-256.
+Os testes JavaScript cobrem agregações, ausência versus zero, filtros combinados, intervalos sem registros, múltiplas cidades, separação entre comunicação direta e repercussão, filtros independentes e validação de links/textos. Os testes Python cobrem o importador. A conferência independente compara cada publicação e seus quatro indicadores com o XLSX e verifica a assinatura SHA-256.
 
 O teste com totais históricos da primeira entrega só é aplicado quando a assinatura da fonte é a mesma; ele é ignorado após uma atualização legítima. As verificações gerais continuam válidas. Depois de atualizar a base, revise as observações históricas de `docs/ANALISE_DOS_DADOS.md`; esse documento não é reescrito automaticamente.
 

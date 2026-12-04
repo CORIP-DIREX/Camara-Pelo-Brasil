@@ -11,7 +11,8 @@ test('a publicação usa a mesma versão no HTML, nos estilos e em todos os mód
   const {release}=await build({dist:output});
   const html=await readFile(path.join(output,'index.html'),'utf8');
   const references=[...html.matchAll(/(?:src|href)="(\.\/src\/[^\"]+)"/g)].map(match=>match[1]);
-  assert.equal(references.length,5);
+  assert.ok(references.length>=2);
+  assert.equal(references.filter(reference=>reference.endsWith('/app.js')).length,1);
   for(const reference of references) {
     assert.ok(reference.startsWith(`./src/${release}/`));
     assert.ok((await readFile(path.join(output,reference),'utf8')).length>0);

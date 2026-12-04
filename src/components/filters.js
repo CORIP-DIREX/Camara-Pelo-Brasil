@@ -16,7 +16,8 @@ export function filterChips(records,filters) {
     return `<button class="filter-chip" data-clear-filter="${key}" data-clear-value="${e(value)}" aria-label="Remover filtro ${e(label)}: ${e(text)}">${key==='network'?socialLogo(value):''}<span><span class="chip-label">${e(label)}:</span> ${e(text)}</span>${icon('close')}</button>`;
   })).join('');
 }
-export function filterBar(records,filters,{inDock=false}={}) {
+export function filterBar(records,filters,{inDock=false,scope='direct'}={}) {
   const chips=filterChips(records,filters);
-  return `<section class="${inDock?'dock-filter-content':'filter-panel'}" aria-label="Filtros da visão geral"><div class="filter-heading"><span class="filter-caption">${icon('filter')}Explorar dados</span><span class="filter-help">Marque várias opções e combine os filtros</span></div><div class="filter-fields">${filterFields(records).map(([key,label,list])=>selectField({id:'filter-'+key,label,options:list,value:filters[key],filter:key,networks:key==='network',multiple:true})).join('')}<button class="reset-button" id="reset-filters" title="Limpar filtros">${icon('reset')}<span>Limpar</span></button></div><div class="active-filters" aria-label="Filtros aplicados" ${chips?'':'hidden'}>${chips}</div></section>`;
+  const prefix=scope==='indirect'?'news-':'';
+  return `<section class="${inDock?'dock-filter-content':'filter-panel'}" aria-label="Filtros de ${scope==='indirect'?'Sobre o Programa':'Do Programa'}"><div class="filter-heading"><span class="filter-caption">${icon('filter')}Explorar dados</span><span class="filter-help">Marque várias opções e combine os filtros</span></div><div class="filter-fields">${filterFields(records).map(([key,label,list])=>selectField({id:prefix+'filter-'+key,label,options:list,value:filters[key],filter:key,networks:key==='network',multiple:true})).join('')}<button class="reset-button" id="${prefix}reset-filters" title="Limpar filtros">${icon('reset')}<span>Limpar</span></button></div><div class="active-filters" aria-label="Filtros aplicados" ${chips?'':'hidden'}>${chips}</div></section>`;
 }

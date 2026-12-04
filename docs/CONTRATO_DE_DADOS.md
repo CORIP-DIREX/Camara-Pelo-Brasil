@@ -6,12 +6,18 @@ O XLSX em `data/source/` é a fonte principal, mantido byte a byte na entrega. A
 
 O importador usa openpyxl em modo de leitura tipada: datas Excel → datas de calendário; inteiros → números; textos → textos; vazios/marcadores → ausências explícitas. Não há edição ou exportação do XLSX. Datas numéricas sem formatação de data, fórmulas, erros Excel, métricas fracionárias, negativas ou strings numéricas ambíguas são rejeitados. A equipe deve revisar esses casos na fonte.
 
+## Duas visões independentes
+
+**Do Programa** representa as publicações diretas da aba `Base`. **Sobre o Programa** representa as publicações indiretas da aba `Notícia Programa`, que citam, comentam ou repercutem o Câmara pelo Brasil. A posição na planilha define a visão; não há classificação automática pelo texto. Os conjuntos não são somados em um indicador conjunto.
+
+Ambas as visões usam as mesmas funções de agregação, com filtros independentes. Cada linha permanece uma publicação, mesmo que seu texto se repita em outra rede. A segunda visão acrescenta busca sobre seus próprios registros e usa engajamento como ordenação inicial da lista.
+
 ## JSON normalizado (schemaVersion 1)
 
 - `meta`: nome e SHA-256 da fonte, instante UTC da importação, menor e maior data de publicação, data de coleta das métricas (`null` quando desconhecida).
 - `quality`: contagens de preenchimento, totais informados, outliers por IQR, links não navegáveis, propostas ausentes, divergências entre código estruturado e texto, linhas totalmente vazias ignoradas e relação entre notícias/Base.
-- `records`: somente os registros da aba analítica.
-- `news`: somente os registros da aba de notícias, sem inclusão adicional em `records`.
+- `records`: somente os registros diretos da aba `Base`.
+- `news`: somente os registros indiretos da aba `Notícia Programa`, sem inclusão adicional em `records`.
 
 Cada registro inclui:
 
@@ -39,7 +45,7 @@ Uma identidade repetida dentro da mesma aba interrompe a importação, para revi
 4. Links textuais HTTP(S) são navegáveis; identificadores numéricos não são reconstruídos. O JSON mantém o valor recebido em `rawLink`, sem prometer recuperar precisão já perdida pelo Excel.
 5. Cidades são reconhecidas com comparação de palavras completas, insensível a acentos e caixa. Sem inferência por partido, entidade, UF isolada ou proximidade de datas. Dicionário explícito e revisável em `data/config/places.json`.
 6. Títulos de notícias vêm da primeira sentença, limitada a 145 caracteres em fronteira de palavra. O resumo usa o restante do texto, limitado a 300 caracteres. O texto completo permanece disponível. Imagem não é inferida a partir do link.
-7. Na interface de notícias, textos idênticos no mesmo dia, depois de normalizar espaços, caixa e acentos para comparação, são reunidos em um conteúdo. Todas as origens, links e propostas ficam disponíveis, mesmo quando divergem. Os dados originais e as métricas permanecem separados. Conteúdo editorial não é agrupado automaticamente.
+7. Na interface, cada registro da planilha permanece uma publicação. A contagem, os totais e a lista indireta usam os registros individuais, sem redução por textos idênticos. Campos editoriais externos não alteram esses conjuntos analíticos.
 8. A exportação CSV contém a seleção normalizada e usa vazio para `null`, ponto e vírgula, UTF-8 com BOM, aspas e proteção de prefixos interpretáveis como fórmula. A exportação não modifica os dados carregados.
 
 ## Métricas
@@ -51,14 +57,14 @@ Seja S o conjunto de registros que satisfaz **todos** os filtros.
 - Interações informadas = soma dos valores conhecidos de `likes`, `comments` e `shares`. Ausências não geram valores artificiais; a interface informa quantos registros têm as três métricas completas.
 - Cobertura de preenchimento = registros com informação / registros selecionados, exibida como contagem, sem estimar valores faltantes.
 - Participação da rede nas visualizações = soma conhecida da rede / soma conhecida da seleção, somente com denominador positivo.
-- Publicações mensais = contagem por mês da data de publicação; inclui meses intermediários sem registros. Com filtro de mês, mostra somente o mês selecionado.
+- Publicações mensais = contagem por mês da data de publicação; inclui meses intermediários sem registros. A comparação mensal mantém os outros filtros e exibe o intervalo próprio da visão; o mês selecionado fica destacado.
 - Publicações por cidade = número de registros que citam a cidade ao menos uma vez. Um mesmo registro pode entrar em mais de uma cidade e uma única vez no total geral.
-- Destaque = registro com maior visualização informada; empate é ordenado por data mais recente. Sem informação, não se escolhe destaque por visualizações.
+- Ranking de engajamento = soma conhecida de curtidas, comentários e compartilhamentos por publicação, em ordem decrescente, com desempate por data e identidade. No mapa da visão direta, a seleção de UF restringe o ranking aos registros que mencionam aquela UF. Na visão indireta, a lista inicia ordenada por engajamento.
 
 Não calculamos crescimento mensal, taxa de engajamento sobre denominador incompleto, alcance único, número de eventos, participantes, impacto social ou cobertura da população. As métricas entre plataformas não têm garantia de equivalência metodológica.
 
 ## Separação de responsabilidades
 
-`scripts/import_data.py` é responsável por validar e normalizar a fonte. `src/services/data.js` carrega e verifica o contrato de interface e os conteúdos editoriais. `src/data/metrics.js` calcula indicadores e filtros sem acessar o DOM. `src/data/news.js` organiza as notícias sem alterar as métricas. `src/charts/` e `src/components/` recebem dados prontos. `src/pages/` define a narrativa. `src/app.js` controla navegação e eventos. `src/styles/` define somente a apresentação.
+`scripts/import_data.py` é responsável por validar e normalizar a fonte. `src/services/data.js` carrega e verifica o contrato de interface e os conteúdos editoriais. `src/data/metrics.js` calcula indicadores e filtros sem acessar o DOM. `src/data/news.js` seleciona as publicações indiretas sem alterar as métricas. `src/charts/` e `src/components/` recebem dados prontos. `src/pages/` define a narrativa. `src/app.js` controla navegação e eventos. `src/styles/` define somente a apresentação.
 
 Uma futura camada de eventos deverá ter identidade e relacionamento explícitos. Não acrescente métricas de eventos às publicações sem controlar essa granularidade: isso pode duplicar quantidades e induzir interpretações incorretas.

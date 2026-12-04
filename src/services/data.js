@@ -6,9 +6,14 @@ async function getJSON(url) {
 }
 export function validateData(data) {
   if(data.schemaVersion!==1 || !Array.isArray(data.records) || !Array.isArray(data.news) || !data.meta?.dateStart || !data.meta?.dateEnd) throw new Error('Formato de dados incompatível. Execute a importação da planilha.');
-  for(const row of [...data.records,...data.news]) {
-    if(!row.id || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || typeof row.description!=='string' || typeof row.network!=='string' || !Array.isArray(row.places)) throw new Error('Publicação incompleta no arquivo de dados.');
-    for(const key of ['views','likes','comments','shares']) if(row[key]!==null && (!Number.isSafeInteger(row[key]) || row[key]<0)) throw new Error('Métrica inválida no arquivo de dados.');
+  for(const records of [data.records,data.news]) {
+    const ids=new Set();
+    for(const row of records) {
+      if(!row.id || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || typeof row.description!=='string' || typeof row.network!=='string' || !Array.isArray(row.places)) throw new Error('Publicação incompleta no arquivo de dados.');
+      if(ids.has(row.id))throw new Error('Publicação repetida dentro da mesma visão. Revise a planilha.');
+      ids.add(row.id);
+      for(const key of ['views','likes','comments','shares']) if(row[key]!==null && (!Number.isSafeInteger(row[key]) || row[key]<0)) throw new Error('Métrica inválida no arquivo de dados.');
+    }
   }
   return data;
 }
@@ -34,7 +39,7 @@ export function mergeNews(base,editorial) {
 }
 export async function loadData() {
   const config=await getJSON('./config.json');
-  const [data,editorial]=await Promise.all([getJSON(config.dataUrl),getJSON(config.newsUrl)]);
+  const data=await getJSON(config.dataUrl);
   validateData(data);
-  return {...data,news:mergeNews(data.news,editorial)};
+  return data;
 }

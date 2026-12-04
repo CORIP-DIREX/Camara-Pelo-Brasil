@@ -25,14 +25,14 @@ export function overview(records) {
   const informed=[likes,comments,shares].filter(s=>s.value!==null);
   return {count:records.length,views:sumKnown(records,'views'),likes,comments,shares,
     interactions:informed.length ? informed.reduce((n,s)=>n+s.value,0) : null,
-    completeInteractions:records.filter(r=>['likes','comments','shares'].every(k=>r[k]!==null)).length,
+    completeInteractions:records.filter(r=>['likes','comments','shares'].every(k=>r[k]!==null&&r[k]!==undefined)).length,
     networks:new Set(records.map(r=>r.network)).size,
     located:records.filter(r=>r.places.length).length,
     cityCount:new Set(records.flatMap(r=>r.places.map(p=>p.city))).size};
 }
-export function byNetwork(records) {
+export function byNetwork(records,metric='views') {
   const groups=Map.groupBy(records,r=>r.network);
-  return [...groups].map(([name,rows])=>({name,count:rows.length,...sumKnown(rows,'views')}))
+  return [...groups].map(([name,rows])=>({name,count:rows.length,...(metric==='interactions'?{value:overview(rows).interactions,known:rows.filter(row=>postEngagement(row)!==null).length,missing:rows.filter(row=>postEngagement(row)===null).length}:sumKnown(rows,'views'))}))
     .sort((a,b)=>(b.value??-1)-(a.value??-1)||a.name.localeCompare(b.name,'pt-BR'));
 }
 export function byCity(records) {
@@ -71,7 +71,11 @@ export function monthSeries(records,start,end) {
   return result;
 }
 export function sortRecords(records,order='date') {
-  return [...records].sort((a,b)=>order==='views' ? (b.views??-1)-(a.views??-1)||b.date.localeCompare(a.date) : b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
+  return [...records].sort((a,b)=>(order==='views'?(b.views??-1)-(a.views??-1):order==='engagement'?(postEngagement(b)??-1)-(postEngagement(a)??-1):0)||(order==='oldest'?a.date.localeCompare(b.date):b.date.localeCompare(a.date))||a.id.localeCompare(b.id));
+}
+export function dateExtent(records) {
+  const dates=records.map(record=>record.date).sort();
+  return dates.length?{start:dates[0],end:dates.at(-1)}:null;
 }
 export function topPost(records) { return sortRecords(records.filter(r=>r.views!==null),'views')[0] ?? null; }
 export function postEngagement(record) {
