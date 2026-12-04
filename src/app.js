@@ -4,7 +4,7 @@ import {selectNews} from './data/news.js';
 import {renderDashboard} from './pages/dashboard.js';
 import {newsControls,renderNews} from './pages/news.js';
 import {showPost,showMethodology} from './components/modal.js';
-import {date,escape as e,csvValue} from './utils/format.js';
+import {dateRange,escape as e,csvValue} from './utils/format.js';
 const state={filters:{...EMPTY_FILTERS},page:1,order:'date'};
 const newsState={search:'',network:'',order:'newest'};
 let data;
@@ -59,7 +59,7 @@ window.addEventListener('hashchange',()=>{if(data)switchTab(location.hash==='#no
 async function boot() {
   try {
     data=await loadData();
-    document.querySelector('#source-period').textContent=`Publicações de ${date(data.meta.dateStart)} a ${date(data.meta.dateEnd)}`;
+    document.querySelector('#source-period').textContent=dateRange(data.meta.dateStart,data.meta.dateEnd);
     renderAnalytics();news.innerHTML=newsControls(data.news);refreshNews();
     document.querySelector('#loading').remove();document.querySelector('#app-content').hidden=false;
     switchTab(location.hash==='#noticias'?'news':'analytics');
