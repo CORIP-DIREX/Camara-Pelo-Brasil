@@ -13,6 +13,9 @@ export function filterRecords(records, filters) {
     (!city?.length || city.some(value=>value===UNKNOWN ? !r.places.length : r.places.some(p=>p.city===value))) &&
     (!proposal?.length || proposal.some(value=>value===UNKNOWN ? !r.proposal : r.proposal===value)));
 }
+export function recordsInState(records,uf='') {
+  return uf?records.filter(record=>record.places.some(place=>place.uf===uf)):records;
+}
 export function sumKnown(records,key) {
   const values=records.map(r=>r[key]).filter(v=>v!==null && v!==undefined);
   return {value:values.length ? values.reduce((a,b)=>a+b,0) : null,known:values.length,missing:records.length-values.length};

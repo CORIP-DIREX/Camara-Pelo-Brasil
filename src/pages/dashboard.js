@@ -13,7 +13,7 @@ import {selectField} from '../components/select.js';
 export function renderDashboard(data,state,{includeFilters=true}={}) {
   const rows=filterRecords(data.records,state.filters);
   const stats=overview(rows),networks=byNetwork(rows);
-  const map=rows.length?mapParts(rows):null;
+  const map=rows.length?mapParts(rows,{selectedUf:state.mapUf||''}):null;
   const series=monthSeries(filterRecords(data.records,{...state.filters,period:''}),data.meta.dateStart,data.meta.dateEnd);
   const networkComparison=byNetwork(filterRecords(data.records,{...state.filters,network:''}));
   const peak=[...series].sort((a,b)=>b.count-a.count)[0];
@@ -28,10 +28,10 @@ export function renderDashboard(data,state,{includeFilters=true}={}) {
       <section class="panel timeline-panel"><div class="section-heading"><span class="eyebrow">Ao longo do tempo</span><h3>Quando as publicações se concentram?</h3><p>${e(fullMonth(peak.key).replace(/^./,c=>c.toUpperCase()))} ${series.filter(s=>s.count===peak.count).length>1?'está entre os meses com mais registros, com':'reúne'} <strong>${n(peak.count)} publicações</strong> na comparação mensal.</p><span class="chart-hint">${icon('filter')}Selecione um mês para filtrar</span></div>${monthlyChart(series,state.filters.period)}<div class="chart-footnote">A comparação entre meses mantém os filtros de rede, cidade e proposta. A base começa em ${date(data.meta.dateStart)} e termina em ${date(data.meta.dateEnd)}. Meses vazios não comprovam ausência de atividades.</div></section>
       <section class="panel"><div class="section-heading"><span class="eyebrow">Entre as redes</span><h3>Onde estão as visualizações?</h3><p>Volume informado em cada plataforma.</p><span class="chart-hint">${icon('filter')}Selecione uma rede para filtrar</span></div>${networkChart(networkComparison,state.filters.network)}<p class="chart-footnote">A comparação entre redes mantém os filtros de período, cidade e proposta. As plataformas medem visualizações de maneiras diferentes; os valores não representam pessoas únicas.</p></section>
     </div>
-    <section class="panel geography-panel engagement-map" aria-labelledby="geography-title">
+    <section class="panel geography-panel engagement-map" aria-labelledby="geography-title" data-pinned="${e(state.mapUf||'')}">
       <div class="territory-grid">
-        <div class="territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3 id="geography-title">Engajamento das publicações pelo Brasil</h3><p>${n(stats.located)} de ${n(stats.count)} postagens da seleção têm cidades identificadas nos textos.</p><span class="chart-hint">${icon('pin')}Passe sobre uma UF para ver postagens e engajamento</span></div>${map.canvas}</div>
-        <aside class="territory-sidebar" aria-label="Ranking de postagens por engajamento">${engagementRanking(rows,{embedded:true})}</aside>
+        <div class="territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3 id="geography-title">Engajamento das publicações pelo Brasil</h3><p>${n(stats.located)} de ${n(stats.count)} postagens da seleção têm cidades identificadas nos textos.</p><span class="chart-hint">${icon('pin')}Passe sobre uma UF para consultar. Clique ou toque para filtrar o ranking.</span></div>${map.canvas}</div>
+        <aside class="territory-sidebar" aria-label="Ranking de postagens por engajamento" aria-live="polite" aria-atomic="false">${engagementRanking(rows,{embedded:true,uf:state.mapUf||''})}</aside>
       </div>
       <section class="map-guide-panel" aria-labelledby="map-legend-title"><div class="section-heading"><span class="eyebrow">Como ler o mapa</span><h3 id="map-legend-title">Legenda do mapa</h3></div>${map.legend}${map.readout}<p class="map-explanation">Tons mais escuros indicam um total maior de interações informadas.</p><p class="map-explanation"><strong>${n(stats.count-stats.located)} postagens sem cidade identificada ficam fora do mapa.</strong> Cada postagem conta uma vez por UF citada e pode aparecer em mais de uma UF. Todos os filtros são aplicados.</p><a class="map-source" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener noreferrer">Malha geográfica: IBGE</a></section>${map.templates}
     </section>

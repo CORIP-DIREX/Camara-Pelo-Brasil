@@ -42,6 +42,8 @@
   .map-guide-panel>.section-heading{margin-bottom:18px}
   .map-explanation{font-size:.75rem;line-height:1.65;margin-top:13px;color:#587777}
   .engagement-ranking-panel .section-heading p{font-size:.8125rem;line-height:1.55;margin-top:6px}
+  .ranking-state-filter{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:6px 10px;margin-top:10px;border:1px solid #b9d9c9;border-radius:20px;background:#e8f5ee;color:#17634b;font-size:.75rem;font-weight:600;text-align:left}
+  .ranking-state-filter .icon{width:14px;height:14px}
   .engagement-ranking{list-style:none;padding:0;display:grid;gap:10px}
   .engagement-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;align-items:center;padding:14px;border:1px solid #d7e6df;border-radius:12px;background:#f7fbf9}
   .ranking-value{display:block;font-size:1.9rem;line-height:1.1;letter-spacing:-.045em;font-weight:650;font-variant-numeric:tabular-nums;color:#114c3c}

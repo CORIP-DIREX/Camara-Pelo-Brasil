@@ -4,11 +4,12 @@ import {selectNews} from './data/news.js';
 import {renderDashboard} from './pages/dashboard.js';
 import {newsControls,newsFilterBar,renderNews} from './pages/news.js';
 import {filterBar,filterChips} from './components/filters.js';
+import {engagementRanking} from './components/engagement-ranking.js';
 import {showPost,showMethodology,showSummary} from './components/modal.js';
 import {initSelects,closeSelects} from './components/select.js';
 import {initMaps} from './charts/brazil-map.js';
 import {dateRange,escape as e,csvValue,number as n} from './utils/format.js';
-const state={filters:{...EMPTY_FILTERS},page:1,order:'date'};
+const state={filters:{...EMPTY_FILTERS},page:1,order:'date',mapUf:''};
 const newsState={search:'',network:[],order:'newest'};
 let filtersExpanded=!window.matchMedia('(max-width:780px)').matches;
 let data;
@@ -76,6 +77,13 @@ function downloadSelection() {
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download='camara-pelo-brasil-selecao.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+document.addEventListener('map-selection-change',event=>{
+  const root=event.target.closest('.geography-panel');
+  if(!data||!root||!analytics.contains(root))return;
+  state.mapUf=event.detail.uf;
+  root.querySelector('.territory-sidebar').innerHTML=engagementRanking(filterRecords(data.records,state.filters),{embedded:true,uf:state.mapUf});
+});
 document.addEventListener('click',event=>{
   const target=event.target.closest('button');
   if(!target||!data)return;
@@ -102,7 +110,7 @@ document.addEventListener('click',event=>{
   }
   if(target.dataset.post) {const record=data.records.find(r=>r.id===target.dataset.post);if(record)showPost(record);}
   if(target.dataset.news) {const record=selectNews(data.news,newsState).groups.find(r=>r.id===target.dataset.news);if(record)showPost(record,true);}
-  if(['reset-filters','empty-reset'].includes(target.id)) {state.filters={...EMPTY_FILTERS};state.page=1;renderAnalytics('filter-period-trigger');announceSelection();}
+  if(['reset-filters','empty-reset'].includes(target.id)) {state.filters={...EMPTY_FILTERS};state.mapUf='';state.page=1;renderAnalytics('filter-period-trigger');announceSelection();}
   if(target.id==='next-page'||target.id==='previous-page') {state.page+=target.id==='next-page'?1:-1;renderAnalytics();document.querySelector('.publications-panel').scrollIntoView({block:'start'});}
   if(target.id==='download-csv') downloadSelection();
   if(target.id==='reset-news') {Object.assign(newsState,{search:'',network:[],order:'newest'});renderNewsControls();refreshNews();filtersExpanded=true;updateDock();document.querySelector('#news-search').focus();}

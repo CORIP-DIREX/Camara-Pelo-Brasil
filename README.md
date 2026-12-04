@@ -12,6 +12,8 @@ O build publica os estilos e módulos em uma pasta identificada pelo conteúdo d
 
 O mapa usa a malha das 27 UFs do IBGE e acompanha os filtros do painel. Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou toque em um estado para consultar postagens e engajamento; pelo teclado, use Tab para entrar no mapa e as setas para navegar.
 
+Clique ou toque em uma UF (ou pressione Enter com o estado em foco) para exibir no ranking apenas as publicações daquele estado, mantendo os filtros de período, rede, cidade e proposta. O estado permanece selecionado enquanto esses filtros mudam. Para voltar ao ranking geral da seleção, clique novamente na UF, use Escape no mapa ou remova a indicação do estado no ranking.
+
 As UFs vêm das cidades reconhecidas nos textos. Uma postagem conta uma vez em cada UF citada, mesmo quando menciona várias cidades do mesmo estado. Postagens sem cidade identificada ficam fora do mapa. Estados sem postagens, métricas ausentes e engajamento zero têm tratamentos distintos. A fonte geográfica e a geração do SVG estão em [data/geography/README.md](data/geography/README.md).
 
 ## Executar no VS Code
