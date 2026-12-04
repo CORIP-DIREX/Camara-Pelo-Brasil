@@ -1,4 +1,7 @@
 const paths = {
+  chevron:'<path d="m7 10 5 5 5-5"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/>',
   chart:'<path d="M4 19h16M7 15V9m5 6V5m5 10v-4"/>',
   news:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',

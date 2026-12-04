@@ -1,5 +1,14 @@
 import {escape as e,number as n,date,safeUrl} from '../utils/format.js';
 import {icon} from './icons.js';
+import {overview} from '../data/metrics.js';
+import {networkLabel} from './social.js';
+export function showSummary(records,metric) {
+  const titles={count:'Publicações na seleção',views:'Visualizações informadas',interactions:'Interações informadas'};
+  const summary=overview(records),value=s=>metric==='views'?s.views.value:metric==='interactions'?s.interactions:s.count;
+  const groups=[...Map.groupBy(records,r=>r.network)].map(([network,rows])=>({network,summary:overview(rows)})).sort((a,b)=>(value(b.summary)??-1)-(value(a.summary)??-1));
+  const composition=metric==='interactions'?`<dl class="detail-metrics"><div><dt>Curtidas</dt><dd>${n(summary.likes.value)}</dd></div><div><dt>Comentários</dt><dd>${n(summary.comments.value)}</dd></div><div><dt>Compartilhamentos</dt><dd>${n(summary.shares.value)}</dd></div></dl>`:'';
+  showDialog(titles[metric],`<div class="summary-total"><strong>${n(value(summary))}</strong><span>${e(titles[metric].toLowerCase())}</span></div>${composition}<p class="summary-guide">Selecione uma rede na tabela para explorar suas publicações.</p><table class="metric-breakdown"><caption>Detalhamento da seleção atual por rede social</caption><thead><tr><th scope="col">Rede social</th><th scope="col">${metric==='count'?'Publicações':metric==='views'?'Visualizações':'Interações'}</th></tr></thead><tbody>${groups.map(group=>`<tr><th scope="row"><button class="summary-network" data-summary-network="${e(group.network)}">${networkLabel(group.network)}</button></th><td>${n(value(group.summary))}</td></tr>`).join('')}</tbody></table><p class="chart-footnote">${metric==='views'?`${n(summary.views.known)} de ${n(summary.count)} publicações possuem visualizações informadas. Os valores não representam pessoas únicas.`:metric==='interactions'?'A soma inclui apenas curtidas, comentários e compartilhamentos informados. Campos ausentes não são considerados zero.':'Cada publicação da seleção é contada uma vez. Os filtros ativos são preservados.'}</p><button class="button primary-button" data-explore-order="${metric==='views'?'views':'date'}">Explorar as publicações desta seleção</button>`);
+}
 export function showDialog(title,body) {
   const dialog=document.querySelector('#detail-dialog');
   const returnFocus=document.activeElement;

@@ -3,18 +3,38 @@ import {EMPTY_FILTERS,filterRecords} from './data/metrics.js';
 import {selectNews} from './data/news.js';
 import {renderDashboard} from './pages/dashboard.js';
 import {newsControls,renderNews} from './pages/news.js';
-import {showPost,showMethodology} from './components/modal.js';
-import {dateRange,escape as e,csvValue} from './utils/format.js';
+import {showPost,showMethodology,showSummary} from './components/modal.js';
+import {initSelects,closeSelects} from './components/select.js';
+import {dateRange,escape as e,csvValue,number as n} from './utils/format.js';
 const state={filters:{...EMPTY_FILTERS},page:1,order:'date'};
 const newsState={search:'',network:'',order:'newest'};
 let data;
+let feedbackTimer;
+initSelects();
 const analytics=document.querySelector('#analytics-panel'),news=document.querySelector('#news-panel');
 function renderAnalytics(restoreId) {
   analytics.innerHTML=renderDashboard(data,state);
   if(restoreId) document.getElementById(restoreId)?.focus({preventScroll:true});
 }
 function refreshNews() {document.querySelector('#news-results').innerHTML=renderNews(data.news,newsState);}
+function announceSelection() {
+  const status=document.querySelector('#interaction-status');
+  status.textContent=`${n(filterRecords(data.records,state.filters).length)} publicações na seleção${state.filters.network?' · '+state.filters.network:''}`;
+  status.hidden=false;clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>status.hidden=true,4000);
+}
+function applyFilter(key,value,restoreId) {
+  if(!Object.hasOwn(state.filters,key))return;
+  state.filters[key]=value;state.page=1;
+  renderAnalytics(restoreId||'filter-'+key+'-trigger');announceSelection();
+}
+function explorePublications(order) {
+  document.querySelector('#detail-dialog').close();
+  state.order=order;state.page=1;renderAnalytics();
+  document.querySelector('.publications-panel').scrollIntoView({block:'start'});
+  document.querySelector('#post-order-trigger').focus({preventScroll:true});
+}
 function switchTab(tab) {
+  closeSelects();
   const isNews=tab==='news';
   analytics.hidden=isNews;news.hidden=!isNews;
   for(const button of document.querySelectorAll('[role="tab"]')) {
@@ -35,18 +55,35 @@ document.addEventListener('click',event=>{
   if(!target||!data)return;
   if(target.dataset.tab) switchTab(target.dataset.tab);
   if(target.hasAttribute('data-methodology')) showMethodology(data);
+  if(target.dataset.summary)showSummary(filterRecords(data.records,state.filters),target.dataset.summary);
+  if(target.hasAttribute('data-explore-order'))explorePublications(target.dataset.exploreOrder);
+  if(target.dataset.summaryNetwork) {
+    document.querySelector('#detail-dialog').close();applyFilter('network',target.dataset.summaryNetwork);
+    document.querySelector('.filter-panel').scrollIntoView({block:'start'});
+  }
+  if(target.dataset.chartFilter)applyFilter(target.dataset.chartFilter,state.filters[target.dataset.chartFilter]===target.dataset.chartValue?'':target.dataset.chartValue,target.id);
+  if(target.dataset.clearFilter)applyFilter(target.dataset.clearFilter,'');
+  if(target.dataset.quickFilter) {
+    applyFilter(target.dataset.quickFilter,target.dataset.quickValue);
+    document.querySelector('.filter-panel').scrollIntoView({block:'start'});
+  }
+  if(target.dataset.newsNetwork) {
+    newsState.network=target.dataset.newsNetwork;news.innerHTML=newsControls(data.news,newsState);refreshNews();
+    document.querySelector('#news-network-trigger').focus({preventScroll:true});
+    news.scrollIntoView({block:'start'});
+  }
   if(target.dataset.post) {const record=data.records.find(r=>r.id===target.dataset.post);if(record)showPost(record);}
   if(target.dataset.news) {const record=selectNews(data.news,newsState).groups.find(r=>r.id===target.dataset.news);if(record)showPost(record,true);}
-  if(['reset-filters','empty-reset'].includes(target.id)) {state.filters={...EMPTY_FILTERS};state.page=1;renderAnalytics('filter-period');}
+  if(['reset-filters','empty-reset'].includes(target.id)) {state.filters={...EMPTY_FILTERS};state.page=1;renderAnalytics('filter-period-trigger');announceSelection();}
   if(target.id==='next-page'||target.id==='previous-page') {state.page+=target.id==='next-page'?1:-1;renderAnalytics();document.querySelector('.publications-panel').scrollIntoView({block:'start'});}
   if(target.id==='download-csv') downloadSelection();
-  if(target.id==='reset-news') {Object.assign(newsState,{search:'',network:'',order:'newest'});news.innerHTML=newsControls(data.news);refreshNews();document.querySelector('#news-search').focus();}
+  if(target.id==='reset-news') {Object.assign(newsState,{search:'',network:'',order:'newest'});news.innerHTML=newsControls(data.news,newsState);refreshNews();document.querySelector('#news-search').focus();}
 });
 document.addEventListener('change',event=>{
   if(!data)return;
   const target=event.target;
-  if(target.dataset.filter) {state.filters[target.dataset.filter]=target.value;state.page=1;renderAnalytics(target.id);}
-  if(target.id==='post-order') {state.order=target.value;state.page=1;renderAnalytics(target.id);}
+  if(target.dataset.filter)applyFilter(target.dataset.filter,target.value,target.id+'-trigger');
+  if(target.id==='post-order') {state.order=target.value;state.page=1;renderAnalytics(target.id+'-trigger');}
   if(target.id==='news-network') {newsState.network=target.value;refreshNews();}
   if(target.id==='news-order') {newsState.order=target.value;refreshNews();}
 });
@@ -60,7 +97,8 @@ async function boot() {
   try {
     data=await loadData();
     document.querySelector('#source-period').textContent=dateRange(data.meta.dateStart,data.meta.dateEnd);
-    renderAnalytics();news.innerHTML=newsControls(data.news);refreshNews();
+    renderAnalytics();news.innerHTML=newsControls(data.news,newsState);refreshNews();
+    const status=document.createElement('div');status.id='interaction-status';status.className='interaction-status';status.setAttribute('role','status');status.hidden=true;document.body.append(status);
     document.querySelector('#loading').remove();document.querySelector('#app-content').hidden=false;
     switchTab(location.hash==='#noticias'?'news':'analytics');
     document.querySelectorAll('[data-methodology]').forEach(b=>b.disabled=false);
