@@ -1,0 +1,5 @@
+import {escape as e,number as n,date,plain,shorten} from '../utils/format.js';
+export function postList(records,page=1,size=5) {
+  const start=(page-1)*size;
+  return `<div class="post-list">${records.slice(start,start+size).map(r=>`<article class="post-row"><div class="post-date"><time datetime="${r.date}">${date(r.date)}</time><span>${e(r.network)}</span></div><div class="post-content"><button class="text-button post-title" data-post="${e(r.id)}">${e(shorten(plain(r.description),135))}</button><div class="post-tags"><span>${e(r.format)}</span>${r.proposal?`<span>${e(r.proposal)}</span>`:''}${r.places.map(p=>`<span>${e(p.city)} · ${e(p.uf)}</span>`).join('')}</div></div><div class="post-value"><strong>${n(r.views)}</strong><span>visualizações</span></div></article>`).join('')}</div><div class="pagination"><span>${n(start+1)}–${n(Math.min(start+size,records.length))} de ${n(records.length)} publicações</span><div><button class="button subtle" id="previous-page" ${page===1?'disabled':''}>Anterior</button><button class="button subtle" id="next-page" ${start+size>=records.length?'disabled':''}>Próxima</button></div></div>`;
+}

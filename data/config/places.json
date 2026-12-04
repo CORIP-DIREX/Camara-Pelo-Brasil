@@ -1,0 +1,11 @@
+[
+  {"city":"Porto Alegre","uf":"RS","region":"Sul","aliases":["Porto Alegre"]},
+  {"city":"Florianópolis","uf":"SC","region":"Sul","aliases":["Florianópolis"]},
+  {"city":"Belo Horizonte","uf":"MG","region":"Sudeste","aliases":["Belo Horizonte"]},
+  {"city":"São Paulo","uf":"SP","region":"Sudeste","aliases":["São Paulo"]},
+  {"city":"Rio de Janeiro","uf":"RJ","region":"Sudeste","aliases":["Rio de Janeiro"]},
+  {"city":"Fortaleza","uf":"CE","region":"Nordeste","aliases":["Fortaleza"]},
+  {"city":"João Pessoa","uf":"PB","region":"Nordeste","aliases":["João Pessoa"]},
+  {"city":"Salvador","uf":"BA","region":"Nordeste","aliases":["Salvador"]},
+  {"city":"Manaus","uf":"AM","region":"Norte","aliases":["Manaus"]}
+]

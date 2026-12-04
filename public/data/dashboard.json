@@ -1,0 +1,3277 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "sourceFile": "Camara_Pelo_Brasil.xlsx",
+    "sourceSha256": "f0529426f4caf3fab93029a47a280420acdda29cdfec0180af2ca60234772c75",
+    "importedAt": "2026-12-04T14:34:55.378325+00:00",
+    "dateStart": "2025-09-30",
+    "dateEnd": "2026-07-06",
+    "metricCollectionDate": null
+  },
+  "quality": {
+    "records": 127,
+    "metrics": {
+      "views": {
+        "total": 145320,
+        "known": 119,
+        "missing": 8,
+        "outlierThreshold": 2696.5,
+        "outlierRows": [
+          5,
+          37,
+          42,
+          55,
+          66,
+          74,
+          91,
+          93,
+          97,
+          103,
+          127
+        ]
+      },
+      "likes": {
+        "total": 1069,
+        "known": 87,
+        "missing": 40,
+        "outlierThreshold": 24.75,
+        "outlierRows": [
+          2,
+          5,
+          37,
+          42,
+          55,
+          66,
+          74,
+          75,
+          77,
+          93,
+          97,
+          103,
+          127
+        ]
+      },
+      "comments": {
+        "total": 634,
+        "known": 87,
+        "missing": 40,
+        "outlierThreshold": 5.0,
+        "outlierRows": [
+          5,
+          25,
+          42,
+          55,
+          57,
+          66,
+          74,
+          83,
+          90,
+          93,
+          97,
+          100,
+          103,
+          124,
+          127,
+          128
+        ]
+      },
+      "shares": {
+        "total": 267,
+        "known": 127,
+        "missing": 0,
+        "outlierThreshold": 5.0,
+        "outlierRows": [
+          2,
+          4,
+          14,
+          37,
+          53,
+          55,
+          56,
+          57,
+          66,
+          74,
+          75,
+          76,
+          91,
+          93,
+          127
+        ]
+      }
+    },
+    "missingProposal": 23,
+    "invalidLinks": 42,
+    "withoutPlace": 27,
+    "networks": {
+      "YouTube": 19,
+      "Instagram": 52,
+      "Facebook": 19,
+      "X": 15,
+      "Threads": 14,
+      "Bluesky": 8
+    },
+    "completeInteractions": 87,
+    "proposalTextMismatches": [
+      {
+        "row": 4,
+        "column": "PLP 108/2021",
+        "text": [
+          "PLP 10/2021"
+        ]
+      },
+      {
+        "row": 70,
+        "column": "PLP 108/2021",
+        "text": [
+          "PLP 108/202"
+        ]
+      },
+      {
+        "row": 71,
+        "column": "PLP 108/2021",
+        "text": [
+          "PLP 108/202"
+        ]
+      },
+      {
+        "row": 72,
+        "column": "PLP 108/2021",
+        "text": [
+          "PLP 108/202"
+        ]
+      }
+    ],
+    "newsInBase": 6,
+    "ignoredBlankRows": {
+      "Base": [],
+      "Notícia Programa": []
+    },
+    "newsQuality": {
+      "records": 6,
+      "metrics": {
+        "views": {
+          "total": 8007,
+          "known": 6,
+          "missing": 0,
+          "outlierThreshold": 1458.125,
+          "outlierRows": [
+            5
+          ]
+        },
+        "likes": {
+          "total": 100,
+          "known": 5,
+          "missing": 1,
+          "outlierThreshold": 92.5,
+          "outlierRows": []
+        },
+        "comments": {
+          "total": 11,
+          "known": 5,
+          "missing": 1,
+          "outlierThreshold": 2.5,
+          "outlierRows": [
+            5
+          ]
+        },
+        "shares": {
+          "total": 30,
+          "known": 6,
+          "missing": 0,
+          "outlierThreshold": 17.5,
+          "outlierRows": [
+            2
+          ]
+        }
+      },
+      "missingProposal": 2,
+      "invalidLinks": 1,
+      "withoutPlace": 1,
+      "networks": {
+        "YouTube": 3,
+        "Instagram": 2,
+        "Facebook": 1
+      },
+      "completeInteractions": 5,
+      "proposalTextMismatches": [
+        {
+          "row": 4,
+          "column": "PLP 108/2021",
+          "text": [
+            "PLP 10/2021"
+          ]
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "bcfeddc6f6e80486",
+      "sourceSheet": "Base",
+      "sourceRow": 2,
+      "date": "2026-07-06",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Modernização do MEI e do Simples Nacional - Comissão Novo Enquadramento do MEI - 06/07/26",
+      "url": "https://www.youtube.com/watch?v=vSgiJHwCMts",
+      "rawLink": "https://www.youtube.com/watch?v=vSgiJHwCMts",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 759,
+      "likes": 40,
+      "comments": 0,
+      "shares": 18
+    },
+    {
+      "id": "b4757bb178437dc7",
+      "sourceSheet": "Base",
+      "sourceRow": 3,
+      "date": "2026-07-02",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL - RIO DE JANEIRO",
+      "url": null,
+      "rawLink": "1.81180642998731e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1084,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "a4ac92d5e0c2dfe0",
+      "sourceSheet": "Base",
+      "sourceRow": 4,
+      "date": "2026-07-02",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Quem é MEI ou dono de pequena empresa sabe: cada real no faturamento faz diferença. A Câmara foi até o Rio de Janeiro ouvir quem vive isso na prática, e as histórias dos empreendedores fortalecem a proposta que amplia o limite de faturamento do MEI para R$ 140 mil [PLP 10/2021].\n\nE mudança pode estar mais perto do que você imagina. \n\nAcompanhe tudo aqui nas nossas redes e fique por dentro!\n\n#MEI #CamaraDeDeputados #SimplesNacional",
+      "url": "https://www.facebook.com/reel/2522187591566063/",
+      "rawLink": "https://www.facebook.com/reel/2522187591566063/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 971,
+      "likes": 5,
+      "comments": 1,
+      "shares": 8
+    },
+    {
+      "id": "810deee4ad956875",
+      "sourceSheet": "Base",
+      "sourceRow": 5,
+      "date": "2026-07-02",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "Quem é MEI ou dono de pequena empresa sabe: cada real no faturamento faz diferença. A Câmara foi até o Rio de Janeiro ouvir quem vive isso na prática, e as histórias dos empreendedores fortalecem a proposta que amplia o limite de faturamento do MEI para R$ 140 mil [PLP 10/2021].\n\nE mudança pode estar mais perto do que você imagina. \n\nAcompanhe tudo aqui nas nossas redes e fique por dentro!\n\n#MEI #CamaraDeDeputados #SimplesNacional",
+      "url": "https://www.instagram.com/reel/DaTd_JaAAy_/",
+      "rawLink": "https://www.instagram.com/reel/DaTd_JaAAy_/",
+      "proposal": "PLP 10/2021",
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 4188,
+      "likes": 46,
+      "comments": 10,
+      "shares": 4
+    },
+    {
+      "id": "96ba978f19b932dd",
+      "sourceSheet": "Base",
+      "sourceRow": 6,
+      "date": "2026-07-01",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Câmara pelo Brasil discute no Rio de Janeiro novo limite do microempreendedor individual -- 01/07/26",
+      "url": "https://www.youtube.com/watch?v=rFulMJj9Ggw",
+      "rawLink": "https://www.youtube.com/watch?v=rFulMJj9Ggw",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 132,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "3f9c65cf0cfca904",
+      "sourceSheet": "Base",
+      "sourceRow": 7,
+      "date": "2026-06-30",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil leva debate sobre MEI ao Rio de Janeiro - 30/06/26 #shorts",
+      "url": "https://www.youtube.com/watch?v=44WUPEp4rMw",
+      "rawLink": "https://www.youtube.com/watch?v=44WUPEp4rMw",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 873,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "910be5c07168c346",
+      "sourceSheet": "Base",
+      "sourceRow": 8,
+      "date": "2026-06-26",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil - Fortaleza: Dep. Jorge Goetten, relator - 26/6/26 #mei #simplesnacional #shorts",
+      "url": "https://www.youtube.com/watch?v=bteAiKIXp8M",
+      "rawLink": "https://www.youtube.com/watch?v=bteAiKIXp8M",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 444,
+      "likes": 1,
+      "comments": 0,
+      "shares": 1
+    },
+    {
+      "id": "e3fb3caf219ab817",
+      "sourceSheet": "Base",
+      "sourceRow": 9,
+      "date": "2026-06-26",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil - Fortaleza: Dep. Luiz Gastão (PSD-CE) - 26/6/26 #mei #simplesnacional #shorts",
+      "url": "https://www.youtube.com/watch?v=XuiEuC1NYdk",
+      "rawLink": "https://www.youtube.com/watch?v=XuiEuC1NYdk",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 1373,
+      "likes": 22,
+      "comments": 1,
+      "shares": 1
+    },
+    {
+      "id": "fa60c7a039a6bb2c",
+      "sourceSheet": "Base",
+      "sourceRow": 10,
+      "date": "2026-06-26",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL, FORTALEZA",
+      "url": null,
+      "rawLink": "1.84316134781262e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 1675,
+      "likes": null,
+      "comments": null,
+      "shares": 2
+    },
+    {
+      "id": "a5bde44afe0ac2c7",
+      "sourceSheet": "Base",
+      "sourceRow": 11,
+      "date": "2026-06-26",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O novo enquadramento do MEI e a atualização do Simples Nacional são temas do Programa Câmara pelo Brasil. As discussões acontecem no contexto do [PLP 108/2021], direto da Câmara Municipal de Fortaleza. Acompanhe ao vivo:",
+      "url": "https://x.com/camaradeputados/status/2070492434178449743",
+      "rawLink": "https://x.com/camaradeputados/status/2070492434178449743",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 2377,
+      "likes": 3,
+      "comments": 1,
+      "shares": 0
+    },
+    {
+      "id": "22225c81a7592d29",
+      "sourceSheet": "Base",
+      "sourceRow": 12,
+      "date": "2026-06-26",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Reajuste anual automático do teto de faturamento do MEI foi defendido por representantes da indústria, do comércio e de serviços em debate promovido pelo Câmara pelo Brasil em Fortaleza (CE). Saiba mais:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid0H67vzah8ppeEbDk4y6Gu6sVuC2RVQymJw2JrkAZ2e4vomVkh4bLtE2fZ34M65zNEl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid0H67vzah8ppeEbDk4y6Gu6sVuC2RVQymJw2JrkAZ2e4vomVkh4bLtE2fZ34M65zNEl",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 562,
+      "likes": 4,
+      "comments": 1,
+      "shares": 1
+    },
+    {
+      "id": "b490ffbbe5d48fd5",
+      "sourceSheet": "Base",
+      "sourceRow": 13,
+      "date": "2026-06-26",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "Reajuste anual automático do teto de faturamento do MEI foi defendido por representantes da indústria, do comércio e de serviços em debate promovido pelo Câmara pelo Brasil em Fortaleza (CE). Saiba mais:",
+      "url": "https://x.com/camaradeputados/status/2070624241070793000",
+      "rawLink": "https://x.com/camaradeputados/status/2070624241070793000",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 1738,
+      "likes": 2,
+      "comments": 2,
+      "shares": 1
+    },
+    {
+      "id": "c52ebe0ea28c141d",
+      "sourceSheet": "Base",
+      "sourceRow": 14,
+      "date": "2026-06-26",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Fortaleza | Câmara pelo Brasil debate modernização do MEI e do Simples Nacional - 26/06/26",
+      "url": "https://www.youtube.com/watch?v=-1jI5bgEKBU",
+      "rawLink": "https://www.youtube.com/watch?v=-1jI5bgEKBU",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 338,
+      "likes": 14,
+      "comments": 3,
+      "shares": 12
+    },
+    {
+      "id": "51a48ea8073e2203",
+      "sourceSheet": "Base",
+      "sourceRow": 15,
+      "date": "2026-06-26",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "O novo enquadramento do MEI e a atualização do Simples Nacional são temas do Programa Câmara pelo Brasil. As discussões acontecem no contexto do [PLP 108/2021], direto da Câmara Municipal de Fortaleza. Acompanhe ao vivo: youtube.com/live…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DaDM1MtlhfG",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DaDM1MtlhfG",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 25,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "096f23407f45ad7f",
+      "sourceSheet": "Base",
+      "sourceRow": 16,
+      "date": "2026-06-26",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "Reajuste anual automático do teto de faturamento do MEI foi defendido por representantes da indústria, do comércio e de serviços em debate promovido pelo Câmara pelo Brasil em Fortaleza (CE). Saiba mais: cd.leg.br/0JFp5…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DaEIwgplswg",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DaEIwgplswg",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 21,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "00b1eed13668bebb",
+      "sourceSheet": "Base",
+      "sourceRow": 17,
+      "date": "2026-06-26",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Deputados comentam modernização do MEI e do Simples Nacional no Câmara pelo Brasil - 26/06/2026",
+      "url": "https://www.youtube.com/watch?v=Z7jlguqUmks",
+      "rawLink": "https://www.youtube.com/watch?v=Z7jlguqUmks",
+      "proposal": null,
+      "places": [],
+      "views": 141,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "92c8b431a6bf1435",
+      "sourceSheet": "Base",
+      "sourceRow": 18,
+      "date": "2026-06-26",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil - Fortaleza: Luiz Fernando Bittencourt (Fecomércio-CE) - 26/6/26 #mei #shorts",
+      "url": "https://www.youtube.com/watch?v=tHBO3FnPjng",
+      "rawLink": "https://www.youtube.com/watch?v=tHBO3FnPjng",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 274,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1d4be9686e6bc90f",
+      "sourceSheet": "Base",
+      "sourceRow": 19,
+      "date": "2026-06-26",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Câmara pelo Brasil leva a Fortaleza discussão sobre novos limites do MEI - 26/06/26",
+      "url": "https://www.youtube.com/watch?v=bEPf5-Rs9WM",
+      "rawLink": "https://www.youtube.com/watch?v=bEPf5-Rs9WM",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 349,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1e272d0242b3ef5c",
+      "sourceSheet": "Base",
+      "sourceRow": 20,
+      "date": "2026-06-26",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O novo enquadramento do MEI e a atualização do Simples Nacional são temas do Programa Câmara pelo Brasil. As discussões acontecem no contexto do [PLP 108/2021], direto da Câmara Municipal de Fortaleza. Acompanhe ao vivo:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid02m2aXaYYtYMfEdGe6uj1GbfM5gGDQrVkPE6K41i5pcpaHYcLpK6p75UAmfi6oPf2Fl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid02m2aXaYYtYMfEdGe6uj1GbfM5gGDQrVkPE6K41i5pcpaHYcLpK6p75UAmfi6oPf2Fl",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Fortaleza",
+          "uf": "CE",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 543,
+      "likes": 3,
+      "comments": 2,
+      "shares": 1
+    },
+    {
+      "id": "b13648c3a48fc0fc",
+      "sourceSheet": "Base",
+      "sourceRow": 21,
+      "date": "2026-06-25",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil leva a Belo Horizonte discussão sobre novos limites do MEI - 25/06/26",
+      "url": "https://www.youtube.com/watch?v=IF719H4EIQc",
+      "rawLink": "https://www.youtube.com/watch?v=IF719H4EIQc",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 973,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "c2c601d2b95ae7ec",
+      "sourceSheet": "Base",
+      "sourceRow": 22,
+      "date": "2026-06-25",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL, BELO HORIZONTE-MG",
+      "url": null,
+      "rawLink": "1.81267225007271e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 982,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "9aa2e85fd2af1b42",
+      "sourceSheet": "Base",
+      "sourceRow": 23,
+      "date": "2026-06-24",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Câmara pelo Brasil - Belo Horizonte - 23/06/2026",
+      "url": "https://www.youtube.com/watch?v=aKo02XkC128",
+      "rawLink": "https://www.youtube.com/watch?v=aKo02XkC128",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 876,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "9ff86690198e85c8",
+      "sourceSheet": "Base",
+      "sourceRow": 24,
+      "date": "2026-06-23",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "ATUALIZAÇÃO DO MEI E DO SIMPLES, DEP. DOMINGOS SÁVIO PL -MG",
+      "url": null,
+      "rawLink": "1.81040128371057e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 846,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "9625fd993b397367",
+      "sourceSheet": "Base",
+      "sourceRow": 25,
+      "date": "2026-06-23",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "A proposta para aumento do limite de faturamento do MEI [PLP 108/2021] está em debate em Belo Horizonte/MG, em mais uma edição do Programa Câmara Pelo Brasil. Deputados ouvem autoridades, sociedade civil e setor produtivo do estado. Acompanhe ao vivo:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid02VJLty1mizdYgBnx2oNVLtfnKX81jifgPbUofAGoMxFeVifYYogsMQeUpayKZhcszl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid02VJLty1mizdYgBnx2oNVLtfnKX81jifgPbUofAGoMxFeVifYYogsMQeUpayKZhcszl",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 522,
+      "likes": 4,
+      "comments": 8,
+      "shares": 1
+    },
+    {
+      "id": "5b8d6be64d24e53a",
+      "sourceSheet": "Base",
+      "sourceRow": 26,
+      "date": "2026-06-23",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "A proposta para aumento do limite de faturamento do MEI [PLP 108/2021] está em debate em Belo Horizonte/MG, em mais uma edição do Programa Câmara Pelo Brasil. Deputados ouvem autoridades, sociedade civil e setor produtivo do estado. Acompanhe ao vivo: youtube.com/live…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZ7eFVKlgFV",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZ7eFVKlgFV",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 43,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "cc04434697695271",
+      "sourceSheet": "Base",
+      "sourceRow": 27,
+      "date": "2026-06-23",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "A proposta para aumento do limite de faturamento do MEI [PLP 108/2021] está em debate em Belo Horizonte/MG, em mais uma edição do Programa Câmara Pelo Brasil. Deputados ouvem autoridades, sociedade civil e setor produtivo do estado. Acompanhe ao vivo:",
+      "url": "https://x.com/camaradeputados/status/2069404482383794337",
+      "rawLink": "https://x.com/camaradeputados/status/2069404482383794337",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1778,
+      "likes": 0,
+      "comments": 1,
+      "shares": 2
+    },
+    {
+      "id": "7b38908e82ae9553",
+      "sourceSheet": "Base",
+      "sourceRow": 28,
+      "date": "2026-06-23",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "ATUALIZAÇÃO DO MEI E DO SIMPLES, DEP. JORGE GOETTEN REPUBLICANOS - SC",
+      "url": null,
+      "rawLink": "1.78656773016519e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 1109,
+      "likes": null,
+      "comments": null,
+      "shares": 3
+    },
+    {
+      "id": "05c37e1bca86ff9d",
+      "sourceSheet": "Base",
+      "sourceRow": 29,
+      "date": "2026-06-23",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "A atualização do limite de faturamento do MEI e do Simples foi debatida em Belo Horizonte (MG) em mais um encontro do programa Câmara pelo Brasil. Participantes do debate defenderam que a medida criará mais empregos formais; assista: https://youtu.be/KK9G8wrGecM?si=ogWqgriYHQ2-HUxv",
+      "url": "https://x.com/camaradeputados/status/2069515971149078902",
+      "rawLink": "https://x.com/camaradeputados/status/2069515971149078902",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1581,
+      "likes": 3,
+      "comments": 0,
+      "shares": 1
+    },
+    {
+      "id": "d8dc9623c58763f6",
+      "sourceSheet": "Base",
+      "sourceRow": 30,
+      "date": "2026-06-23",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "A atualização do limite de faturamento do MEI e do Simples foi debatida em Belo Horizonte (MG) em mais um encontro do programa Câmara pelo Brasil. Participantes do debate defenderam que a medida criará mais empregos formais; assista: youtu.be/KK9G8…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZ8QxyXFrNO",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZ8QxyXFrNO",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 30,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "3ceab4d1a6057114",
+      "sourceSheet": "Base",
+      "sourceRow": 31,
+      "date": "2026-06-23",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "ATUALIZAÇÃO DO MEI E DO SIMPLES, NADIM ELIAS DONATO FILHO, PRESIDENTE DO SISTEMA S DE MG/FECOMÉRCIO",
+      "url": null,
+      "rawLink": "1.80959190326132e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 736,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "2e2e1eeceeb9a386",
+      "sourceSheet": "Base",
+      "sourceRow": 32,
+      "date": "2026-06-23",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "ATUALIZAÇÃO DO MEI E DO SIMPLES, MARCELO DE SOUZA E SILVA, PRESIDENTE DA CDL/BH E DO SEBRAE/MG",
+      "url": null,
+      "rawLink": "1.80839666485528e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 800,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "e5662bb46e7e5afe",
+      "sourceSheet": "Base",
+      "sourceRow": 33,
+      "date": "2026-06-23",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "ATUALIZAÇÃO DO MEI E DO SIMPLES, VALMIR RODRIGUES, PRESIDENTE DA FEDERAÇÃO DAS ASSOCIAÇÕES COMERCIAIS E EMPRESARIAIS DE MINAS GERAIS",
+      "url": null,
+      "rawLink": "1.79845298338433e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 744,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "a8bf7f6fd325c5c3",
+      "sourceSheet": "Base",
+      "sourceRow": 34,
+      "date": "2026-06-23",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "A proposta para aumento do limite de faturamento do MEI [PLP 108/2021] está em debate em Belo Horizonte/MG, em mais uma edição do Programa Câmara Pelo Brasil. Deputados ouvem autoridades, sociedade civil e setor produtivo do estado. Acompanhe ao vivo: youtube.com/live/ZPbLNjz...",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3moxhvk62l22g",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3moxhvk62l22g",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "2d950f26f544f6b3",
+      "sourceSheet": "Base",
+      "sourceRow": 35,
+      "date": "2026-06-22",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL, AUMENTO DO LIMITE DO MEI, BELO HORIZONTE/MG",
+      "url": null,
+      "rawLink": "1.78828157975993e+16",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 2081,
+      "likes": null,
+      "comments": null,
+      "shares": 3
+    },
+    {
+      "id": "eb3bc56c5046dcb8",
+      "sourceSheet": "Base",
+      "sourceRow": 36,
+      "date": "2026-06-19",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Câmara pelo Brasil: uma iniciativa que aproxima o Parlamento das realidades regionais - 19/06/2026",
+      "url": "https://www.youtube.com/watch?v=pKmvbisJpCA",
+      "rawLink": "https://www.youtube.com/watch?v=pKmvbisJpCA",
+      "proposal": null,
+      "places": [],
+      "views": 156,
+      "likes": 2,
+      "comments": 1,
+      "shares": 1
+    },
+    {
+      "id": "9a9e1c30a2eedbc8",
+      "sourceSheet": "Base",
+      "sourceRow": 37,
+      "date": "2026-06-18",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "O debate sobre o aumento do limite de faturamento do microempreendedor individual (MEI) chegou a Florianópolis (SC) em mais uma edição do programa Câmara pelo Brasil. \n\nQuem participou ouviu do ministro do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte, Paulo Pereira, que o governo federal concorda com a necessidade de atualização e que prepara uma proposta para ser apresentada em breve. \n\nO encontro com deputados envolvidos nas discussões sobre o tema [PLP 108/2021] reuniu também representantes dos empresários, que defenderam a urgência da medida. \n\nCom o Câmara pelo Brasil, os parlamentares têm a oportunidade de saber o que pensam os brasileiros de diferentes estados sobre temas que estão dando o que falar. \n\nAssista ao vídeo e confira o que disseram alguns dos participantes. \n\n#limitedoMEI #Microempreenderismo #CamaradosDeputados #CamarapeloBrasil",
+      "url": "https://www.instagram.com/reel/DZvOoR9Ahbp/",
+      "rawLink": "https://www.instagram.com/reel/DZvOoR9Ahbp/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 3197,
+      "likes": 57,
+      "comments": 2,
+      "shares": 13
+    },
+    {
+      "id": "9d1c7cd840aa3692",
+      "sourceSheet": "Base",
+      "sourceRow": 38,
+      "date": "2026-06-18",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O debate sobre o aumento do limite de faturamento do microempreendedor individual (MEI) chegou a Florianópolis (SC) em mais uma edição do programa Câmara pelo Brasil. \n\nQuem participou ouviu do ministro do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte, Paulo Pereira, que o governo federal concorda com a necessidade de atualização e que prepara uma proposta para ser apresentada em breve. \n\nO encontro com deputados envolvidos nas discussões sobre o tema [PLP 108/2021] reuniu também representantes dos empresários, que defenderam a urgência da medida. \n\nCom o Câmara pelo Brasil, os parlamentares têm a oportunidade de saber o que pensam os brasileiros de diferentes estados sobre temas que estão dando o que falar. \n\nAssista ao vídeo e confira o que disseram alguns dos participantes. \n\n#limitedoMEI #Microempreenderismo #CamaradosDeputados #CamarapeloBrasil",
+      "url": "https://www.facebook.com/reel/836482825978915/",
+      "rawLink": "https://www.facebook.com/reel/836482825978915/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 675,
+      "likes": 11,
+      "comments": 0,
+      "shares": 4
+    },
+    {
+      "id": "8e1de9c0fb08999f",
+      "sourceSheet": "Base",
+      "sourceRow": 39,
+      "date": "2026-06-18",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil em Florianópolis (SC): veja como foi o debate - 18/6/26 #shorts",
+      "url": "https://www.youtube.com/watch?v=Iz7AQKXTOAM",
+      "rawLink": "https://www.youtube.com/watch?v=Iz7AQKXTOAM",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 376,
+      "likes": 5,
+      "comments": 0,
+      "shares": 1
+    },
+    {
+      "id": "4dff6bbd09c76c8d",
+      "sourceSheet": "Base",
+      "sourceRow": 40,
+      "date": "2026-06-15",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "José Manoel Ramos - 1º Vice-Presidente de Assuntos Políticos e Institucionais da FCDL-SC - 15/06/26",
+      "url": "https://www.youtube.com/watch?v=cCgYN97Hb4c",
+      "rawLink": "https://www.youtube.com/watch?v=cCgYN97Hb4c",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 750,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "aa4540152132b9cf",
+      "sourceSheet": "Base",
+      "sourceRow": 41,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. LUCAS ROSETTO, ADVOGADO DA FECOMÉRCIO-SC.",
+      "url": null,
+      "rawLink": "1.78552993896753e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 1489,
+      "likes": null,
+      "comments": null,
+      "shares": 5
+    },
+    {
+      "id": "c44a7e633e161f57",
+      "sourceSheet": "Base",
+      "sourceRow": 42,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "Pequenos e microempresários pediram a correção urgente do limite do teto do MEI e das outras tabelas do Simples Nacional, que estão sem reajuste há 10 anos. Ele participaram do debate sobre o [PLP 108/2021] durante o evento Câmara pelo Brasil, que foi a São Paulo ouvir os setores interessados. Eles lembraram que a Constituição determina um tratamento diferenciado para pequenas empresas e que, portanto, isso não poderia ser considerado renúncia fiscal.\n\nO deputado Jorge Goetten (Republicanos-SC), que é o relator da proposta que atualiza os limites de faturamento das empresas que estão no Simples Nacional, sugeriu a isenção de contribuição previdenciária patronal por dois anos para compensar empresas que precisarem contratar mais funcionários por causa do fim da escala 6x1.\n\nAcompanhe as redes da Câmara e fique por dentro dos debates sobre o reajuste do teto do MEI!\n\nAutoria: Senado Federal\nRelatoria: @jorgegoetten (Republicanos-SC)\n\n#MEI #SimplesNacional #camaradosdeputados",
+      "url": "https://www.instagram.com/reel/DZn-VBdJPe4/",
+      "rawLink": "https://www.instagram.com/reel/DZn-VBdJPe4/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 4064,
+      "likes": 63,
+      "comments": 25,
+      "shares": 5
+    },
+    {
+      "id": "c29a43dfcc310213",
+      "sourceSheet": "Base",
+      "sourceRow": 43,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. PABLO BITTENCOURT, ECONOMISTA-CHEFE DA FIESC",
+      "url": null,
+      "rawLink": "1.8143990782519e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 1934,
+      "likes": null,
+      "comments": null,
+      "shares": 3
+    },
+    {
+      "id": "c55dbb2a525c747d",
+      "sourceSheet": "Base",
+      "sourceRow": 44,
+      "date": "2026-06-15",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Rose Dedekind - Vice-Presidente da CONAMPE - Atualização do MEI e do Simples em Florianópolis - 15/6",
+      "url": "https://www.youtube.com/watch?v=8r7vx8OSsSc",
+      "rawLink": "https://www.youtube.com/watch?v=8r7vx8OSsSc",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 105,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "c4180702dce27505",
+      "sourceSheet": "Base",
+      "sourceRow": 45,
+      "date": "2026-06-15",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil em Florianópolis: modernização do MEI e do Simples Nacional - 15/06/26 #shorts",
+      "url": "https://www.youtube.com/watch?v=3nN6I2N2K8I",
+      "rawLink": "https://www.youtube.com/watch?v=3nN6I2N2K8I",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 431,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "74c0f3823082b011",
+      "sourceSheet": "Base",
+      "sourceRow": 46,
+      "date": "2026-06-15",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O aumento do limite de faturamento do MEI está sendo discutido em Florianópolis (SC). É mais um debate sobre o tema realizado pelo programa Câmara pelo Brasil, ligado à comissão que estuda as novas regras para a categoria.",
+      "url": "https://x.com/camaradeputados/status/2066515218822291765",
+      "rawLink": "https://x.com/camaradeputados/status/2066515218822291765",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 721,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0
+    },
+    {
+      "id": "1c62d6c0aa3ab461",
+      "sourceSheet": "Base",
+      "sourceRow": 47,
+      "date": "2026-06-15",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O aumento do limite de faturamento do MEI está sendo discutido em Florianópolis (SC). É mais um debate sobre o tema realizado pelo programa Câmara pelo Brasil, ligado à comissão que estuda as novas regras para a categoria.",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid02FY6fKsGAQBuFNs9s4owTZ4s6DxVVQj5j23LbXAWm6rxPgYQ8K7vhpZuM34UVfuxl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid02FY6fKsGAQBuFNs9s4owTZ4s6DxVVQj5j23LbXAWm6rxPgYQ8K7vhpZuM34UVfuxl",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 550,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "018abd5e0d05c66c",
+      "sourceSheet": "Base",
+      "sourceRow": 48,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. PAULO PEREIRA, MINISTRO DO EMPREENDEDORISMO, DA MICROEMPRESA E DA EMPRESA\nDE PEQUENO PORTE",
+      "url": null,
+      "rawLink": "1.85579064100711e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 999,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "721ce4296e144233",
+      "sourceSheet": "Base",
+      "sourceRow": 49,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. FLORIANÓPOLIS, SANTA CATARINA, BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL",
+      "url": null,
+      "rawLink": "1.8428733736134e+16",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 1255,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "ec71a4af6b0b7dc0",
+      "sourceSheet": "Base",
+      "sourceRow": 50,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. JOSÉ MANOEL RAMOS, 1' VICE-PRESIDENTE DE ASSUNTOS POLITICOS E INSTITUCIONAIS DA FCDL-SC",
+      "url": null,
+      "rawLink": "1.81353107955177e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 1012,
+      "likes": null,
+      "comments": null,
+      "shares": 1
+    },
+    {
+      "id": "3001e929b2b22f75",
+      "sourceSheet": "Base",
+      "sourceRow": 51,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "PEQUENOS E MICROEMPRESÁRIOS PEDIRAM A CORREÇÃO URGENTE DO LIMITE DO TETO DO MEI E DAS OUTRAS TABELAS DO SIMPLES NACIONAL, QUE ESTÃO SEM REAJUSTE HÁ 10 ANOS. ELE PARTICIPARAM DO DEBATE SOBRE O [PLP 108/2021] DURANTE O EVENTO CÂMARA PELO BRASIL, QUE FOI A SÃO PAULO OUVIR OS SETORES INTERESSADOS. ELES LEMBRARAM QUE A CONSTITUIÇÃO DETERMINA UM TRATAMENTO DIFERENCIADO PARA PEQUENAS EMPRESAS E QUE, PORTANTO, ISSO NÃO PODERIA SER CONSIDERADO RENÚNCIA FISCAL.\n\nO DEPUTADO JORGE GOETTEN (REPUBLICANOS-SC), QUE É O RELATOR DA PROPOSTA QUE ATUALIZA OS LIMITES DE FATURAMENTO DAS EMPRESAS QUE ESTÃO NO SIMPLES NACIONAL, SUGERIU A ISENÇÃO DE CONTRIBUIÇÃO PREVIDENCIÁRIA PATRONAL POR DOIS ANOS PARA COMPENSAR EMPRESAS QUE PRECISAREM CONTRATAR MAIS FUNCIONÁRIOS POR CAUSA DO FIM DA ESCALA 6X1.\n\nACOMPANHE AS REDES DA CÂMARA E FIQUE POR DENTRO DOS DEBATES SOBRE O REAJUSTE DO TETO DO MEI!\n\nAUTORIA: SENADO FEDERAL\nRELATORIA: @JORGEGOETTEN (REPUBLICANOS-SC)\n\n#MEI #SIMPLESNACIONAL #CAMARADOSDEPUTADOS",
+      "url": null,
+      "rawLink": "1.81066281199915e+16",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1097,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "ef180d1b8b359a0d",
+      "sourceSheet": "Base",
+      "sourceRow": 52,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. ROSE DEDEKIND, VICE-PRESIDENTE DA CONAMPE, (CONFEDERAÇÃO NACIONAL DAS MICRO E PEQUENAS EMPRESAS E EMPREENDEDORES INDIVIDUAIS)",
+      "url": null,
+      "rawLink": "1.80741752036611e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 1033,
+      "likes": null,
+      "comments": null,
+      "shares": 2
+    },
+    {
+      "id": "69b91b46706e5a71",
+      "sourceSheet": "Base",
+      "sourceRow": 53,
+      "date": "2026-06-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. ISMAEL EDGAR DA SILVA, GERÊNCIA DE DESENVOLVIMENTO TERRITORIAL DO SEBRAE - SC",
+      "url": null,
+      "rawLink": "1.79911689687964e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 1687,
+      "likes": null,
+      "comments": null,
+      "shares": 13
+    },
+    {
+      "id": "ce70e89f30cb75d2",
+      "sourceSheet": "Base",
+      "sourceRow": 54,
+      "date": "2026-06-14",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O aumento do limite de faturamento do MEI estará em debate em Florianópolis nesta segunda-feira, 10h. É o programa Câmara pelo Brasil, levando as discussões que impactam a vida dos brasileiros para todo o país. Assista no link: https://youtube.com/live/u8Do8MvxHQQ",
+      "url": "https://x.com/camaradeputados/status/2066306994932265246",
+      "rawLink": "https://x.com/camaradeputados/status/2066306994932265246",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 1054,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "96374d1ae3c84718",
+      "sourceSheet": "Base",
+      "sourceRow": 55,
+      "date": "2026-06-12",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "A luta contra a misoginia chegou a São Paulo, no programa Câmara pelo Brasil. Representantes da Justiça, da sociedade, parlamentares, mulheres vítimas de discursos de ódio e sobreviventes de ameaças de feminicídio participaram do debate sobre o [PL 896/2023]. \n\nA coordenadora do Grupo de Trabalho de Criminalização da Misoginia, deputada @tabataamaralsp (PSB-SP), disse que a discussão trouxe excelentes sugestões e que voltará à Câmara cheia de anotações para incorporar ao relatório. \n\nO projeto já foi aprovado no Senado e pode ser aprovado na Câmara ainda neste semestre, segundo Tabata Amaral.\n\nQual a sua sugestão para proteger as mulheres de discursos de ódio?",
+      "url": "https://www.instagram.com/reel/DZf2TEilScs/",
+      "rawLink": "https://www.instagram.com/reel/DZf2TEilScs/",
+      "proposal": "PL 896/2023",
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 3669,
+      "likes": 65,
+      "comments": 13,
+      "shares": 7
+    },
+    {
+      "id": "b25d47d238135791",
+      "sourceSheet": "Base",
+      "sourceRow": 56,
+      "date": "2026-06-12",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "São Paulo | Câmara pelo Brasil debate modernização do MEI e do Simples Nacional - 12/6/26",
+      "url": "https://www.youtube.com/watch?v=CFmdfpNqKvU",
+      "rawLink": "https://www.youtube.com/watch?v=CFmdfpNqKvU",
+      "proposal": null,
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1293,
+      "likes": 11,
+      "comments": 1,
+      "shares": 7
+    },
+    {
+      "id": "a7b964b5936e694e",
+      "sourceSheet": "Base",
+      "sourceRow": 57,
+      "date": "2026-06-12",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "A luta contra a misoginia chegou a São Paulo, no programa Câmara pelo Brasil. Representantes da Justiça, da sociedade, parlamentares, mulheres vítimas de discursos de ódio e sobreviventes de ameaças de feminicídio participaram do debate sobre o [PL 896/2023]. \n\nA coordenadora do Grupo de Trabalho de Criminalização da Misoginia, deputada Tabata Amaral (PSB-SP), disse que a discussão trouxe excelentes sugestões e que voltará à Câmara cheia de anotações para incorporar ao relatório. \n\nO projeto já foi aprovado no Senado e pode ser aprovado na Câmara ainda neste semestre, segundo Tabata Amaral.\n\nQual a sua sugestão para proteger as mulheres de discursos de ódio?",
+      "url": "https://www.facebook.com/reel/856115820890907/",
+      "rawLink": "https://www.facebook.com/reel/856115820890907/",
+      "proposal": "PL 896/2023",
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1757,
+      "likes": 16,
+      "comments": 10,
+      "shares": 14
+    },
+    {
+      "id": "c5229e05bd70ec7f",
+      "sourceSheet": "Base",
+      "sourceRow": 58,
+      "date": "2026-06-12",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "Assista ao vivo a debate sobre reajuste do teto do MEI e modernização do Simples Nacional em São Paulo. O evento faz parte do programa \"Câmara Pelo Brasil\": youtube.com/live…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZfPOJnls6E",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZfPOJnls6E",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 87,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "0110459fab882b60",
+      "sourceSheet": "Base",
+      "sourceRow": 59,
+      "date": "2026-06-12",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "Assista ao vivo a debate sobre reajuste do teto do MEI e modernização do Simples Nacional em São Paulo. O evento faz parte do programa \"Câmara Pelo Brasil\":",
+      "url": "https://x.com/camaradeputados/status/2065431105709244675",
+      "rawLink": "https://x.com/camaradeputados/status/2065431105709244675",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "São Paulo",
+          "uf": "SP",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 718,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "7a033c41d6eb5fbb",
+      "sourceSheet": "Base",
+      "sourceRow": 60,
+      "date": "2026-06-12",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL\nCOMBATE À MISOGINIA\nRACHEL RIPANI\nREPRESENTANTE D OLEVANTE MULHERES VIVAS",
+      "url": null,
+      "rawLink": "1.81937377873751e+16",
+      "proposal": "PL 896/2023",
+      "places": [],
+      "views": 607,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "a9a69733a8b91529",
+      "sourceSheet": "Base",
+      "sourceRow": 61,
+      "date": "2026-06-12",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL\nDEP. JORGE GOETTEN\nREPUBLICANOS-SC",
+      "url": null,
+      "rawLink": "1.81178430586958e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 566,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "b58acdfbebb0679f",
+      "sourceSheet": "Base",
+      "sourceRow": 62,
+      "date": "2026-06-12",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL\nANA CLÁUDIA COTAIT\nPRESIDENTE DO CONSELHO DA MULHER EMPREENDEDORA E DA CULTURA",
+      "url": null,
+      "rawLink": "1.80924886372022e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 593,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "c939ab9547bb597d",
+      "sourceSheet": "Base",
+      "sourceRow": 63,
+      "date": "2026-06-12",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL\nNELSON HERVEY\nSUPERINTENDENTE SEBRAE-SP",
+      "url": null,
+      "rawLink": "1.79468027160174e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 572,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "11247de60b7eb59f",
+      "sourceSheet": "Base",
+      "sourceRow": 64,
+      "date": "2026-06-12",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL\nALFREDO COTAIT NETO\nPRESIDENTE DA CONFED. ASSOCIAÇÕES COMERCIAIS E EMPRESARIAIS DO BRASIL",
+      "url": null,
+      "rawLink": "1.80704812583666e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 634,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "b96173ff0c20c3bf",
+      "sourceSheet": "Base",
+      "sourceRow": 65,
+      "date": "2026-06-11",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "AS MUDANÇAS NAS REGRAS DO MICROEMPREENDEDOR INDIVIDUAL (MEI) E DE ENQUADRAMENTO DAS MICRO E PEQUENAS EMPRESAS [PLP 108/2021] VÃO SER DEBATIDAS EM VÁRIAS CIDADES BRASILEIRAS. É A CÂMARA DOS DEPUTADOS MAIS PERTO DAS PESSOAS! ANOTE NA AGENDA, PARTICIPE DAS AUDIÊNCIAS E CONFIRA OS PRINCIPAIS MOMENTOS AQUI NAS REDES SOCIAIS!!",
+      "url": null,
+      "rawLink": "1.81134886578805e+16",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 861,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "c47c6e5185f1cac6",
+      "sourceSheet": "Base",
+      "sourceRow": 66,
+      "date": "2026-06-09",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em várias cidades brasileiras. É a Câmara dos Deputados mais perto das pessoas! Anote na agenda, participe das audiências e confira os principais momentos aqui nas redes sociais!!",
+      "url": "https://www.instagram.com/p/DZYT9uHFLsr/",
+      "rawLink": "https://www.instagram.com/p/DZYT9uHFLsr/",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 8876,
+      "likes": 73,
+      "comments": 71,
+      "shares": 7
+    },
+    {
+      "id": "b1768de17d7760a8",
+      "sourceSheet": "Base",
+      "sourceRow": 67,
+      "date": "2026-06-09",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em várias cidades brasileiras. É a Câmara dos Deputados mais perto das pessoas! Anote na agenda, participe das audiências e confira os principais momentos aqui nas redes sociais!!",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid0f9ix18HphqWpWDindHZxmHUjNFpiANHzGQqx3gQ7bwbRDhowG9Np5ZcaG8xZvX3ql",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid0f9ix18HphqWpWDindHZxmHUjNFpiANHzGQqx3gQ7bwbRDhowG9Np5ZcaG8xZvX3ql",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 478,
+      "likes": 4,
+      "comments": 1,
+      "shares": 0
+    },
+    {
+      "id": "8458439ec2e77e50",
+      "sourceSheet": "Base",
+      "sourceRow": 68,
+      "date": "2026-06-09",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em várias cidades brasileiras. É a Câmara dos Deputados mais perto das pessoas! Anote na agenda, participe das audiências e confira os principais momentos aqui nas redes sociais!!",
+      "url": "https://x.com/camaradeputados/status/2064449942996013335",
+      "rawLink": "https://x.com/camaradeputados/status/2064449942996013335",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 374,
+      "likes": 3,
+      "comments": 3,
+      "shares": 1
+    },
+    {
+      "id": "bb6afb1c09422bc7",
+      "sourceSheet": "Base",
+      "sourceRow": 69,
+      "date": "2026-06-09",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em várias cidades brasileiras. É a Câmara dos Deputados mais perto das pessoas! Anote na agenda, participe das audiências e confira os principais momentos aqui nas redes sociais!!",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZYRyUVFifh",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZYRyUVFifh",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 19,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "6b1f2676e9a442f9",
+      "sourceSheet": "Base",
+      "sourceRow": 70,
+      "date": "2026-06-07",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Debate sobre aumento do limite de faturamento do microempreendedor individual (MEI) mobilizou autoridades e sociedade civil em Porto Alegre/RS [PLP 108/202]. O evento fez parte do programa Câmara Pelo Brasil. Veja como foi:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid0fH3HnEaXE9EgWtJTGDeCdLZ72msPNAW2QcU8QsgRmS4F4yqpJyva2gWrPSBzuY2Gl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid0fH3HnEaXE9EgWtJTGDeCdLZ72msPNAW2QcU8QsgRmS4F4yqpJyva2gWrPSBzuY2Gl",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 770,
+      "likes": 3,
+      "comments": 1,
+      "shares": 3
+    },
+    {
+      "id": "2aa401196ff066f9",
+      "sourceSheet": "Base",
+      "sourceRow": 71,
+      "date": "2026-06-07",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "Debate sobre aumento do limite de faturamento do microempreendedor individual (MEI) mobilizou autoridades e sociedade civil em Porto Alegre/RS [PLP 108/202]. O evento fez parte do programa Câmara Pelo Brasil. Veja como foi: youtu.be/m7aZ5…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZSRp6wCfUL",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZSRp6wCfUL",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 36,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "3956914ebc6b6db4",
+      "sourceSheet": "Base",
+      "sourceRow": 72,
+      "date": "2026-06-07",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "Debate sobre aumento do limite de faturamento do microempreendedor individual (MEI) mobilizou autoridades e sociedade civil em Porto Alegre/RS [PLP 108/202]. O evento fez parte do programa Câmara Pelo Brasil. Veja como foi:",
+      "url": "https://x.com/camaradeputados/status/2063606910327103589",
+      "rawLink": "https://x.com/camaradeputados/status/2063606910327103589",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1133,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "6d4ef042d7c9479f",
+      "sourceSheet": "Base",
+      "sourceRow": 73,
+      "date": "2026-06-01",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "O limite de faturamento do microempreendedor individual (MEI) pode subir. O programa Câmara pelo Brasil está em Porto Alegre (RS) para debater proposta em análise na Casa que eleva esse limite de R$ 81 mil para R$ 130 mil [PLP 108/2021]. Assista: www.youtube.com/live/dqXwdBP...",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mna7jfshs22n",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mna7jfshs22n",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": null,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1928bcba87a231f5",
+      "sourceSheet": "Base",
+      "sourceRow": 74,
+      "date": "2026-06-01",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "O reajuste do limite de faturamento dos microempreendedores individuais (MEI) foi debatido em Porto Alegre (RS), em mais uma edição do Câmara pelo Brasil. Na capital gaúcha, deputados se reuniram com representantes de empresas e especialistas para saber como esse tema está sendo visto por lá. Isso porque um projeto que aumenta o teto do MEI está sendo analisado em uma comissão especial da Câmara [PLP 108/2021].\n\nParticipantes do debate em Porto Alegre defenderam a atualização dos limites de faturamento de todas as empresas enquadradas no Simples Nacional, incluindo microempresas e empresas de pequeno porte. \n\nO Câmara pelo Brasil é um evento itinerante que amplia o diálogo da Casa com a sociedade.\n\nAssista ao vídeo e confira um pouco do debate no Rio Grande do Sul.\n\n#limitedoMei #CâmarapeloBrasil #CâmaradosDeputados",
+      "url": "https://www.instagram.com/reel/DZEB2DME4HC/",
+      "rawLink": "https://www.instagram.com/reel/DZEB2DME4HC/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 4032,
+      "likes": 66,
+      "comments": 166,
+      "shares": 9
+    },
+    {
+      "id": "a6992637111ac8d8",
+      "sourceSheet": "Base",
+      "sourceRow": 75,
+      "date": "2026-06-01",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Porto Alegre - Câmara pelo Brasil debate a modernização do MEI Microempreendedor Individual - 1/6/26",
+      "url": "https://www.youtube.com/watch?v=dqXwdBPjolw",
+      "rawLink": "https://www.youtube.com/watch?v=dqXwdBPjolw",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 2388,
+      "likes": 37,
+      "comments": 2,
+      "shares": 35
+    },
+    {
+      "id": "2a4afba9779e32bb",
+      "sourceSheet": "Base",
+      "sourceRow": 76,
+      "date": "2026-06-01",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O reajuste do limite de faturamento dos microempreendedores individuais (MEI) foi debatido em Porto Alegre (RS), em mais uma edição do Câmara pelo Brasil. Na capital gaúcha, deputados se reuniram com representantes de empresas e especialistas para saber como esse tema está sendo visto por lá. Isso porque um projeto que aumenta o teto do MEI está sendo analisado em uma comissão especial da Câmara [PLP 108/2021].\n\nParticipantes do debate em Porto Alegre defenderam a atualização dos limites de faturamento de todas as empresas enquadradas no Simples Nacional, incluindo microempresas e empresas de pequeno porte. \n\nO Câmara pelo Brasil é um evento itinerante que amplia o diálogo da Casa com a sociedade.\n\nAssista ao vídeo e confira um pouco do debate no Rio Grande do Sul.\n\n#limitedoMei #CâmarapeloBrasil #CâmaradosDeputados",
+      "url": "https://www.facebook.com/reel/999960009073073/",
+      "rawLink": "https://www.facebook.com/reel/999960009073073/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 2121,
+      "likes": 15,
+      "comments": 2,
+      "shares": 7
+    },
+    {
+      "id": "aac720f31f535300",
+      "sourceSheet": "Base",
+      "sourceRow": 77,
+      "date": "2026-06-01",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Você é MEI? O Câmara pelo Brasil chegou a Porto Alegre para tratar sobre o tema - 01/06/2026",
+      "url": "https://www.youtube.com/watch?v=6IFnDjno1kw",
+      "rawLink": "https://www.youtube.com/watch?v=6IFnDjno1kw",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1686,
+      "likes": 35,
+      "comments": 2,
+      "shares": 4
+    },
+    {
+      "id": "8b39aa6077a474e4",
+      "sourceSheet": "Base",
+      "sourceRow": 78,
+      "date": "2026-06-01",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "O limite de faturamento do microempreendedor individual (MEI) pode subir. O programa Câmara pelo Brasil está em Porto Alegre (RS) para debater proposta em análise na Casa que eleva esse limite de R$ 81 mil para R$ 130 mil [PLP 108/2021]. Assista: youtube.com/live…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZC5x6oFQYl",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZC5x6oFQYl",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 24,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "757416dc9c64aaf6",
+      "sourceSheet": "Base",
+      "sourceRow": 79,
+      "date": "2026-06-01",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O limite de faturamento do microempreendedor individual (MEI) pode subir. O programa Câmara pelo Brasil está em Porto Alegre (RS) para debater proposta em análise na Casa que eleva esse limite de R$ 81 mil para R$ 130 mil [PLP 108/2021]. Assista:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid02aqjiNt3dgQuhVVg5bmrGcgt9wzjVGMAVi3kejUT9R9jJqM3frhH1izSHTGF1xUJol",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid02aqjiNt3dgQuhVVg5bmrGcgt9wzjVGMAVi3kejUT9R9jJqM3frhH1izSHTGF1xUJol",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 868,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "30864e4e2eb71317",
+      "sourceSheet": "Base",
+      "sourceRow": 80,
+      "date": "2026-06-01",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O limite de faturamento do microempreendedor individual (MEI) pode subir. O programa Câmara pelo Brasil está em Porto Alegre (RS) para debater proposta em análise na Casa que eleva esse limite de R$ 81 mil para R$ 130 mil [PLP 108/2021]. Assista:",
+      "url": "https://x.com/camaradeputados/status/2061443322632098123",
+      "rawLink": "https://x.com/camaradeputados/status/2061443322632098123",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 788,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "d4a2c4d121782e04",
+      "sourceSheet": "Base",
+      "sourceRow": 81,
+      "date": "2026-05-22",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "Fim da escala 6x1: Programa Câmara pelo Brasil, em Florianópolis/SC, reuniu trabalhadores, empresários e parlamentares para discutir as propostas de menos dias de trabalho e redução da jornada para 40h semanais [PEC 8/2025] e [PEC 221/2019]. Assista: youtu.be/pthmCqraiWE",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmhhplfbic26",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmhhplfbic26",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": null,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "86a46c1451ce2a23",
+      "sourceSheet": "Base",
+      "sourceRow": 82,
+      "date": "2026-05-22",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL, FLORIANÓPOLIS/SC",
+      "url": null,
+      "rawLink": "1.80143431466995e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 906,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "e3dc780ca16a9180",
+      "sourceSheet": "Base",
+      "sourceRow": 83,
+      "date": "2026-05-22",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Manaus/AM com o debate sobre as propostas pelo fim da escala 6x1 e pela redução da jornada de trabalho. Acompanhe ao vivo [PEC 8/2025] e [PEC 221/2019]:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid02bjwA8w8hN9n7t4XAJovzMy53Hn3rEqwqP6NNdMt759nFk8edmPxArYRkk73zGiT1l",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid02bjwA8w8hN9n7t4XAJovzMy53Hn3rEqwqP6NNdMt759nFk8edmPxArYRkk73zGiT1l",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Manaus",
+          "uf": "AM",
+          "region": "Norte"
+        }
+      ],
+      "views": 476,
+      "likes": 5,
+      "comments": 12,
+      "shares": 0
+    },
+    {
+      "id": "429c02143b0523ac",
+      "sourceSheet": "Base",
+      "sourceRow": 84,
+      "date": "2026-05-22",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil esteve em Belo Horizonte para discutir o fim da escala 6x1 e a redução da jornada de trabalho. Evento contou com participação de grande público [PEC 8/2025] e [PEC 221/2019]. Confira: www.youtube.com/watch?v=XPJC...",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmh7fraasc26",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmh7fraasc26",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": null,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "caa3ef7a97aa7370",
+      "sourceSheet": "Base",
+      "sourceRow": 85,
+      "date": "2026-05-22",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil esteve em Belo Horizonte para discutir o fim da escala 6x1 e a redução da jornada de trabalho. Evento contou com participação de grande público [PEC 8/2025] e [PEC 221/2019]. Confira: youtube.com/watch…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DYpTJJEltbB",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DYpTJJEltbB",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 26,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "36fb1fe73974987a",
+      "sourceSheet": "Base",
+      "sourceRow": 86,
+      "date": "2026-05-22",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Manaus/AM com o debate sobre as propostas pelo fim da escala 6x1 e pela redução da jornada de trabalho. Acompanhe ao vivo [PEC 8/2025] e [PEC 221/2019]: youtube.com/live… \n",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DYprXM5FgZB",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DYprXM5FgZB",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Manaus",
+          "uf": "AM",
+          "region": "Norte"
+        }
+      ],
+      "views": 21,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1ca2f1f0db7000ac",
+      "sourceSheet": "Base",
+      "sourceRow": 87,
+      "date": "2026-05-22",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Manaus/AM com o debate sobre as propostas pelo fim da escala 6x1 e pela redução da jornada de trabalho. Acompanhe ao vivo [PEC 8/2025] e [PEC 221/2019]:",
+      "url": "https://x.com/camaradeputados/status/2057893182289903846",
+      "rawLink": "https://x.com/camaradeputados/status/2057893182289903846",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Manaus",
+          "uf": "AM",
+          "region": "Norte"
+        }
+      ],
+      "views": 935,
+      "likes": 2,
+      "comments": 3,
+      "shares": 0
+    },
+    {
+      "id": "5bd32e669af864ae",
+      "sourceSheet": "Base",
+      "sourceRow": 88,
+      "date": "2026-05-22",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil esteve em Belo Horizonte para discutir o fim da escala 6x1 e a redução da jornada de trabalho. Evento contou com participação de grande público [PEC 8/2025] e [PEC 221/2019]. Confira:",
+      "url": "https://x.com/camaradeputados/status/2057839904877404324",
+      "rawLink": "https://x.com/camaradeputados/status/2057839904877404324",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 760,
+      "likes": 3,
+      "comments": 1,
+      "shares": 0
+    },
+    {
+      "id": "1c3dd907dfdf6fd6",
+      "sourceSheet": "Base",
+      "sourceRow": 89,
+      "date": "2026-05-22",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Manaus/AM com o debate sobre as propostas pelo fim da escala 6x1 e pela redução da jornada de trabalho. Acompanhe ao vivo [PEC 8/2025] e [PEC 221/2019]: youtube.com/live/JTqS4Tq...",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmhla4s6fk26",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmhla4s6fk26",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Manaus",
+          "uf": "AM",
+          "region": "Norte"
+        }
+      ],
+      "views": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "bfb78e70ae1aefc5",
+      "sourceSheet": "Base",
+      "sourceRow": 90,
+      "date": "2026-05-22",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil esteve em Belo Horizonte para discutir o fim da escala 6x1 e a redução da jornada de trabalho. Evento contou com participação de grande público [PEC 8/2025] e [PEC 221/2019]. Confira:",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid0MFg1k4jym34a7CSPM281gWyLZsJpBLiagWuumgVGufYeK25G4DLFc7pG69QV9X3cl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid0MFg1k4jym34a7CSPM281gWyLZsJpBLiagWuumgVGufYeK25G4DLFc7pG69QV9X3cl",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1369,
+      "likes": 10,
+      "comments": 6,
+      "shares": 0
+    },
+    {
+      "id": "abd6dbeaa1f14362",
+      "sourceSheet": "Base",
+      "sourceRow": 91,
+      "date": "2026-05-21",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL, FLORIANÓPOLIS/SC",
+      "url": null,
+      "rawLink": "1.80869942843839e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 4264,
+      "likes": null,
+      "comments": null,
+      "shares": 13
+    },
+    {
+      "id": "236c408e78432ff7",
+      "sourceSheet": "Base",
+      "sourceRow": 92,
+      "date": "2026-05-21",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Belo Horizonte/MG com o seminário pelo fim da escala 6x1. Assista ao vivo direto da Assembleia Legislativa de Minas Gerais (ALMG): youtube.com/live/i_xsw2A...",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmelkxmupc22",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mmelkxmupc22",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "ff6c0132a89be841",
+      "sourceSheet": "Base",
+      "sourceRow": 93,
+      "date": "2026-05-21",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "Já estamos na contagem regressiva para a votação do fim da escala 6x1 na Câmara e mais um estado brasileiro recebeu a visita de deputados federais para discutir o assunto. Desta vez, o debate foi na Assembleia Legislativa de Santa Catarina, em Florianópolis, com a participação de parlamentares do estado, especialistas e representantes de trabalhadores e da indústria. \n\nO que está em discussão é a garantia de pelo menos dois dias de descanso semanal para todos os trabalhadores e a diminuição do número de horas trabalhadas por semana, sem perda no salário. Há argumentos a favor, argumentos contra e também sugestões de como fazer as mudanças se elas forem aprovadas. \n\nE é para saber o que pensam os brasileiros nas diferentes regiões do país que os deputados têm levado o debate aos estados. É o programa Câmara pelo Brasil dedicado a um tema que está dando o que falar.\n\nEssas propostas têm algum impacto na sua vida? O que você pensa sobre elas? Conta pra gente!",
+      "url": "https://www.instagram.com/reel/DYoBmZ3tmQ5/",
+      "rawLink": "https://www.instagram.com/reel/DYoBmZ3tmQ5/",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 6152,
+      "likes": 91,
+      "comments": 38,
+      "shares": 13
+    },
+    {
+      "id": "1d22c70655e99d4c",
+      "sourceSheet": "Base",
+      "sourceRow": 94,
+      "date": "2026-05-21",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL, FLORIANÓPOLIS/SC",
+      "url": null,
+      "rawLink": "1.78889777645129e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 808,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "1c9bfa52cd36db2c",
+      "sourceSheet": "Base",
+      "sourceRow": 95,
+      "date": "2026-05-21",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Já estamos na contagem regressiva para a votação do fim da escala 6x1 na Câmara e mais um estado brasileiro recebeu a visita de deputados federais para discutir o assunto. Desta vez, o debate foi na Assembleia Legislativa de Santa Catarina, em Florianópolis, com a participação de parlamentares do estado, especialistas e representantes de trabalhadores e da indústria. \n\nO que está em discussão é a garantia de pelo menos dois dias de descanso semanal para todos os trabalhadores e a diminuição do número de horas trabalhadas por semana, sem perda no salário. Há argumentos a favor, argumentos contra e também sugestões de como fazer as mudanças se elas forem aprovadas. \n\nE é para saber o que pensam os brasileiros nas diferentes regiões do país que os deputados têm levado o debate aos estados. É o programa Câmara pelo Brasil dedicado a um tema que está dando o que falar.\n\nEssas propostas têm algum impacto na sua vida? O que você pensa sobre elas? Conta pra gente!",
+      "url": "https://www.facebook.com/reel/998231169265880/",
+      "rawLink": "https://www.facebook.com/reel/998231169265880/",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 595,
+      "likes": 8,
+      "comments": 1,
+      "shares": 4
+    },
+    {
+      "id": "e22c663ddb7af242",
+      "sourceSheet": "Base",
+      "sourceRow": 96,
+      "date": "2026-05-21",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Belo Horizonte/MG com o seminário pelo fim da escala 6x1. Assista ao vivo direto da Assembleia Legislativa de Minas Gerais (ALMG): youtube.com/live…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DYmndelFtRj",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DYmndelFtRj",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 20,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "c1a07fed0f90d6fa",
+      "sourceSheet": "Base",
+      "sourceRow": 97,
+      "date": "2026-05-21",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "A discussão sobre o fim da escala 6X1 e a redução da jornada de trabalho ganhou força em Belo Horizonte (MG). Na reta final dos debates na Câmara, um grupo de deputados federais desembarcou na capital mineira para um encontro sobre as propostas que viraram assunto no país. \n\nEles se reuniram com ministros, deputados estaduais e representantes de diferentes categorias, no auditório da Assembleia Legislativa de Minas Gerais, para falar um pouco das mudanças que estão sendo analisadas na Câmara e conhecer novas visões sobre o assunto. \n\nFoi mais uma edição do programa Câmara pelo Brasil! \n\nA ideia é sair de Brasília e discutir as propostas também com quem vive o dia a dia nos estados. Veja aqui um resumo do evento. \n\nE você, está por dentro desse debate? Acompanhe as nossas redes para saber tudo o que está acontecendo.",
+      "url": "https://www.instagram.com/reel/DYnqahsApBg/",
+      "rawLink": "https://www.instagram.com/reel/DYnqahsApBg/",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 3436,
+      "likes": 65,
+      "comments": 27,
+      "shares": 0
+    },
+    {
+      "id": "16b0397a601275a3",
+      "sourceSheet": "Base",
+      "sourceRow": 98,
+      "date": "2026-05-21",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Belo Horizonte/MG com o seminário pelo fim da escala 6x1. Assista ao vivo direto da Assembleia Legislativa de Minas Gerais (ALMG):",
+      "url": "https://x.com/camaradeputados/status/2057462359531135091",
+      "rawLink": "https://x.com/camaradeputados/status/2057462359531135091",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 729,
+      "likes": 1,
+      "comments": 1,
+      "shares": 1
+    },
+    {
+      "id": "b10cb2d531416a9b",
+      "sourceSheet": "Base",
+      "sourceRow": 99,
+      "date": "2026-05-21",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "A discussão sobre o fim da escala 6X1 e a redução da jornada de trabalho ganhou força em Belo Horizonte (MG). Na reta final dos debates na Câmara, um grupo de deputados federais desembarcou na capital mineira para um encontro sobre as propostas que viraram assunto no país. \n\nEles se reuniram com ministros, deputados estaduais e representantes de diferentes categorias, no auditório da Assembleia Legislativa de Minas Gerais, para falar um pouco das mudanças que estão sendo analisadas na Câmara e conhecer novas visões sobre o assunto. \n\nFoi mais uma edição do programa Câmara pelo Brasil! \n\nA ideia é sair de Brasília e discutir as propostas também com quem vive o dia a dia nos estados. Veja aqui um resumo do evento. \n\nE você, está por dentro desse debate? Acompanhe as nossas redes para saber tudo o que está acontecendo.",
+      "url": "https://www.facebook.com/reel/1480631063374955/",
+      "rawLink": "https://www.facebook.com/reel/1480631063374955/",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 2269,
+      "likes": 11,
+      "comments": 5,
+      "shares": 3
+    },
+    {
+      "id": "c7ff976a0558e556",
+      "sourceSheet": "Base",
+      "sourceRow": 100,
+      "date": "2026-05-21",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "O Câmara pelo Brasil está em Belo Horizonte/MG com o seminário pelo fim da escala 6x1. Assista ao vivo direto da Assembleia Legislativa de Minas Gerais (ALMG):",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid02fQZiib3VYVChrJQturkNoDgXUiDU9n1N5jw7JGYoSHQbDBxRCdzNJzooUhiTuQ3fl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid02fQZiib3VYVChrJQturkNoDgXUiDU9n1N5jw7JGYoSHQbDBxRCdzNJzooUhiTuQ3fl",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Belo Horizonte",
+          "uf": "MG",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 910,
+      "likes": 8,
+      "comments": 7,
+      "shares": 1
+    },
+    {
+      "id": "d1cfe9f89caaaf5c",
+      "sourceSheet": "Base",
+      "sourceRow": 101,
+      "date": "2026-05-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL. ESCALA 6X1. PORTO ALEGRE - RS |",
+      "url": null,
+      "rawLink": "1.80893722432065e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1306,
+      "likes": null,
+      "comments": null,
+      "shares": 1
+    },
+    {
+      "id": "8b6de80d4cc087be",
+      "sourceSheet": "Base",
+      "sourceRow": 102,
+      "date": "2026-05-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.79988601019299e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 20,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "959965c7f6c8a6f9",
+      "sourceSheet": "Base",
+      "sourceRow": 103,
+      "date": "2026-05-15",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "Chegou a vez de Porto Alegre (RS) receber a caravana do Câmara pelo Brasil. O assunto do momento é o fim da escala 6X1 e a redução da jornada de trabalho. Na capital dos gaúchos, deputados se reuniram com representantes de empregadores e de trabalhadores para debater as mudanças que estão sendo analisadas na Câmara [PEC 221/2019] e [PEC 8/2025].\n\nO Câmara pelo Brasil é um evento itinerante que amplia o diálogo da Casa com a sociedade.\n\nIntegrantes da comissão que discute o fim da escala 6X1 têm viajado pelo país para saber o que pensam os brasileiros de realidades diversas. É o encontro com aqueles que sabem melhor do que ninguém o que significam as mudanças propostas. \n\nAssista ao vídeo e acompanhe um pouco do que foi o evento em Porto Alegre. Confira! \n\n#escala6x1 #jornadadetrabalho #câmarapelobrasil #câmaradosdeputados",
+      "url": "https://www.instagram.com/reel/DYYDf3YDG4_/",
+      "rawLink": "https://www.instagram.com/reel/DYYDf3YDG4_/",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 5051,
+      "likes": 80,
+      "comments": 25,
+      "shares": 1
+    },
+    {
+      "id": "720504797b45d2cd",
+      "sourceSheet": "Base",
+      "sourceRow": 104,
+      "date": "2026-05-15",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Chegou a vez de Porto Alegre (RS) receber a caravana do Câmara pelo Brasil. O assunto do momento é o fim da escala 6X1 e a redução da jornada de trabalho. Na capital dos gaúchos, deputados se reuniram com representantes de empregadores e de trabalhadores para debater as mudanças que estão sendo analisadas na Câmara [PEC 221/2019] e [PEC 8/2025].\n\nO Câmara pelo Brasil é um evento itinerante que amplia o diálogo da Casa com a sociedade.\n\nIntegrantes da comissão que discute o fim da escala 6X1 têm viajado pelo país para saber o que pensam os brasileiros de realidades diversas. É o encontro com aqueles que sabem melhor do que ninguém o que significam as mudanças propostas. \n\nAssista ao vídeo e acompanhe um pouco do que foi o evento em Porto Alegre. Confira! \n\n#escala6x1 #jornadadetrabalho #câmarapelobrasil #câmaradosdeputados",
+      "url": "https://www.facebook.com/reel/2377234572773202/",
+      "rawLink": "https://www.facebook.com/reel/2377234572773202/",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 900,
+      "likes": 12,
+      "comments": 2,
+      "shares": 3
+    },
+    {
+      "id": "77672ee088ba639d",
+      "sourceSheet": "Base",
+      "sourceRow": 105,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.80785465843365e+16",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1156,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "0b713f68e99937ea",
+      "sourceSheet": "Base",
+      "sourceRow": 106,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.79495718511558e+16",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1129,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "16bb2fbd457bbcb8",
+      "sourceSheet": "Base",
+      "sourceRow": 107,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.79474338199985e+16",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1731,
+      "likes": null,
+      "comments": null,
+      "shares": 4
+    },
+    {
+      "id": "0daf85aecd76cc20",
+      "sourceSheet": "Base",
+      "sourceRow": 108,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.7917349661167e+16",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1366,
+      "likes": null,
+      "comments": null,
+      "shares": 3
+    },
+    {
+      "id": "9811c689d5a50055",
+      "sourceSheet": "Base",
+      "sourceRow": 109,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.7934509937254e+16",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 23,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "3a998a30400ca62c",
+      "sourceSheet": "Base",
+      "sourceRow": 110,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.78817843825795e+16",
+      "proposal": "PEC 221/2019",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1179,
+      "likes": null,
+      "comments": null,
+      "shares": 1
+    },
+    {
+      "id": "38d04d058328c89e",
+      "sourceSheet": "Base",
+      "sourceRow": 111,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.81242101416237e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 2157,
+      "likes": null,
+      "comments": null,
+      "shares": 2
+    },
+    {
+      "id": "eea6b96ed4aa2f2b",
+      "sourceSheet": "Base",
+      "sourceRow": 112,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.81224148337136e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1241,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "7becf79fd73ffe9c",
+      "sourceSheet": "Base",
+      "sourceRow": 113,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.81166108026896e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1106,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "72d21d0b66019763",
+      "sourceSheet": "Base",
+      "sourceRow": 114,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.81152140657572e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1623,
+      "likes": null,
+      "comments": null,
+      "shares": 2
+    },
+    {
+      "id": "bf596938d1733f02",
+      "sourceSheet": "Base",
+      "sourceRow": 115,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.81115189538891e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1337,
+      "likes": null,
+      "comments": null,
+      "shares": 0
+    },
+    {
+      "id": "ba2c8d0ae431d29e",
+      "sourceSheet": "Base",
+      "sourceRow": 116,
+      "date": "2026-05-14",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRAŠIL. ESCALA 6X1. PORTO ALEGRE | 15/05",
+      "url": null,
+      "rawLink": "1.810232874805e+16",
+      "proposal": "PEC 8/2025",
+      "places": [
+        {
+          "city": "Porto Alegre",
+          "uf": "RS",
+          "region": "Sul"
+        }
+      ],
+      "views": 1291,
+      "likes": null,
+      "comments": null,
+      "shares": 1
+    },
+    {
+      "id": "df6c2593fc9b8ea9",
+      "sourceSheet": "Base",
+      "sourceRow": 117,
+      "date": "2026-05-07",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL - JOÃO PESSOA",
+      "url": null,
+      "rawLink": "1.80993631910882e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "João Pessoa",
+          "uf": "PB",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 1272,
+      "likes": null,
+      "comments": null,
+      "shares": 1
+    },
+    {
+      "id": "d9f6865b0eb793bb",
+      "sourceSheet": "Base",
+      "sourceRow": 118,
+      "date": "2026-05-06",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL - JOÃO PESSOA",
+      "url": null,
+      "rawLink": "1.78659696305461e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "João Pessoa",
+          "uf": "PB",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 938,
+      "likes": null,
+      "comments": null,
+      "shares": 1
+    },
+    {
+      "id": "46361f55c1f637ab",
+      "sourceSheet": "Base",
+      "sourceRow": 119,
+      "date": "2026-04-15",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "O aumento do limite de faturamento do MEI está sendo discutido em Florianópolis (SC). É mais um debate sobre o tema realizado pelo programa Câmara pelo Brasil, ligado à comissão que estuda as novas regras para a categoria. \nyoutube.com/live…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DZm8MitloXz",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DZm8MitloXz",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Florianópolis",
+          "uf": "SC",
+          "region": "Sul"
+        }
+      ],
+      "views": 21,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "f597c47e4f71a23d",
+      "sourceSheet": "Base",
+      "sourceRow": 120,
+      "date": "2026-02-25",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "Atenção, motoristas de app de Salvador! Nesta quinta (26/02), às 13h, o Câmara pelo Brasil estará na Câmara Municipal da cidade com debate sobre regulamentação da categoria. Participe! cd.leg.br/AQoukNAInL",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mfov4vi24s24",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mfov4vi24s24",
+      "proposal": "PLP 152/2025",
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 1
+    },
+    {
+      "id": "3e5605247ae86117",
+      "sourceSheet": "Base",
+      "sourceRow": 121,
+      "date": "2026-02-25",
+      "network": "Bluesky",
+      "originalNetwork": "Bluesky",
+      "format": "Feed",
+      "description": "Atenção Salvador! O Câmara pelo Brasil estreia nesta quinta-feira (26/2) na capital baiana. A conversa vai ser sobre regras para motoristas por aplicativos. Quer participar? É só ir ao Centro de Cultura da Câmara de Vereadores de Salvador, às 13h. Participe!",
+      "url": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mfnqowimss2i",
+      "rawLink": "https://bsky.app/profile/camaradosdeputados.bsky.social/post/3mfnqowimss2i",
+      "proposal": "PLP 152/2025",
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "a23b3b0d225a6d7f",
+      "sourceSheet": "Base",
+      "sourceRow": 122,
+      "date": "2026-02-25",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "Atenção, motoristas de app de Salvador! Nesta quinta (26/02), às 13h, o Câmara pelo Brasil estará na Câmara Municipal da cidade com debate sobre regulamentação da categoria. Participe! cd.leg.br/9j3SQ…",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DVLyThyDbTr",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DVLyThyDbTr",
+      "proposal": "PLP 152/2025",
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 31,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "ff6ffd1bf988dbdd",
+      "sourceSheet": "Base",
+      "sourceRow": 123,
+      "date": "2026-02-25",
+      "network": "Threads",
+      "originalNetwork": "Threads",
+      "format": "Feed",
+      "description": "Atenção Salvador! O Câmara pelo Brasil estreia nesta quinta-feira (26/2) na capital baiana. A conversa vai ser sobre regras para motoristas por aplicativos. Quer participar? É só ir ao Centro de Cultura da Câmara de Vereadores de Salvador, às 13h. Participe!",
+      "url": "https://www.threads.com/@camaradosdeputados/post/DVLT-3_j8pe",
+      "rawLink": "https://www.threads.com/@camaradosdeputados/post/DVLT-3_j8pe",
+      "proposal": "PLP 152/2025",
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 98,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "f962af17b8598543",
+      "sourceSheet": "Base",
+      "sourceRow": 124,
+      "date": "2026-02-25",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "Atenção Salvador! O Câmara pelo Brasil estreia nesta quinta-feira (26/2) na capital baiana. A conversa vai ser sobre regras para motoristas por aplicativos. Quer participar? É só ir ao Centro de Cultura da Câmara de Vereadores de Salvador, às 13h. Participe!",
+      "url": "https://x.com/camaradeputados/status/2026598045958492633",
+      "rawLink": "https://x.com/camaradeputados/status/2026598045958492633",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 485,
+      "likes": 2,
+      "comments": 6,
+      "shares": 0
+    },
+    {
+      "id": "60a196b5dfc04126",
+      "sourceSheet": "Base",
+      "sourceRow": 125,
+      "date": "2026-02-25",
+      "network": "X",
+      "originalNetwork": "Rede X",
+      "format": "Feed",
+      "description": "Atenção, motoristas de app de Salvador! Nesta quinta (26/02), às 13h, o Câmara pelo Brasil estará na Câmara Municipal da cidade com debate sobre regulamentação da categoria. Participe!",
+      "url": "https://x.com/camaradeputados/status/2026664597651161591",
+      "rawLink": "https://x.com/camaradeputados/status/2026664597651161591",
+      "proposal": "PLP 152/2025",
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 486,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "3d7193b1515ada64",
+      "sourceSheet": "Base",
+      "sourceRow": 126,
+      "date": "2026-02-25",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Atenção, motoristas de app de Salvador! Nesta quinta (26/02), às 13h, o Câmara pelo Brasil estará na Câmara Municipal da cidade com debate sobre regulamentação da categoria. Participe!",
+      "url": "https://www.facebook.com/camaradeputados/posts/pfbid0244KJ2UYUs5Pg4N1EXTA2uVctwt1AbG6a4LiaEa75ijubLhMAvxsLUSEBbBU2maBvl",
+      "rawLink": "https://www.facebook.com/camaradeputados/posts/pfbid0244KJ2UYUs5Pg4N1EXTA2uVctwt1AbG6a4LiaEa75ijubLhMAvxsLUSEBbBU2maBvl",
+      "proposal": "PLP 152/2025",
+      "places": [
+        {
+          "city": "Salvador",
+          "uf": "BA",
+          "region": "Nordeste"
+        }
+      ],
+      "views": 530,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "e88b061ebdf582b4",
+      "sourceSheet": "Base",
+      "sourceRow": 127,
+      "date": "2025-09-30",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "Está lançado o Câmara pelo Brasil! O objetivo do programa é aproximar a Câmara dos Deputados da população, dos gestores estaduais e municipais e das organizações sociais.\n\nPara o presidente Hugo Motta (Republicanos-PB), o foco principal do programa será aprimorar o trabalho legislativo. “Nossa principal missão com o Câmara pelo Brasil é fazer com que a nossa Casa, a nossa pauta e a atividade parlamentar de todos os deputados e deputadas possam estar cada vez mais próximas à ponta, próximas à população, que é a maior responsável por estarmos aqui\", disse.\n\nPara Motta, o programa vai melhorar a interlocução com a sociedade. \"Nós teremos a oportunidade de, com a capacidade de ouvir, errar menos, acertar mais e poder fazer com que a casa do povo brasileiro esteja cada vez mais perto do nosso povo, da nossa população”, disse.\n\nCriado em julho por Hugo Motta, o programa Câmara pelo Brasil tem um comitê composto por cinco deputados – um de cada região do país. O grupo terá como coordenador o representante da região Sudeste, deputado Da Vitoria (PP-ES).\n\nPara garantir a aproximação da Câmara com os cidadãos, Da Vitoria explicou que o grupo irá viajar pelo país para receber as demandas sociais e trabalhar em conjunto com a Mesa Diretora, as comissões, os líderes partidários e os coordenadores das bancadas estaduais para atender às solicitações recebidas.\n\nE você? Concorda com a iniciativa?\n\n#camaradosdeputados #câmarapelobrasil",
+      "url": "https://www.instagram.com/reel/DPPyNDzjSD-/",
+      "rawLink": "https://www.instagram.com/reel/DPPyNDzjSD-/",
+      "proposal": null,
+      "places": [],
+      "views": 6298,
+      "likes": 99,
+      "comments": 162,
+      "shares": 7
+    },
+    {
+      "id": "3c7a509b47c05fd8",
+      "sourceSheet": "Base",
+      "sourceRow": 128,
+      "date": "2025-09-30",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Está lançado o Câmara pelo Brasil! O objetivo do programa é aproximar a Câmara dos Deputados da população, dos gestores estaduais e municipais e das organizações sociais.\n\nPara o presidente Hugo Motta (Republicanos-PB), o foco principal do programa será aprimorar o trabalho legislativo. “Nossa principal missão com o Câmara pelo Brasil é fazer com que a nossa Casa, a nossa pauta e a atividade parlamentar de todos os deputados e deputadas possam estar cada vez mais próximas à ponta, próximas à população, que é a maior responsável por estarmos aqui\", disse.\n\nPara Motta, o programa vai melhorar a interlocução com a sociedade. \"Nós teremos a oportunidade de, com a capacidade de ouvir, errar menos, acertar mais e poder fazer com que a casa do povo brasileiro esteja cada vez mais perto do nosso povo, da nossa população”, disse.\n\nCriado em julho por Hugo Motta, o programa Câmara pelo Brasil tem um comitê composto por cinco deputados – um de cada região do país. O grupo terá como coordenador o representante da região Sudeste, deputado Da Vitoria (PP-ES).\n\nPara garantir a aproximação da Câmara com os cidadãos, Da Vitoria explicou que o grupo irá viajar pelo país para receber as demandas sociais e trabalhar em conjunto com a Mesa Diretora, as comissões, os líderes partidários e os coordenadores das bancadas estaduais para atender às solicitações recebidas.\n\nE você? Concorda com a iniciativa?\n\n#camaradosdeputados #câmarapelobrasil",
+      "url": "https://www.facebook.com/reel/1493348385240304/",
+      "rawLink": "https://www.facebook.com/reel/1493348385240304/",
+      "proposal": null,
+      "places": [],
+      "views": 366,
+      "likes": 12,
+      "comments": 7,
+      "shares": 3
+    }
+  ],
+  "news": [
+    {
+      "id": "bcfeddc6f6e80486",
+      "sourceSheet": "Notícia Programa",
+      "sourceRow": 2,
+      "date": "2026-07-06",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Modernização do MEI e do Simples Nacional - Comissão Novo Enquadramento do MEI - 06/07/26",
+      "url": "https://www.youtube.com/watch?v=vSgiJHwCMts",
+      "rawLink": "https://www.youtube.com/watch?v=vSgiJHwCMts",
+      "proposal": "PLP 108/2021",
+      "places": [],
+      "views": 759,
+      "likes": 40,
+      "comments": 0,
+      "shares": 18,
+      "title": "Modernização do MEI e do Simples Nacional - Comissão Novo Enquadramento do MEI - 06/07/26",
+      "summary": "",
+      "category": "PLP 108/2021",
+      "image": null,
+      "imageAlt": "",
+      "featured": false,
+      "origin": "Planilha · Notícia Programa"
+    },
+    {
+      "id": "b4757bb178437dc7",
+      "sourceSheet": "Notícia Programa",
+      "sourceRow": 3,
+      "date": "2026-07-02",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Stories - Instagram",
+      "description": "CÂMARA PELO BRASIL - RIO DE JANEIRO",
+      "url": null,
+      "rawLink": "1.81180642998731e+16",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 1084,
+      "likes": null,
+      "comments": null,
+      "shares": 0,
+      "title": "CÂMARA PELO BRASIL - RIO DE JANEIRO",
+      "summary": "",
+      "category": null,
+      "image": null,
+      "imageAlt": "",
+      "featured": false,
+      "origin": "Planilha · Notícia Programa"
+    },
+    {
+      "id": "a4ac92d5e0c2dfe0",
+      "sourceSheet": "Notícia Programa",
+      "sourceRow": 4,
+      "date": "2026-07-02",
+      "network": "Facebook",
+      "originalNetwork": "Facebook",
+      "format": "Feed",
+      "description": "Quem é MEI ou dono de pequena empresa sabe: cada real no faturamento faz diferença. A Câmara foi até o Rio de Janeiro ouvir quem vive isso na prática, e as histórias dos empreendedores fortalecem a proposta que amplia o limite de faturamento do MEI para R$ 140 mil [PLP 10/2021].\n\nE mudança pode estar mais perto do que você imagina. \n\nAcompanhe tudo aqui nas nossas redes e fique por dentro!\n\n#MEI #CamaraDeDeputados #SimplesNacional",
+      "url": "https://www.facebook.com/reel/2522187591566063/",
+      "rawLink": "https://www.facebook.com/reel/2522187591566063/",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 971,
+      "likes": 5,
+      "comments": 1,
+      "shares": 8,
+      "title": "Quem é MEI ou dono de pequena empresa sabe: cada real no faturamento faz diferença.",
+      "summary": "A Câmara foi até o Rio de Janeiro ouvir quem vive isso na prática, e as histórias dos empreendedores fortalecem a proposta que amplia o limite de faturamento do MEI para R$ 140 mil [PLP 10/2021]. E mudança pode estar mais perto do que você imagina. Acompanhe tudo aqui nas nossas redes e fique por…",
+      "category": "PLP 108/2021",
+      "image": null,
+      "imageAlt": "",
+      "featured": false,
+      "origin": "Planilha · Notícia Programa"
+    },
+    {
+      "id": "810deee4ad956875",
+      "sourceSheet": "Notícia Programa",
+      "sourceRow": 5,
+      "date": "2026-07-02",
+      "network": "Instagram",
+      "originalNetwork": "Instagram",
+      "format": "Feed",
+      "description": "Quem é MEI ou dono de pequena empresa sabe: cada real no faturamento faz diferença. A Câmara foi até o Rio de Janeiro ouvir quem vive isso na prática, e as histórias dos empreendedores fortalecem a proposta que amplia o limite de faturamento do MEI para R$ 140 mil [PLP 10/2021].\n\nE mudança pode estar mais perto do que você imagina. \n\nAcompanhe tudo aqui nas nossas redes e fique por dentro!\n\n#MEI #CamaraDeDeputados #SimplesNacional",
+      "url": "https://www.instagram.com/reel/DaTd_JaAAy_/",
+      "rawLink": "https://www.instagram.com/reel/DaTd_JaAAy_/",
+      "proposal": "PLP 10/2021",
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 4188,
+      "likes": 46,
+      "comments": 10,
+      "shares": 4,
+      "title": "Quem é MEI ou dono de pequena empresa sabe: cada real no faturamento faz diferença.",
+      "summary": "A Câmara foi até o Rio de Janeiro ouvir quem vive isso na prática, e as histórias dos empreendedores fortalecem a proposta que amplia o limite de faturamento do MEI para R$ 140 mil [PLP 10/2021]. E mudança pode estar mais perto do que você imagina. Acompanhe tudo aqui nas nossas redes e fique por…",
+      "category": "PLP 10/2021",
+      "image": null,
+      "imageAlt": "",
+      "featured": false,
+      "origin": "Planilha · Notícia Programa"
+    },
+    {
+      "id": "96ba978f19b932dd",
+      "sourceSheet": "Notícia Programa",
+      "sourceRow": 6,
+      "date": "2026-07-01",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Feed",
+      "description": "Câmara pelo Brasil discute no Rio de Janeiro novo limite do microempreendedor individual -- 01/07/26",
+      "url": "https://www.youtube.com/watch?v=rFulMJj9Ggw",
+      "rawLink": "https://www.youtube.com/watch?v=rFulMJj9Ggw",
+      "proposal": "PLP 108/2021",
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 132,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "title": "Câmara pelo Brasil discute no Rio de Janeiro novo limite do microempreendedor individual -- 01/07/26",
+      "summary": "",
+      "category": "PLP 108/2021",
+      "image": null,
+      "imageAlt": "",
+      "featured": false,
+      "origin": "Planilha · Notícia Programa"
+    },
+    {
+      "id": "3f9c65cf0cfca904",
+      "sourceSheet": "Notícia Programa",
+      "sourceRow": 7,
+      "date": "2026-06-30",
+      "network": "YouTube",
+      "originalNetwork": "Youtube",
+      "format": "Shorts - YouTube",
+      "description": "Câmara pelo Brasil leva debate sobre MEI ao Rio de Janeiro - 30/06/26 #shorts",
+      "url": "https://www.youtube.com/watch?v=44WUPEp4rMw",
+      "rawLink": "https://www.youtube.com/watch?v=44WUPEp4rMw",
+      "proposal": null,
+      "places": [
+        {
+          "city": "Rio de Janeiro",
+          "uf": "RJ",
+          "region": "Sudeste"
+        }
+      ],
+      "views": 873,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0,
+      "title": "Câmara pelo Brasil leva debate sobre MEI ao Rio de Janeiro - 30/06/26 #shorts",
+      "summary": "",
+      "category": null,
+      "image": null,
+      "imageAlt": "",
+      "featured": false,
+      "origin": "Planilha · Notícia Programa"
+    }
+  ]
+}

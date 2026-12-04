@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092e36">
+  <meta name="description" content="Explore a comunicação digital do programa Câmara pelo Brasil: publicações, visualizações informadas, cidades citadas e notícias.">
+  <title>Câmara pelo Brasil · Painel de comunicação</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+  <header class="masthead">
+    <div class="header-inner">
+      <div class="institution"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>CÂMARA DOS DEPUTADOS<span>Informação para o cidadão</span></span></div>
+      <div class="header-title"><div><span class="header-kicker">PAINEL DE COMUNICAÇÃO</span><h1>Câmara pelo Brasil</h1><p>Os debates do programa, vistos pelas suas publicações.</p></div><div class="header-context"><span class="data-label">BASE ANALISADA</span><span id="source-period">Carregando período…</span><button class="header-method" data-methodology disabled>Sobre os dados</button></div></div>
+      <div class="header-art" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </header>
+  <div class="navigation"><div class="navigation-inner"><div role="tablist" aria-label="Áreas do dashboard"><button id="analytics-tab" role="tab" data-tab="analytics" aria-controls="analytics-panel" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-6"/></svg>Visão geral</button><button id="news-tab" role="tab" data-tab="news" aria-controls="news-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Notícias</button></div><span class="nav-note">Transparência em cada número</span></div></div>
+  <main id="main-content" tabindex="-1">
+    <div id="loading" class="loading-state" role="status"><span class="loading-symbol"></span><p>Preparando os dados do programa…</p></div>
+    <noscript><p>Ative o JavaScript para explorar os filtros e as publicações deste painel.</p></noscript>
+    <div id="app-content" hidden><section id="analytics-panel" role="tabpanel" aria-labelledby="analytics-tab" tabindex="0"></section><section id="news-panel" role="tabpanel" aria-labelledby="news-tab" tabindex="0" hidden></section></div>
+  </main>
+  <footer class="site-footer"><div><strong>Câmara pelo Brasil</strong><p>Painel de comunicação · Dados da planilha fornecida</p></div><p>Os números descrevem publicações nas redes.<br>Não representam pessoas únicas ou eventos realizados.</p></footer>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

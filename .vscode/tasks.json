@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"Dashboard: executar","type":"npm","script":"dev","problemMatcher":[],"isBackground":true},
+    {"label":"Dashboard: atualizar planilha","type":"npm","script":"data:update","problemMatcher":[]},
+    {"label":"Dashboard: testar","type":"npm","script":"test","problemMatcher":[],"group":"test"},
+    {"label":"Dashboard: gerar produção","type":"npm","script":"build","problemMatcher":[],"group":{"kind":"build","isDefault":true}}
+  ]
+}

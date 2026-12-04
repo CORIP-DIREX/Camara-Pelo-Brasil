@@ -1,0 +1,4 @@
+{
+  "dataUrl": "./data/dashboard.json",
+  "newsUrl": "./data/news.json"
+}

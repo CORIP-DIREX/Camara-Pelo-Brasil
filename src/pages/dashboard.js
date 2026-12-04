@@ -1,0 +1,33 @@
+import {overview,byNetwork,byCity,monthSeries,topPost,filterRecords,sortRecords} from '../data/metrics.js';
+import {escape as e,number as n,date,fullMonth,percent,shorten,plain} from '../utils/format.js';
+import {filterBar} from '../components/filters.js';
+import {statCards} from '../components/stat-cards.js';
+import {monthlyChart} from '../charts/monthly.js';
+import {networkChart,cityChart} from '../charts/ranking.js';
+import {postList} from '../components/post-list.js';
+import {icon} from '../components/icons.js';
+
+export function renderDashboard(data,state) {
+  const rows=filterRecords(data.records,state.filters);
+  const stats=overview(rows),networks=byNetwork(rows),cities=byCity(rows),top=topPost(rows);
+  const series=monthSeries(rows,state.filters.period||data.meta.dateStart,state.filters.period||data.meta.dateEnd);
+  const peak=[...series].sort((a,b)=>b.count-a.count)[0];
+  const leader=networks.find(r=>r.value!==null);
+  const active=Object.values(state.filters).filter(Boolean).length;
+  const narrative=leader && stats.views.value>0 ? `<strong>${e(leader.name)}</strong> reúne <strong>${percent(leader.value,stats.views.value)}</strong> das visualizações informadas nesta seleção.` : 'Explore as publicações e veja quais métricas estão disponíveis nesta seleção.';
+  const body = !rows.length ? `<div class="empty-state">${icon('search')}<h2>Nenhuma publicação nesta seleção</h2><p>Experimente outro período ou remova um dos filtros.</p><button class="button primary-button" id="empty-reset">Limpar filtros</button></div>` : `
+    <section class="overview-intro"><div><span class="eyebrow">Panorama da comunicação</span><h2>A conversa pública em números</h2><p>${narrative}</p></div><span class="selection-badge">${active?'Seleção filtrada':'Todo o período'} · ${n(rows.length)} publicações</span></section>
+    ${statCards(stats)}
+    <p class="metric-note">${icon('info')} Visualizações e interações podem incluir a mesma pessoa mais de uma vez. Dados ausentes não são tratados como zero.</p>
+    <div class="chart-grid">
+      <section class="panel timeline-panel"><div class="section-heading"><span class="eyebrow">Ao longo do tempo</span><h3>Quando as publicações se concentram?</h3><p>${e(fullMonth(peak.key).replace(/^./,c=>c.toUpperCase()))} ${series.filter(s=>s.count===peak.count).length>1?'está entre os meses com mais registros, com':'reúne'} <strong>${n(peak.count)} publicações</strong> na seleção.</p></div>${monthlyChart(series)}<div class="chart-footnote">Contagem por mês de publicação. Meses sem registros não comprovam ausência de atividades. A base começa em ${date(data.meta.dateStart)} e termina em ${date(data.meta.dateEnd)}.</div></section>
+      <section class="panel"><div class="section-heading"><span class="eyebrow">Entre as redes</span><h3>Onde estão as visualizações?</h3><p>Volume informado em cada plataforma.</p></div>${networkChart(networks)}<p class="chart-footnote">As plataformas medem visualizações de maneiras diferentes. Esta comparação não representa pessoas únicas.</p></section>
+    </div>
+    <div class="territory-grid">
+      <section class="panel territory-panel"><div class="section-heading"><span class="eyebrow">Os lugares da conversa</span><h3>Quais cidades aparecem nas publicações?</h3><p>${n(stats.located)} de ${n(stats.count)} publicações citam cidades reconhecidas nos textos.</p></div>${cities.length?cityChart(cities):`<p class="small-empty">Nenhuma cidade identificada nos textos desta seleção.</p>`}<p class="chart-footnote"><strong>${n(stats.count-stats.located)} publicações sem cidade identificada.</strong> São menções nos textos, não número de eventos, participantes ou cidades atendidas. Uma publicação pode citar mais de uma cidade.</p></section>
+      <aside class="highlight-panel"><div class="highlight-top">${icon('eye')}<span>Destaque da seleção</span></div><h3>A publicação com mais visualizações informadas</h3>${top?`<div class="highlight-metric">${n(top.views)}<span>visualizações informadas</span></div><span class="highlight-meta">${e(top.network)} · ${date(top.date)}</span><p>${e(shorten(plain(top.description),235))}</p><button class="button light-button" data-post="${e(top.id)}">Conhecer a publicação</button><span class="highlight-source">Critério: maior valor de visualizações disponível na seleção.</span>`:'<p>Não há visualizações informadas para ordenar as publicações desta seleção.</p>'}</aside>
+    </div>
+    <section class="panel publications-panel"><div class="list-heading"><div><span class="eyebrow">Por trás dos números</span><h3>Explore as publicações</h3><p>Abra um registro para consultar o texto, as métricas e a fonte.</p></div><div class="list-actions"><label class="sort-label" for="post-order">Ordenar por<select id="post-order"><option value="date" ${state.order==='date'?'selected':''}>Mais recentes</option><option value="views" ${state.order==='views'?'selected':''}>Mais visualizações</option></select></label><button class="button subtle" id="download-csv">${icon('download')}Baixar seleção</button></div></div>${postList(sortRecords(rows,state.order),state.page)}</section>
+    <div class="data-transparency">${icon('info')}<div><strong>Uma leitura transparente da base</strong><p>${n(stats.views.missing)} publicações sem visualizações informadas nesta seleção. As notícias usam uma seleção própria e não são somadas a estes indicadores.</p></div><button class="text-button" data-methodology>Entenda os dados</button></div>`;
+  return `${filterBar(data.records,state.filters)}<div id="analytics-results" aria-live="polite" aria-atomic="false">${body}</div>`;
+}

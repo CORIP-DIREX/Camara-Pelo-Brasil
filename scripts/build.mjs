@@ -1,0 +1,13 @@
+import { mkdir, cp, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const data = JSON.parse(await readFile(path.join(root, 'public/data/dashboard.json'), 'utf8'));
+if (data.schemaVersion !== 1 || !data.records.length) throw new Error('Execute npm run data:update antes do build.');
+const dist = path.join(root, 'dist');
+await mkdir(dist, {recursive:true});
+for (const name of ['src', 'assets']) await cp(path.join(root,name),path.join(dist,name),{recursive:true});
+await cp(path.join(root,'public'),dist,{recursive:true});
+await cp(path.join(root,'index.html'),path.join(dist,'index.html'));
+await writeFile(path.join(dist,'build-info.json'),JSON.stringify({builtAt:new Date().toISOString(),sourceSha256:data.meta.sourceSha256},null,2));
+console.log('Build concluído em dist/. Execute npm run preview para conferir.');

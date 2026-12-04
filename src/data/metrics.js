@@ -1,0 +1,52 @@
+export const EMPTY_FILTERS = Object.freeze({period:'', network:'', city:'', proposal:''});
+export const UNKNOWN = '__unknown__';
+export function filterRecords(records, filters) {
+  return records.filter(r=>(!filters.period || r.date.startsWith(filters.period)) &&
+    (!filters.network || r.network===filters.network) &&
+    (!filters.city || (filters.city===UNKNOWN ? !r.places.length : r.places.some(p=>p.city===filters.city))) &&
+    (!filters.proposal || (filters.proposal===UNKNOWN ? !r.proposal : r.proposal===filters.proposal)));
+}
+export function sumKnown(records,key) {
+  const values=records.map(r=>r[key]).filter(v=>v!==null && v!==undefined);
+  return {value:values.length ? values.reduce((a,b)=>a+b,0) : null,known:values.length,missing:records.length-values.length};
+}
+export function overview(records) {
+  const likes=sumKnown(records,'likes'),comments=sumKnown(records,'comments'),shares=sumKnown(records,'shares');
+  const informed=[likes,comments,shares].filter(s=>s.value!==null);
+  return {count:records.length,views:sumKnown(records,'views'),likes,comments,shares,
+    interactions:informed.length ? informed.reduce((n,s)=>n+s.value,0) : null,
+    completeInteractions:records.filter(r=>['likes','comments','shares'].every(k=>r[k]!==null)).length,
+    networks:new Set(records.map(r=>r.network)).size,
+    located:records.filter(r=>r.places.length).length,
+    cityCount:new Set(records.flatMap(r=>r.places.map(p=>p.city))).size};
+}
+export function byNetwork(records) {
+  const groups=Map.groupBy(records,r=>r.network);
+  return [...groups].map(([name,rows])=>({name,count:rows.length,...sumKnown(rows,'views')}))
+    .sort((a,b)=>(b.value??-1)-(a.value??-1)||a.name.localeCompare(b.name,'pt-BR'));
+}
+export function byCity(records) {
+  const groups = new Map();
+  for (const record of records) for (const place of record.places) {
+    const key=place.city;
+    if (!groups.has(key)) groups.set(key,{...place,name:key,count:0});
+    groups.get(key).count++;
+  }
+  return [...groups.values()].sort((a,b)=>b.count-a.count||a.city.localeCompare(b.city,'pt-BR'));
+}
+export function monthSeries(records,start,end) {
+  const counts=new Map();
+  for (const r of records) {const key=r.date.slice(0,7);counts.set(key,(counts.get(key)||0)+1);}
+  const result=[];
+  const cursor = new Date(start.slice(0,7)+'-01T12:00:00Z');
+  const last = new Date(end.slice(0,7)+'-01T12:00:00Z');
+  for (;cursor<=last;cursor.setUTCMonth(cursor.getUTCMonth()+1)) {
+    const key=cursor.toISOString().slice(0,7);
+    result.push({key,count:counts.get(key)||0});
+  }
+  return result;
+}
+export function sortRecords(records,order='date') {
+  return [...records].sort((a,b)=>order==='views' ? (b.views??-1)-(a.views??-1)||b.date.localeCompare(a.date) : b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
+}
+export function topPost(records) { return sortRecords(records.filter(r=>r.views!==null),'views')[0] ?? null; }
