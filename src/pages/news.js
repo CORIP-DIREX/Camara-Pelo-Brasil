@@ -4,8 +4,11 @@ import {icon} from '../components/icons.js';
 import {selectField} from '../components/select.js';
 import {networkLabel} from '../components/social.js';
 export function newsControls(news,state={search:'',network:'',order:'newest'}) {
+  return `<div class="news-intro"><span class="eyebrow">Acompanhe o programa</span><h2>Notícias e publicações</h2><p>Conteúdos selecionados na base para acompanhar os debates do Câmara pelo Brasil.</p></div><div id="news-results" aria-live="polite"></div>`;
+}
+export function newsFilterBar(news,state) {
   const networks=[...new Set(news.map(n=>n.network))].sort();
-  return `<div class="news-intro"><span class="eyebrow">Acompanhe o programa</span><h2>Notícias e publicações</h2><p>Conteúdos selecionados na base para acompanhar os debates do Câmara pelo Brasil.</p></div><div class="news-controls"><label class="search-field" for="news-search">Buscar conteúdo<span>${icon('search')}<input type="search" id="news-search" placeholder="Busque por assunto, cidade ou palavra" autocomplete="off" value="${e(state.search)}"></span></label>${selectField({id:'news-network',label:'Rede social',options:[['','Todas as redes'],...networks.map(n=>[n,n])],value:state.network,networks:true})}${selectField({id:'news-order',label:'Ordenar por',options:[['newest','Mais recentes'],['oldest','Mais antigas']],value:state.order})}</div><div id="news-results" aria-live="polite"></div>`;
+  return `<div class="news-controls"><label class="search-field" for="news-search">Buscar conteúdo<span>${icon('search')}<input type="search" id="news-search" placeholder="Busque por assunto, cidade ou palavra" autocomplete="off" value="${e(state.search)}"></span></label>${selectField({id:'news-network',label:'Rede social',options:[['','Todas as redes'],...networks.map(n=>[n,n])],value:state.network,networks:true,multiple:true})}${selectField({id:'news-order',label:'Ordenar por',options:[['newest','Mais recentes'],['oldest','Mais antigas']],value:state.order})}</div>`;
 }
 function card(item,featured=false,reason='') {
   const imageUrl=safeUrl(item.image,true);

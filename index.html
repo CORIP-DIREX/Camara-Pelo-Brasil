@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./src/styles/main.css">
   <link rel="stylesheet" href="./src/styles/interaction.css">
   <link rel="stylesheet" href="./src/styles/map.css">
+  <link rel="stylesheet" href="./src/styles/dock.css">
   <script type="module" src="./src/app.js"></script>
 </head>
 <body>
@@ -24,11 +25,10 @@
       <img class="header-credit" src="./assets/header-credit.svg" alt="Desenvolvido por CORIP - DIREX" width="180" height="51">
     </div>
   </header>
-  <div class="navigation"><div class="navigation-inner"><div role="tablist" aria-label="Áreas do dashboard"><button id="analytics-tab" role="tab" data-tab="analytics" aria-controls="analytics-panel" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-6"/></svg>Visão geral</button><button id="news-tab" role="tab" data-tab="news" aria-controls="news-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Notícias</button></div><span class="nav-note">Transparência em cada número</span></div></div>
   <main id="main-content" tabindex="-1">
     <div id="loading" class="loading-state" role="status"><span class="loading-symbol"></span><p>Preparando os dados do programa…</p></div>
     <noscript><p>Ative o JavaScript para explorar os filtros e as publicações deste painel.</p></noscript>
-    <div id="app-content" hidden><section id="analytics-panel" role="tabpanel" aria-labelledby="analytics-tab" tabindex="0"></section><section id="news-panel" role="tabpanel" aria-labelledby="news-tab" tabindex="0" hidden></section></div>
+    <div id="app-content" hidden><div class="dashboard-dock" id="dashboard-dock"><div class="navigation dock-navigation"><div class="navigation-inner dock-toolbar"><div role="tablist" aria-label="Áreas do dashboard"><button id="analytics-tab" role="tab" data-tab="analytics" aria-controls="analytics-panel" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20h16M7 16V9m5 7V4m5 12v-6"/></svg>Visão geral</button><button id="news-tab" role="tab" data-tab="news" aria-controls="news-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>Notícias</button></div><button type="button" class="dock-toggle" id="toggle-filters" aria-expanded="true" aria-controls="dock-filters"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8Z"/></svg><span>Filtros</span><span id="dock-filter-count" class="dock-count" hidden></span><svg class="icon dock-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div id="dock-filters"><div id="analytics-filters"></div><div id="news-filters" hidden></div></div></div><section id="analytics-panel" role="tabpanel" aria-labelledby="analytics-tab" tabindex="0"></section><section id="news-panel" role="tabpanel" aria-labelledby="news-tab" tabindex="0" hidden></section></div>
   </main>
   <footer class="site-footer"><div><strong>Câmara pelo Brasil</strong><p>Painel de comunicação · Dados da planilha fornecida</p></div><p>Os números descrevem publicações nas redes.<br>Não representam pessoas únicas ou eventos realizados.</p></footer>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"></dialog>

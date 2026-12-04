@@ -4,6 +4,8 @@ Projeto completo para abrir no VS Code. Contém exatamente duas abas principais:
 
 O painel descreve **publicações nas redes sociais**, que são a unidade de análise disponível. Não estima pessoas únicas, eventos realizados ou municípios atendidos. As cidades são identificadas como **menções explícitas nos textos**. A metodologia também pode ser consultada dentro da interface.
 
+A navegação e os filtros compartilham uma ilha que acompanha a rolagem. Use **Filtros** para abrir ou recolher as caixas. Cada caixa permite marcar várias opções: as escolhas de uma mesma caixa são somadas, e os filtros de caixas diferentes são combinados. Os indicadores, gráficos, mapa, ranking e exportação CSV acompanham a seleção. As notícias mantêm filtros próprios na mesma ilha.
+
 ## Mapa de engajamento por UF
 
 O mapa usa a malha das 27 UFs do IBGE e acompanha os filtros do painel. Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou toque em um estado para consultar postagens e engajamento; pelo teclado, use Tab para entrar no mapa e as setas para navegar.

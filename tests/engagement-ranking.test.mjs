@@ -31,12 +31,14 @@ test('os cards mostram somente valor, rede e acesso à publicação, com links s
     assert.ok(!card[1].includes('<p'));assert.ok(!card[1].includes('<time'));
   }
 });
-test('legenda e ranking aparecem uma vez na lateral e acompanham os filtros',()=>{
+test('legenda fica abaixo do mapa e somente o ranking fica na lateral, acompanhando os filtros',()=>{
   const filters={...EMPTY_FILTERS,network:'Facebook'},rows=filterRecords(data.records,filters);
   const html=renderDashboard(data,{filters,page:1,order:'date'});
   const sidebar=html.indexOf('<aside class="territory-sidebar"');
   assert.ok(sidebar>html.indexOf('class="map-canvas"'));
-  assert.ok(html.indexOf('class="map-legend"')>sidebar);
+  assert.ok(html.indexOf('class="map-legend"')>html.indexOf('class="map-canvas"'));
+  assert.ok(html.indexOf('class="map-legend"')<sidebar);
+  assert.ok(html.indexOf('class="map-readout"')<sidebar);
   assert.equal((html.match(/class="map-legend"/g)||[]).length,1);
   assert.equal((html.match(/class="map-readout"/g)||[]).length,1);
   assert.equal((html.match(/class="engagement-card"/g)||[]).length,5);
