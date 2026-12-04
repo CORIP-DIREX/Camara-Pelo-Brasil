@@ -30,7 +30,7 @@ function updateDock() {
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dock.getBoundingClientRect().height+'px')).observe(dock);
 function renderAnalytics(restoreId,refreshControls=true) {
   // Preserva a caixa aberta e o foco enquanto o usuário marca várias opções.
-  if(refreshControls)document.querySelector('#analytics-filters').innerHTML=filterBar(data.records,state.filters);
+  if(refreshControls)document.querySelector('#analytics-filters').innerHTML=filterBar(data.records,state.filters,{inDock:true});
   else {
     const chips=document.querySelector('#analytics-filters .active-filters');
     chips.innerHTML=filterChips(data.records,state.filters);chips.hidden=!chips.innerHTML;

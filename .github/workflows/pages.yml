@@ -33,6 +33,7 @@ jobs:
       - name: Build dashboard
         run: |
           npm ci
+          npm test
           npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

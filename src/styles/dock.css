@@ -1,7 +1,7 @@
 @layer components {
   html{scroll-padding-top:calc(var(--dock-height,80px) + 32px)}
-  .dashboard-dock{position:sticky;top:14px;z-index:50;border:1px solid #c8dedd;border-radius:18px;background:#f6fbf9;box-shadow:0 8px 28px #153e4712;isolation:isolate}
-  .dock-navigation.navigation{border:0;background:transparent;border-radius:18px}
+  .dashboard-dock{position:sticky;top:14px;z-index:50;display:flex;flex-direction:column;border:1px solid #c8dedd;border-radius:18px;background:#f6fbf9;box-shadow:0 8px 28px #153e4712;isolation:isolate}
+  .dock-navigation.navigation{border:0;background:transparent;border-radius:0}
   .dock-toolbar.navigation-inner{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:none;padding:8px 18px;min-height:62px}
   .dock-navigation [role=tablist]{display:flex;gap:6px;width:auto}
   .dock-navigation [role=tab]{display:flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border:1px solid transparent;border-radius:10px;font-size:.875rem;color:#587471}
@@ -11,8 +11,8 @@
   .dock-toggle{display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid #cbdfd8;border-radius:10px;font-size:.8125rem;color:#35665a;background:#fff}
   .dock-toggle>.icon{width:17px;height:17px}.dock-chevron{transition:transform .18s}.dock-toggle[aria-expanded=true] .dock-chevron{transform:rotate(180deg)}
   .dock-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding-inline:5px;background:#08775b;color:white;border-radius:20px;font-size:.6875rem;font-weight:700}
-  #dock-filters{border-top:1px solid #d9e8e2}
-  .dashboard-dock .filter-panel{border:0;border-radius:0 0 18px 18px;box-shadow:none;background:transparent;padding:15px 18px 17px}
+  #dock-filters{border-top:1px solid #d9e8e2;min-width:0}
+  .dock-filter-content{position:relative;min-width:0;padding:15px 18px 17px}
   .dashboard-dock .filter-heading{margin-bottom:12px}.dashboard-dock .filter-help{max-width:none}
   .dashboard-dock .active-filters{max-height:82px;overflow-y:auto;margin-top:12px;padding-top:12px;scrollbar-width:thin}
   .dashboard-dock .news-controls{border:0;border-radius:0 0 18px 18px;background:transparent;padding:15px 18px 17px}
@@ -35,8 +35,8 @@
 @layer responsive {
   @media(max-width:780px){
     .dashboard-dock{top:8px;border-radius:15px}.dock-toolbar.navigation-inner{padding:8px 10px;gap:8px;min-height:60px}
-    .dock-navigation [role=tab]{padding:9px 11px;gap:6px}.dock-navigation [role=tablist]{width:auto;gap:3px}
-    .dashboard-dock .filter-panel,.dashboard-dock .news-controls{padding:13px 14px 15px}.dashboard-dock .filter-help{max-width:none;text-align:left}
+    .dock-navigation [role=tab]{min-height:42px;padding:9px 11px;gap:6px}.dock-navigation [role=tablist]{width:auto;gap:3px}
+    .dock-filter-content,.dashboard-dock .news-controls{padding:13px 14px 15px}.dashboard-dock .filter-help{max-width:none;text-align:left}
     .dashboard-dock .active-filters{max-height:66px}.dashboard-dock .filter-heading{display:block}.dashboard-dock .filter-help{display:block;margin-top:4px}
   }
   @media(max-width:540px){

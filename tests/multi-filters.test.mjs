@@ -34,6 +34,9 @@ test('caixas mantêm as opções marcadas e cada seleção pode ser removida sep
   assert.match(html,/type="checkbox" data-select-choice value="Facebook" data-label="Facebook" checked/);
   assert.equal((chips.match(/data-clear-filter="network"/g)||[]).length,2);
   assert.ok(chips.includes('data-clear-value="Instagram"'));assert.ok(chips.includes('data-clear-value="Facebook"'));
+  const dockHtml=filterBar(data.records,filters,{inDock:true});
+  assert.ok(dockHtml.includes('class="dock-filter-content"'));
+  assert.ok(!dockHtml.includes('class="filter-panel"'));
 });
 test('indicadores, gráficos, mapa e ranking recebem a mesma seleção de várias redes',()=>{
   const filters={...EMPTY_FILTERS,network:['Instagram','Facebook']},rows=filterRecords(data.records,filters);
