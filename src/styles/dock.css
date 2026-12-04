@@ -28,8 +28,6 @@
   .select-footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 5px;margin-top:5px;border-top:1px solid #dce9e2;background:#fff}
   .select-footer button{min-height:34px;padding:6px 10px;border-radius:7px;font-size:.75rem;font-weight:600;color:#547569}
   .select-footer [data-select-done]{display:flex;align-items:center;gap:5px;color:white;background:#08775b}.select-footer .icon{width:14px;height:14px}
-  .map-guide-panel{margin-top:22px;border-top:1px solid #d5e4e6;padding-top:23px}
-  .map-guide-panel>.section-heading{margin-bottom:18px}
   .map-guide-panel .map-legend{grid-template-columns:minmax(160px,1fr) 1fr;gap:18px}
 }
 @layer responsive {
