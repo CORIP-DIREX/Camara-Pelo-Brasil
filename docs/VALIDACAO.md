@@ -53,3 +53,24 @@ Verificações realizadas em 04/12/2026. A aplicação foi executada localmente,
 A conferência não certifica a veracidade externa das publicações, a situação atual das proposições legislativas ou a disponibilidade futura de cada link. Não houve auditoria de acessibilidade com leitores de tela de terceiros nem teste em todos os navegadores/dispositivos. Foram verificados comportamento, semântica de controles, layout responsivo, integridade dos dados e execução local/produção. Não há fotografias na fonte; o suporte a imagens editoriais foi implementado, mas nenhum asset externo fictício foi carregado como notícia real.
 
 As observações deste documento descrevem a versão entregue. Após atualizar fontes, conteúdos ou componentes, execute as verificações documentadas no README e revise os resultados relevantes.
+
+## Revisão de UX e alteração visual — 05/12/2026
+
+A revisão substituiu o fundo verde escuro `#17383e` por um cinza esverdeado intermediário `#b8cbc5`. A composição anterior alternava grandes áreas escuras com cards claros; a nova paleta reduz essa diferença e concentra o destaque no indicador principal e na aba selecionada. Esta é uma avaliação da interface, sem pesquisa com usuários.
+
+| Aspecto | Decisão e efeito esperado |
+| --- | --- |
+| Hierarquia | Fundo intermediário, cards `#f0f4f1` e campos `#fafcf9` distinguem contexto, informação e interação. Sombras mais suaves delimitam os cards. |
+| Navegação | A ilha de filtros passa a ser clara; a aba ativa usa verde escuro com texto branco, com contraste de 7,42:1. |
+| Leitura | Títulos externos têm contraste de 8,51:1 e textos de apoio de 5,19:1 sobre o fundo. Legendas, notas, rodapé, busca e diálogos receberam cores coerentes com as novas superfícies. |
+| Controles | Bordas dos campos e botões de apoio têm contraste de pelo menos 3:1 com as superfícies adjacentes. O contorno de foco foi escurecido para acompanhar o novo fundo. |
+| Gráficos | Barras comuns foram escurecidas; seu contraste com a trilha do ranking é de 3,52:1. Valores e rótulos continuam disponíveis para interpretar os gráficos. |
+
+Verificações desta revisão:
+
+- 40 testes JavaScript aprovados, nenhum com falha e um controle histórico ignorado pela própria suíte porque a fonte foi atualizada.
+- Build estático gerado com os estilos atualizados.
+- Inspeção visual no Chrome das duas abas em 1440 × 1080 e 390 × 844; dimensões do documento também conferidas em 768 e 320 px, sem transbordamento horizontal da página.
+- Filtros abertos, seleção de rede, diálogo de métricas e busca sem resultados exercitados em desktop e celular.
+- Verificação dos estilos computados dos textos HTML visíveis nas duas abas e nesses estados, sem combinações abaixo de 4,5:1 para texto comum ou 3:1 para texto grande. A checagem considera fundos sólidos opacos; não equivale a uma auditoria completa de acessibilidade, não cobre todos os estados possíveis nem os rótulos internos do SVG.
+- Nenhuma exceção JavaScript da aplicação registrada durante esses cenários.
