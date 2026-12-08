@@ -46,9 +46,19 @@ test('os novos gráficos das duas abas refletem apenas a seleção, conciliando 
     const rows=filterRecords(records,filters),stats=overview(rows),state={filters,page:1,order:'date',search:''};
     const html=scope==='direct'?renderDashboard(data,state):renderNews(data.news,state);
     assert.ok(html.includes(interactionPanel(rows,{scope})));
-    assert.ok(html.includes(formatPanel(rows)));
-    assert.ok(html.includes(viewsPanel(rows)));
+    assert.ok(html.includes(formatPanel(rows,{comparisonRows:rows,selectedFormat:filters.format,scope})));
+    assert.ok(html.includes(viewsPanel(rows,{comparisonRows:filterRecords(records,{...filters,period:[]}),selectedPeriod:filters.period,scope})));
     assert.equal(monthlyViews(rows).reduce((sum,item)=>sum+(item.value??0),0),stats.views.value??0);
     assert.equal(byFormat(rows).reduce((sum,item)=>sum+item.count,0),stats.count);
   }
+});
+test('formatos e pontos de visualização permitem filtrar sem perder as outras opções',()=>{
+  const records=[row('2026-01-01',{format:'Feed',views:12}),row('2026-02-01',{format:'Stories - Instagram',views:8})];
+  const selected=filterRecords(records,{...EMPTY_FILTERS,format:['Feed'],period:['2026-01']});
+  const formats=formatPanel(selected,{comparisonRows:filterRecords(records,{...EMPTY_FILTERS,period:['2026-01']}),selectedFormat:['Feed']});
+  assert.match(formats,/data-chart-filter="format"[^>]*data-chart-value="Feed"[^>]*aria-pressed="true"/);
+  const trend=viewsPanel(selected,{comparisonRows:records,selectedPeriod:['2026-01']});
+  assert.match(trend,/id="views-month-2026-01" aria-pressed="true"/);
+  assert.match(trend,/id="views-month-2026-02" aria-pressed="false"/);
+  assert.equal((trend.match(/class="trend-point"/g)||[]).length,2);
 });

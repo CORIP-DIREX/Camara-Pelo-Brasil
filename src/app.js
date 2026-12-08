@@ -103,9 +103,16 @@ document.addEventListener('map-selection-change',event=>{
   root.querySelector('.territory-sidebar').innerHTML=engagementRanking(filterRecords(data.records,state.filters),{embedded:true,uf:state.mapUf});
 });
 document.addEventListener('click',event=>{
-  const target=event.target.closest('button');
+  const target=event.target.closest('button,[role="button"][data-chart-filter]');
   if(!target||!data)return;
   const scope=scopeFor(target),current=scope==='indirect'?newsState:state;
+  if(target.hasAttribute('data-composition-metric')) {
+    const panel=target.closest('.composition-panel');
+    for(const choice of panel.querySelectorAll('[data-composition-metric]'))choice.setAttribute('aria-pressed',String(choice===target));
+    const center=panel.querySelector('[data-donut-center]');
+    center.querySelector('strong').textContent=target.dataset.compositionPercent;
+    center.querySelector('span').textContent=target.dataset.compositionLabel.toLowerCase();
+  }
   if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;resetFilterScroll();updateDock();}
   if(target.dataset.scrollTo){
     const section=document.getElementById(target.dataset.scrollTo);
@@ -132,6 +139,10 @@ document.addEventListener('click',event=>{
   if(target.id==='download-csv'||target.id==='news-download-csv') downloadSelection(scope);
   if(target.id==='news-next-page'||target.id==='news-previous-page') {newsState.page+=target.id==='news-next-page'?1:-1;refreshNews();news.querySelector('.publications-panel').scrollIntoView({block:'start'});}
   if(target.id==='reset-news'||target.id==='news-reset-filters') {Object.assign(newsState,{search:'',filters:{...EMPTY_FILTERS},page:1});document.querySelector('#news-search').value='';renderNewsControls();refreshNews();document.querySelector(target.id==='reset-news'?'#news-search':'#news-filter-period-trigger').focus({preventScroll:true});announceSelection('indirect');}
+});
+document.addEventListener('keydown',event=>{
+  const point=event.target.closest('[role="button"][data-chart-filter]');
+  if(point&&['Enter',' '].includes(event.key)){event.preventDefault();point.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
 });
 document.addEventListener('change',event=>{
   if(!data)return;

@@ -29,7 +29,7 @@ test('alternar uma escolha preserva as demais e não modifica o estado anterior'
 test('caixas mantêm as opções marcadas e cada seleção pode ser removida separadamente',()=>{
   const filters={...EMPTY_FILTERS,network:['Instagram','Facebook']};
   const html=filterBar(data.records,filters),chips=filterChips(data.records,filters);
-  assert.equal((html.match(/ multiple hidden/g)||[]).length,4);
+  assert.equal((html.match(/ multiple hidden/g)||[]).length,5);
   assert.match(html,/type="checkbox" data-select-choice value="Instagram" data-label="Instagram" checked/);
   assert.match(html,/type="checkbox" data-select-choice value="Facebook" data-label="Facebook" checked/);
   assert.equal((chips.match(/data-clear-filter="network"/g)||[]).length,2);
