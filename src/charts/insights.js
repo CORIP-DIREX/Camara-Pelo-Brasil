@@ -26,7 +26,7 @@ export function formatPanel(records) {
 const compact=value=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(value);
 export function viewsPanel(records) {
   const series=monthlyViews(records),known=series.filter(item=>item.value!==null),max=Math.max(1,...known.map(item=>item.value));
-  const left=50,right=610,top=18,bottom=168;
+  const left=50,right=610,top=14,bottom=136;
   const point=(item,index)=>({x:series.length===1?(left+right)/2:left+index/(series.length-1)*(right-left),y:bottom-(item.value??0)/max*(bottom-top)});
   const segments=[];
   series.forEach((item,index)=>{if(item.value===null)return;const p=point(item,index);if(!index||series[index-1].value===null)segments.push([]);segments.at(-1).push(p);});
@@ -34,8 +34,8 @@ export function viewsPanel(records) {
   const paths=segments.map(points=>`<path class="trend-area" d="M${points[0].x},${bottom} ${points.map(p=>`L${p.x},${p.y}`).join(' ')} L${points.at(-1).x},${bottom} Z"/><path class="trend-line" d="${points.map((p,index)=>`${index?'L':'M'}${p.x},${p.y}`).join(' ')}"/>`).join('');
   const dots=series.map((item,index)=>{if(item.value===null)return '';const p=point(item,index);return `<circle class="trend-dot" cx="${p.x}" cy="${p.y}" r="4"><title>${e(fullMonth(item.key))}: ${n(item.value)} visualizações (${n(item.known)} de ${n(item.count)} postagens com informação)</title></circle>`;}).join('');
   const labelStep=Math.max(1,Math.ceil(series.length/6));
-  const labels=series.map((item,index)=>index%labelStep===0||index===series.length-1?`<text class="trend-axis" x="${point(item,index).x}" y="193" text-anchor="middle">${e(month(item.key).replace(' de ','/'))}</text>`:'').join('');
+  const labels=series.map((item,index)=>index%labelStep===0||index===series.length-1?`<text class="trend-axis" x="${point(item,index).x}" y="164" text-anchor="middle">${e(month(item.key).replace(' de ','/'))}</text>`:'').join('');
   return `<section class="panel views-trend-panel"><div class="section-heading"><span class="eyebrow">Visibilidade</span><h3>Visualizações por mês</h3><p>Das postagens publicadas em cada mês.</p></div>
-    ${known.length?`<svg class="views-trend" viewBox="0 0 640 210" role="img" aria-label="Visualizações por mês de publicação; valores disponíveis na tabela abaixo">${axes}${paths}${dots}${labels}</svg>`:'<p class="insight-empty">Sem visualizações informadas nesta seleção.</p>'}
+    ${known.length?`<svg class="views-trend" viewBox="0 0 640 180" role="img" aria-label="Visualizações por mês de publicação; valores disponíveis na tabela abaixo">${axes}${paths}${dots}${labels}</svg>`:'<p class="insight-empty">Sem visualizações informadas nesta seleção.</p>'}
     <details class="chart-data"><summary>Consultar valores por mês</summary><div class="chart-table-scroll"><table><caption>Visualizações das postagens de cada mês</caption><thead><tr><th scope="col">Mês</th><th scope="col">Visualizações</th><th scope="col">Postagens com informação</th></tr></thead><tbody>${series.map(item=>`<tr><th scope="row">${e(fullMonth(item.key))}</th><td>${item.count?n(item.value):'Sem publicações'}</td><td>${n(item.known)} de ${n(item.count)}</td></tr>`).join('')}</tbody></table></div><p>As visualizações são agrupadas pela data da postagem, não pela data em que ocorreram. Lacunas indicam meses sem dados; valores ausentes não viram zero.</p></details></section>`;
 }
