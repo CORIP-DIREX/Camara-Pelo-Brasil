@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {byFormat,monthlyViews,overview,filterRecords,EMPTY_FILTERS} from '../src/data/metrics.js';
+import {byFormat,monthlyViews,overview,filterRecords,dateExtent,monthSeries,EMPTY_FILTERS} from '../src/data/metrics.js';
 import {interactionPanel,formatPanel,viewsPanel} from '../src/charts/insights.js';
 import {renderDashboard} from '../src/pages/dashboard.js';
 import {renderNews} from '../src/pages/news.js';
@@ -47,7 +47,10 @@ test('os novos gráficos das duas abas refletem apenas a seleção, conciliando 
     const html=scope==='direct'?renderDashboard(data,state):renderNews(data.news,state);
     assert.ok(html.includes(interactionPanel(rows,{scope})));
     assert.ok(html.includes(formatPanel(rows)));
-    assert.ok(html.includes(viewsPanel(rows)));
+    const range=scope==='direct'?{start:data.meta.dateStart,end:data.meta.dateEnd}:dateExtent(data.news);
+    const months=monthSeries(filterRecords(records,{...filters,period:[]}),range.start,range.end).map(item=>item.key);
+    assert.deepEqual(monthlyViews(rows,range).map(item=>item.key),months);
+    assert.ok(html.includes(viewsPanel(rows,{range})));
     assert.equal(monthlyViews(rows).reduce((sum,item)=>sum+(item.value??0),0),stats.views.value??0);
     assert.equal(byFormat(rows).reduce((sum,item)=>sum+item.count,0),stats.count);
   }

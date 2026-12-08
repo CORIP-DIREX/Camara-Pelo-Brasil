@@ -87,11 +87,11 @@ export function byFormat(records) {
     .map(([name,rows])=>({name,count:rows.length}))
     .sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'));
 }
-export function monthlyViews(records) {
-  const range=dateExtent(records);
-  if(!range)return [];
+export function monthlyViews(records,range) {
+  const span=range?.start&&range?.end?range:dateExtent(records);
+  if(!span)return [];
   const groups=Map.groupBy(records,record=>record.date.slice(0,7));
-  return monthSeries(records,range.start,range.end).map(item=>({...item,...sumKnown(groups.get(item.key)||[],'views')}));
+  return monthSeries(records,span.start,span.end).map(item=>({...item,...sumKnown(groups.get(item.key)||[],'views')}));
 }
 export function topPost(records) { return sortRecords(records.filter(r=>r.views!==null),'views')[0] ?? null; }
 export function postEngagement(record) {

@@ -46,7 +46,7 @@
   .format-track{display:block;height:.65rem;border-radius:.25rem;background:#e8efec;overflow:hidden}.format-track i{display:block;height:100%;border-radius:.25rem;print-color-adjust:exact}
   .insight-caption{font-size:.6875rem;line-height:1.5;margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
   .views-trend{display:block;width:100%;height:auto;min-height:9rem;margin:auto 0 .5rem;overflow:visible}
-  .trend-gridline{stroke:#e2eae7;stroke-width:1;stroke-dasharray:4 5}.trend-axis{fill:#536e70;font-size:12px;font-family:inherit}
+  .trend-gridline{stroke:#e2eae7;stroke-width:1;stroke-dasharray:4 5}.trend-axis{fill:#536e70;font-size:12px;font-family:inherit}.trend-axis-year{font-size:10px;fill:#67838a}
   .trend-area{fill:#529ac21a}.trend-line{fill:none;stroke:#397d9e;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
   .trend-dot{fill:#397d9e;stroke:white;stroke-width:2;vector-effect:non-scaling-stroke}
   .chart-data{border-top:1px solid var(--line);padding-top:.5rem;font-size:.75rem;color:var(--muted);margin-top:auto}
@@ -79,7 +79,7 @@
     .analytics-grid .monthly-chart{min-width:32rem!important}.analytics-grid .monthly-chart:has(.month-column:only-child){min-width:100%!important}
     .analytics-grid .network-chart{display:grid;grid-template-columns:1fr;gap:.25rem}
     .interaction-donut{width:10rem}.composition-legend{max-width:22rem;width:100%;margin-inline:auto}
-    .views-trend{min-width:0;min-height:0}.trend-axis{font-size:15px}
+    .views-trend{min-width:0;min-height:0}.trend-axis{font-size:15px}.trend-axis-year{font-size:12px}
   }
   @media(min-width:80.001em){
     .analytics-grid{gap:.75rem;margin-top:1rem}
