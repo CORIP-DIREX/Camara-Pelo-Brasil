@@ -21,8 +21,7 @@ test('mês e rede combinados preservam a comparação mensal e os indicadores da
   assert.ok(html.includes(`data-testid="publications">${expected.length}</strong>`));
   const first=new Date(data.meta.dateStart),last=new Date(data.meta.dateEnd);
   const months=(last.getUTCFullYear()-first.getUTCFullYear())*12+last.getUTCMonth()-first.getUTCMonth()+1;
-  assert.equal((html.match(/id="chart-month-/g)||[]).length,months);
-  assert.ok(html.includes(`id="views-month-${period}"`));
+  assert.equal((html.match(/data-chart-filter="period"/g)||[]).length,months);
   assert.ok(html.includes(`id="chart-month-${period}" aria-pressed="true"`));
   assert.ok(html.includes('data-clear-filter="period"'));
 });

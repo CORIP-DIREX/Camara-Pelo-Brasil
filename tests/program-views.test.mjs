@@ -74,7 +74,7 @@ test('lista indireta inicia pelas maiores interações e campos de filtro têm i
   assert.ok(html.includes('id="news-next-page"'));
   const filters=newsFilterBar(rows,state());
   assert.ok(filters.includes('id="news-filter-network"'));
-  assert.equal((filters.match(/ multiple hidden/g)||[]).length,5);
+  assert.equal((filters.match(/ multiple hidden/g)||[]).length,4);
   const empty=renderNews(rows,state({network:['Rede ausente']}));
   assert.ok(empty.includes('Nenhuma publicação indireta nesta seleção'));
   assert.ok(!empty.includes('data-testid="indirect-interactions"'));

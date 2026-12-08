@@ -1,5 +1,5 @@
 const NONE=Object.freeze([]);
-export const EMPTY_FILTERS = Object.freeze({period:NONE, network:NONE, format:NONE, city:NONE, proposal:NONE});
+export const EMPTY_FILTERS = Object.freeze({period:NONE, network:NONE, city:NONE, proposal:NONE});
 export const UNKNOWN = '__unknown__';
 export function filterValues(value) {return [...new Set((Array.isArray(value)?value:[value]).filter(Boolean))];}
 export function toggleFilterValue(value,choice) {
@@ -7,10 +7,9 @@ export function toggleFilterValue(value,choice) {
   return values.includes(choice)?values.filter(item=>item!==choice):[...values,choice];
 }
 export function filterRecords(records, filters) {
-  const {period,network,format,city,proposal}=Object.fromEntries(Object.entries(filters).map(([key,value])=>[key,filterValues(value)]));
+  const {period,network,city,proposal}=Object.fromEntries(Object.entries(filters).map(([key,value])=>[key,filterValues(value)]));
   return records.filter(r=>(!period?.length || period.some(month=>r.date.startsWith(month))) &&
     (!network?.length || network.includes(r.network)) &&
-    (!format?.length || format.includes(r.format?.trim()||'Não informado')) &&
     (!city?.length || city.some(value=>value===UNKNOWN ? !r.places.length : r.places.some(p=>p.city===value))) &&
     (!proposal?.length || proposal.some(value=>value===UNKNOWN ? !r.proposal : r.proposal===value)));
 }

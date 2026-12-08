@@ -6,10 +6,9 @@ import {socialLogo} from './social.js';
 function filterFields(records) {
   const periods=[...new Set(records.map(r=>r.date.slice(0,7)))].sort().reverse();
   const networks=[...new Set(records.map(r=>r.network))].sort();
-  const formats=[...new Set(records.map(r=>r.format?.trim()||'Não informado'))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const cities=[...new Set(records.flatMap(r=>r.places.map(p=>p.city)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const proposals=[...new Set(records.map(r=>r.proposal).filter(Boolean))].sort();
-  return [['period','Período',[['','Todo o período'],...periods.map(p=>[p,fullMonth(p)])]],['network','Rede social',[['','Todas as redes'],...networks.map(n=>[n,n])]],['format','Formato',[['','Todos os formatos'],...formats.map(f=>[f,f])]],['city','Cidade citada',[['','Todas as cidades'],...cities.map(c=>[c,c]),[UNKNOWN,'Sem cidade identificada']]],['proposal','Proposta',[['','Todas as propostas'],...proposals.map(p=>[p,p]),[UNKNOWN,'Não informada']]]];
+  return [['period','Período',[['','Todo o período'],...periods.map(p=>[p,fullMonth(p)])]],['network','Rede social',[['','Todas as redes'],...networks.map(n=>[n,n])]],['city','Cidade citada',[['','Todas as cidades'],...cities.map(c=>[c,c]),[UNKNOWN,'Sem cidade identificada']]],['proposal','Proposta',[['','Todas as propostas'],...proposals.map(p=>[p,p]),[UNKNOWN,'Não informada']]]];
 }
 export function filterChips(records,filters) {
   return filterFields(records).flatMap(([key,label,list])=>filterValues(filters[key]).map(value=>{
