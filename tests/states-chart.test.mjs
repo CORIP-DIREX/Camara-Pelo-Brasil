@@ -23,7 +23,7 @@ test('legenda antecede o mapa; barras, mapa e ranking usam a mesma UF',()=>{
   const canvas=html.indexOf('class="map-canvas"');
   const chart=html.indexOf('class="states-chart"');
   const ranking=html.indexOf('<aside class="territory-sidebar"');
-  assert.ok(legend>0&&legend<canvas&&canvas<chart&&chart<ranking);
+  assert.ok(legend>0&&legend<chart&&chart<canvas&&canvas<ranking);
   assert.match(html,/data-state-uf="AM" aria-pressed="true"/);
   assert.match(html,/data-map-uf="AM" tabindex="0" role="button" aria-pressed="true"/);
   assert.ok(html.slice(ranking).includes('Amazonas (AM)'));

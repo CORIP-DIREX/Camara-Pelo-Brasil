@@ -52,7 +52,7 @@
   .geography-panel{margin-top:1rem}
   .geography-panel>.territory-grid{grid-template-columns:minmax(0,2.2fr) minmax(16.5rem,1fr);gap:1.5rem;align-items:start}
   .territory-sidebar{padding-left:1.5rem;border-color:var(--line)}
-  .map-workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(12rem,1fr);gap:1rem;align-items:center}
+  .map-workspace{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,1.7fr);gap:1rem;align-items:center}
   .map-workspace .map-canvas{margin:0;min-width:0;background:radial-gradient(ellipse at center,#edf7f2,transparent 72%)}
   .brazil-map{max-width:32rem}
   .map-workspace .map-guide-panel{margin:0;padding:1rem;border:1px solid #e0e9e4;border-radius:.75rem;background:#f7faf8;min-width:0}
@@ -107,7 +107,7 @@
     .engagement-ranking{grid-template-columns:1fr}.list-actions{gap:.5rem}.post-row{padding-inline:0}
   }
   @media print{
-    .explore-links,.map-methodology{display:none}.panel,.stat-card{box-shadow:none}.map-workspace{grid-template-columns:1.5fr 1fr}.map-guide-panel .map-readout{min-height:0}.stat-card[data-summary]{background:white}
+    .explore-links,.map-methodology{display:none}.panel,.stat-card{box-shadow:none}.map-workspace{grid-template-columns:1fr 1.5fr}.map-guide-panel .map-readout{min-height:0}.stat-card[data-summary]{background:white}
   }
 }
 
@@ -142,11 +142,11 @@
     .geography-panel>.territory-grid{grid-template-columns:1fr}
     .territory-sidebar{padding:1.25rem 0 0;border-left:0;border-top:1px solid var(--line)}
     .territory-sidebar .engagement-ranking{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .map-workspace{grid-template-columns:minmax(0,1.5fr) minmax(15rem,1fr)}
+    .map-workspace{grid-template-columns:minmax(15rem,1fr) minmax(0,1.5fr)}
   }
   @media(max-width:53.625em){
     .territory-heading{grid-template-columns:1fr;gap:1rem}
-    .map-workspace{grid-template-columns:minmax(0,1.2fr) minmax(13rem,1fr)}
+    .map-workspace{grid-template-columns:minmax(13rem,1fr) minmax(0,1.2fr)}
     .states-chart-heading{flex-wrap:wrap}
   }
   @media(max-width:37.125em){
