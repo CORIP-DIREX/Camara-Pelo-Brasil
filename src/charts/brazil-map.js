@@ -46,6 +46,7 @@ export function brazilMap(records) {
 
 function show(root,state,event,tooltip=true) {
   root.querySelectorAll('.map-state').forEach(item=>item.classList.toggle('is-hovered',item===state));
+  root.querySelectorAll('[data-state-uf]').forEach(item=>item.classList.toggle('is-hovered',item.dataset.stateUf===state.dataset.mapUf));
   root.querySelector('.map-readout').replaceChildren(root.querySelector(`[data-map-detail="${state.dataset.mapUf}"]`).content.cloneNode(true));
   const popup=root.querySelector('.map-tooltip');
   popup.replaceChildren(root.querySelector(`[data-map-tooltip="${state.dataset.mapUf}"]`).content.cloneNode(true));
@@ -63,39 +64,57 @@ function position(root,state,event) {
   popup.style.top=Math.max(edge,Math.min(frame.height-popup.offsetHeight-edge,top))+'px';
 }
 function restore(root) {
-  const state=root.querySelector(`[data-map-uf="${root.dataset.pinned||''}"]`)||(root.contains(document.activeElement)?document.activeElement.closest('.map-state'):null);
+  const focused=root.contains(document.activeElement)?mapControl(document.activeElement)?.state:null;
+  const state=root.querySelector(`[data-map-uf="${root.dataset.pinned||''}"]`)||focused;
   if(state){show(root,state,null,false);return;}
   root.querySelector('.map-tooltip').hidden=true;
   root.querySelectorAll('.map-state').forEach(item=>item.classList.remove('is-hovered'));
+  root.querySelectorAll('[data-state-uf]').forEach(item=>item.classList.remove('is-hovered'));
   root.querySelector('.map-readout').replaceChildren(root.querySelector('[data-map-idle]').content.cloneNode(true));
 }
-function pin(root,state,event) {
+function syncStateChart(root) {
+  root.querySelectorAll('[data-state-uf]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.stateUf===root.dataset.pinned)));
+  root.querySelectorAll('[data-state-clear]').forEach(item=>item.hidden=!root.dataset.pinned);
+}
+function pin(root,state,event,tooltip=true) {
   const already=root.dataset.pinned===state.dataset.mapUf;
   if(already){clearSelection(root);return;}
   root.dataset.pinned=state.dataset.mapUf;
   root.querySelectorAll('.map-state').forEach(item=>{const selected=item.dataset.mapUf===root.dataset.pinned;item.classList.toggle('is-selected',selected);item.setAttribute('aria-pressed',String(selected));});
-  show(root,state,event);
+  syncStateChart(root);
+  show(root,state,event,tooltip);
   root.dispatchEvent(new CustomEvent('map-selection-change',{bubbles:true,detail:{uf:root.dataset.pinned}}));
 }
 function clearSelection(root) {
   root.dataset.pinned='';
   root.querySelectorAll('.map-state').forEach(item=>{item.classList.remove('is-selected','is-hovered');item.setAttribute('aria-pressed','false');});
+  root.querySelectorAll('[data-state-uf]').forEach(item=>item.classList.remove('is-hovered'));
+  syncStateChart(root);
   root.querySelector('.map-tooltip').hidden=true;
   root.querySelector('.map-readout').replaceChildren(root.querySelector('[data-map-idle]').content.cloneNode(true));
   root.dispatchEvent(new CustomEvent('map-selection-change',{bubbles:true,detail:{uf:''}}));
 }
+function mapControl(target) {
+  const control=target?.closest?.('.map-state,[data-state-uf]');
+  if(!control)return null;
+  const root=control.closest('.engagement-map'),isMap=control.matches('.map-state');
+  const state=isMap?control:root.querySelector(`[data-map-uf="${control.dataset.stateUf}"]`);
+  return {control,root,state,isMap};
+}
 export function initMaps() {
-  document.addEventListener('pointerover',event=>{const state=event.target.closest('.map-state');if(state)show(state.closest('.engagement-map'),state,event);});
+  document.addEventListener('pointerover',event=>{const item=mapControl(event.target);if(item&&!item.control.contains(event.relatedTarget))show(item.root,item.state,event,item.isMap);});
   document.addEventListener('pointermove',event=>{const state=event.target.closest('.map-state');if(state)position(state.closest('.engagement-map'),state,event);});
-  document.addEventListener('pointerout',event=>{const root=event.target.closest('.engagement-map');if(root&&!root.querySelector('.map-canvas').contains(event.relatedTarget))restore(root);});
-  document.addEventListener('focusin',event=>{const state=event.target.closest('.map-state');if(!state)return;const root=state.closest('.engagement-map');root.querySelectorAll('.map-state').forEach(item=>item.setAttribute('tabindex',item===state?'0':'-1'));show(root,state);});
-  document.addEventListener('focusout',event=>{const root=event.target.closest('.engagement-map');if(root&&!event.relatedTarget?.closest?.('.map-state'))restore(root);});
+  document.addEventListener('pointerout',event=>{const item=mapControl(event.target);if(item&&!item.control.contains(event.relatedTarget))restore(item.root);});
+  document.addEventListener('focusin',event=>{const item=mapControl(event.target);if(!item)return;const {root,state,isMap}=item;root.querySelectorAll('.map-state').forEach(node=>node.setAttribute('tabindex',node===state?'0':'-1'));show(root,state,null,isMap);});
+  document.addEventListener('focusout',event=>{const root=event.target.closest('.engagement-map');if(root&&!mapControl(event.relatedTarget))restore(root);});
   document.addEventListener('click',event=>{
     const clear=event.target.closest('[data-map-clear]');
     if(clear){const root=clear.closest('.engagement-map');clearSelection(root);root.querySelector('.map-state[tabindex="0"]').focus({preventScroll:true});return;}
-    const state=event.target.closest('.map-state');if(state)pin(state.closest('.engagement-map'),state,event);
+    const item=mapControl(event.target);if(item)pin(item.root,item.state,event,item.isMap);
   });
   document.addEventListener('keydown',event=>{
+    const bar=event.target.closest('[data-state-uf]');
+    if(bar&&event.key==='Escape'){event.preventDefault();clearSelection(bar.closest('.engagement-map'));return;}
     const state=event.target.closest('.map-state');if(!state)return;
     const root=state.closest('.engagement-map');
     if(event.key==='Enter'||event.key===' '){event.preventDefault();pin(root,state);}

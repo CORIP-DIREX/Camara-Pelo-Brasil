@@ -4,6 +4,7 @@ import {selectNews} from './data/news.js';
 import {renderDashboard} from './pages/dashboard.js';
 import {newsControls,newsFilterBar,renderNews} from './pages/news.js';
 import {filterBar,filterChips} from './components/filters.js';
+import {initScrollFilters} from './components/scroll-filters.js';
 import {engagementRanking} from './components/engagement-ranking.js';
 import {showPost,showMethodology,showSummary} from './components/modal.js';
 import {initSelects,closeSelects} from './components/select.js';
@@ -18,12 +19,14 @@ initSelects();
 initMaps();
 const analytics=document.querySelector('#analytics-panel'),news=document.querySelector('#news-panel');
 const dock=document.querySelector('#dashboard-dock');
+const resetFilterScroll=initScrollFilters({dock,isExpanded:()=>filtersExpanded,collapse:()=>{closeSelects();filtersExpanded=false;updateDock();}});
 function updateDock() {
   const isNews=analytics.hidden;
   const count=Object.values((isNews?newsState:state).filters).reduce((sum,value)=>sum+filterValues(value).length,0)+(isNews?Number(Boolean(newsState.search)):0);
   const badge=document.querySelector('#dock-filter-count');
   badge.textContent=count;badge.hidden=!count;
   document.querySelector('#toggle-filters').setAttribute('aria-expanded',String(filtersExpanded));
+  document.querySelector('#toggle-filters').title=filtersExpanded?'Recolher filtros':'Expandir filtros';
   document.querySelector('#dock-filters').hidden=!filtersExpanded;
   document.querySelector('#analytics-filters').hidden=isNews;
   document.querySelector('#news-filters').hidden=!isNews;
@@ -103,20 +106,25 @@ document.addEventListener('click',event=>{
   const target=event.target.closest('button');
   if(!target||!data)return;
   const scope=scopeFor(target),current=scope==='indirect'?newsState:state;
-  if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;updateDock();}
+  if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;resetFilterScroll();updateDock();}
+  if(target.dataset.scrollTo){
+    const section=document.getElementById(target.dataset.scrollTo);
+    closeSelects();filtersExpanded=false;updateDock();
+    requestAnimationFrame(()=>{document.documentElement.style.setProperty('--dock-height',dock.getBoundingClientRect().height+'px');section?.scrollIntoView({block:'start'});section?.focus({preventScroll:true});});
+  }
   if(target.dataset.tab) switchTab(target.dataset.tab);
   if(target.hasAttribute('data-methodology')) showMethodology(data,{scope});
   if(target.dataset.summary)showSummary(selectedRecords(scope),target.dataset.summary,{scope});
   if(target.hasAttribute('data-explore-order'))explorePublications(target.dataset.exploreOrder,scope);
   if(target.dataset.summaryNetwork) {
     document.querySelector('#detail-dialog').close();applyFilter('network',target.dataset.summaryNetwork,null,true,scope);
-    filtersExpanded=true;updateDock();dock.scrollIntoView({block:'start'});
+    filtersExpanded=true;updateDock();dock.scrollIntoView({block:'start'});resetFilterScroll();
   }
   if(target.dataset.chartFilter)applyFilter(target.dataset.chartFilter,toggleFilterValue(current.filters[target.dataset.chartFilter],target.dataset.chartValue),target.id,true,scope);
   if(target.dataset.clearFilter)applyFilter(target.dataset.clearFilter,filterValues(current.filters[target.dataset.clearFilter]).filter(value=>value!==target.dataset.clearValue),null,true,scope);
   if(target.dataset.quickFilter) {
     applyFilter(target.dataset.quickFilter,target.dataset.quickValue,null,true,scope);
-    filtersExpanded=true;updateDock();dock.scrollIntoView({block:'start'});
+    filtersExpanded=true;updateDock();dock.scrollIntoView({block:'start'});resetFilterScroll();
   }
   if(target.dataset.post) {const record=(scope==='indirect'?data.news:data.records).find(r=>r.id===target.dataset.post);if(record)showPost(record,scope==='indirect');}
   if(['reset-filters','empty-reset'].includes(target.id)) {state.filters={...EMPTY_FILTERS};state.mapUf='';state.page=1;renderAnalytics('filter-period-trigger');announceSelection();}

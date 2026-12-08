@@ -82,6 +82,17 @@ export function dateExtent(records) {
   const dates=records.map(record=>record.date).sort();
   return dates.length?{start:dates[0],end:dates.at(-1)}:null;
 }
+export function byFormat(records) {
+  return [...Map.groupBy(records,record=>record.format?.trim()||'Não informado')]
+    .map(([name,rows])=>({name,count:rows.length}))
+    .sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'));
+}
+export function monthlyViews(records) {
+  const range=dateExtent(records);
+  if(!range)return [];
+  const groups=Map.groupBy(records,record=>record.date.slice(0,7));
+  return monthSeries(records,range.start,range.end).map(item=>({...item,...sumKnown(groups.get(item.key)||[],'views')}));
+}
 export function topPost(records) { return sortRecords(records.filter(r=>r.views!==null),'views')[0] ?? null; }
 export function postEngagement(record) {
   const values=['likes','comments','shares'].map(key=>record[key]).filter(value=>value!==null&&value!==undefined);
