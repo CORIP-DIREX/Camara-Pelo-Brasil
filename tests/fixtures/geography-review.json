@@ -1,0 +1,1580 @@
+{
+  "reviewDate": "2026-12-08",
+  "sourceSha256": "8c6deaae3c3d36f24f3b025b578d2ffda32cab724e4aedb51a2823de8db618c4",
+  "policy": "Primeira referência geográfica; ignora partido e UF de deputado; sem referência fica em branco.",
+  "reviewedRecords": 270,
+  "texts": [
+    {
+      "descriptionSha256": "b05996fc5d214277a625f8527724bccd607ec366337f959de682758c2033c27a",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:2"
+      ]
+    },
+    {
+      "descriptionSha256": "83d9508cda08bfbf0b2d9636e3dc2fa6e2e095f4770c048e132e8c5d31ded0e2",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:3"
+      ]
+    },
+    {
+      "descriptionSha256": "4323d583a6fb697bbb70394e447932d3c96d8b92db645f8c85c353f442865608",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:4"
+      ]
+    },
+    {
+      "descriptionSha256": "f0659faa0f88319c1e4a636f15af75880e806ba51fb709e724d61c156ae09550",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:5",
+        "Base:16"
+      ]
+    },
+    {
+      "descriptionSha256": "67a298aadc5ac79bfb65c55053088ccbca0ac449381604bb8ebcb1dab64d7255",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:6"
+      ]
+    },
+    {
+      "descriptionSha256": "76cadf3586a0eddca25164f247b58b0f928a44b3c657d52bc29590b7490acd23",
+      "expectedUf": "RJ",
+      "sourceRows": [
+        "Base:7"
+      ]
+    },
+    {
+      "descriptionSha256": "05562619c0a33b15663f4b85de4bba208348e5dbebd7d2f78a49896eb7321758",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:8"
+      ]
+    },
+    {
+      "descriptionSha256": "1d49ae61a06dade852fce517f3ade4f4cd50177cb2eb7c51fef14e2fb2d530d7",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:9"
+      ]
+    },
+    {
+      "descriptionSha256": "99a8f056106468262d9f5b256ab4e926237fafca5455bf2bafcb697ad23009b5",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:10"
+      ]
+    },
+    {
+      "descriptionSha256": "1a57c0f8aea9546b260975caa4dc75b332a37b0ab7991ea2293b4a25330f7334",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:11"
+      ]
+    },
+    {
+      "descriptionSha256": "61d918be759bdfcf7a68df1f24b28102736010d9720dac8ef2b3d6dfd79cca44",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:12"
+      ]
+    },
+    {
+      "descriptionSha256": "40be492e31eb1d2381b214358607c762f4bd44cc1fd12b2fc29131c10c2ed99c",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:13"
+      ]
+    },
+    {
+      "descriptionSha256": "925210ede107642ba098320a21647facb7a3db0ec07a7ea9209c9852232ac8ad",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:14",
+        "Base:15",
+        "Base:195"
+      ]
+    },
+    {
+      "descriptionSha256": "7fb83fec80cf1214dcc538e05f311d058ebaab3b124247288a804b71d90e8fc2",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:17"
+      ]
+    },
+    {
+      "descriptionSha256": "d878be9d346a98e54ea55c2c161a803acfb8d96666f7a94089354009af0e230d",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:18",
+        "Base:22"
+      ]
+    },
+    {
+      "descriptionSha256": "7fc0b5264bad88d0761b3eb4c392b773486f555d3b21a45bcd2ccf075f80d287",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Base:19",
+        "Base:21"
+      ]
+    },
+    {
+      "descriptionSha256": "99a6f0a82d275adb1950673f27385709f2b229f44ce46e1f4ef6be69578dbd3e",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:20"
+      ]
+    },
+    {
+      "descriptionSha256": "d13cd2d4f5a2969d9402f17ecf773e1b8ba126bb60165a36641f2401869c5b1a",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:23"
+      ]
+    },
+    {
+      "descriptionSha256": "b270ae03113fc56abb7b1af14f5a99b0d359b95c87e69fa784fe78db4c0c8f32",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:24",
+        "Base:27"
+      ]
+    },
+    {
+      "descriptionSha256": "652e40ffeebf7b86897462f0f50f1ac04ddd592cfbf535393db4865369af8813",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:25",
+        "Base:28"
+      ]
+    },
+    {
+      "descriptionSha256": "8f4854a2ace27016c937ec38326e46e02b97e0f6816b17330faeae21f7ab32e0",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Base:26"
+      ]
+    },
+    {
+      "descriptionSha256": "b0b9bafeb1686babecb7a4d432719ad031c7c677eb02d5a70f4cb5544961355a",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:29"
+      ]
+    },
+    {
+      "descriptionSha256": "d0350185e03153b6714a03e75139e04c0af0058b2425847cc5f2751e6f79d576",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:30",
+        "Base:31",
+        "Base:56",
+        "Base:59",
+        "Base:60",
+        "Base:61",
+        "Base:69",
+        "Base:73",
+        "Base:75",
+        "Base:76",
+        "Base:77",
+        "Base:78",
+        "Base:79"
+      ]
+    },
+    {
+      "descriptionSha256": "b87f20802402155c02c74318aba8a2c8220c8e7109d11cf1bd111269a1014b21",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Base:32"
+      ]
+    },
+    {
+      "descriptionSha256": "7e0ad39460723022d0da7925af9b8b0e1faf17ae56b23c001ce8cfa9c0f98947",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Base:33"
+      ]
+    },
+    {
+      "descriptionSha256": "768b72fb7e9d55f337d1261c5a003d54be4706f5bc966a285e25df3f275ed2ae",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Base:34"
+      ]
+    },
+    {
+      "descriptionSha256": "a4addd4ca8358f249443ac39334171d50cd3770b9ff7757c503751aafc28eb2c",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:35"
+      ]
+    },
+    {
+      "descriptionSha256": "ccabcea6d158d351de2687cc55c936d6f83c1f7d8ca6346b100ae6098716fe17",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Base:36"
+      ]
+    },
+    {
+      "descriptionSha256": "a82db712863991b008c107c28b9502e69d1e1a90d5fef33a4bf82c1a8b9b74e0",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:37"
+      ]
+    },
+    {
+      "descriptionSha256": "dbbbfdc7d6af76869b97537e052c80143b2a450e7544ad7707a45cc5ab08a4a5",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:38"
+      ]
+    },
+    {
+      "descriptionSha256": "8569baebaf40417ef9da7cc30599e8b281c6526f7dc2bcf9a3b1e6e204b5c0ab",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:39",
+        "Base:84"
+      ]
+    },
+    {
+      "descriptionSha256": "6f8b75d407157c481446a8d37a8edac16ee6780ede274606effca35366268fc3",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:40",
+        "Base:83"
+      ]
+    },
+    {
+      "descriptionSha256": "6e4408a9eb717cdf1afce3c11c1ae7011c435a98fa469e03eb86148b247a3051",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:41",
+        "Base:82"
+      ]
+    },
+    {
+      "descriptionSha256": "e6f321c2040135a29ea8c5086de395a4b72e04ebc3b6b561be570965edf59234",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:42"
+      ]
+    },
+    {
+      "descriptionSha256": "396cdcbbe9a1a4b25bedcda71111f4a37ad2de05d2fbbfdaa23a88604e425020",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:43",
+        "Base:51"
+      ]
+    },
+    {
+      "descriptionSha256": "e41a0ecb793f37c9dcc958b1fa1f384fbe836ad723a819eb239f71c9105e64b7",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:44",
+        "Base:49"
+      ]
+    },
+    {
+      "descriptionSha256": "6bfc6ceb5c53f0ce68ef360efd966f8e250be0bb808b440ea6f573cf24587b97",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:45",
+        "Base:52"
+      ]
+    },
+    {
+      "descriptionSha256": "58302341525f55180f86f17620217af6eb5e6b669e43d952658458daee49da0f",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:46"
+      ]
+    },
+    {
+      "descriptionSha256": "0d811ff6229184edb282cde6d82cbef3f04b593b58d1c34aa03b148b059c9ab8",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:47",
+        "Base:50"
+      ]
+    },
+    {
+      "descriptionSha256": "69e8f76ab43457156d29aeacf45d5693ad7d6683827b8f0f26fb5e62c72c4179",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:48"
+      ]
+    },
+    {
+      "descriptionSha256": "983777527a4c1aee4246844a24a1ffd3d3e4efdc9706e36102b319a4b2028c57",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:53",
+        "Base:72"
+      ]
+    },
+    {
+      "descriptionSha256": "cded9d6a9c73dde449dd295f126da2b3d03dd9f586c7e23d59a9d287204ad6ad",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:54"
+      ]
+    },
+    {
+      "descriptionSha256": "1be8439eedae1baace1839debef1b88e6a7fef230d1656e97c1c497f36992bd8",
+      "expectedUf": "MA",
+      "sourceRows": [
+        "Base:55",
+        "Base:68",
+        "Base:74"
+      ]
+    },
+    {
+      "descriptionSha256": "b062aee33ab3b0575482f79ccd89717d9862b1a6a67cb5586265eb01b6f10df9",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:57",
+        "Base:65",
+        "Base:70"
+      ]
+    },
+    {
+      "descriptionSha256": "fc1c651441b4800e719c3d7e8c58fa2efac602f43ea8b977d0ccbed78fa8c703",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:58"
+      ]
+    },
+    {
+      "descriptionSha256": "3dce62cdf6bedb67a74babf6141b97583b93dc9e07c49c2022cb6dbc00d488e7",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:62"
+      ]
+    },
+    {
+      "descriptionSha256": "ea79911b010f6dffe73bd5b714c3ef460a2f0349d4f993880f5e282a93ca05a0",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:63"
+      ]
+    },
+    {
+      "descriptionSha256": "5d396b6e0df8d4cc9713c8d91dd491687bea0bec25f12f489258bbdc96aaee2c",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:64"
+      ]
+    },
+    {
+      "descriptionSha256": "bb582e665229340510f5e072b3a63fb7e8401c6b39897de29c6f51e5bfa345c5",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:66"
+      ]
+    },
+    {
+      "descriptionSha256": "259f9927f94906c81121227dd5990fbdfbc800633726bab39e080870ac8ddc30",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:67"
+      ]
+    },
+    {
+      "descriptionSha256": "4ff72a4eb3132dfce3a296c57dc7c74c464ac65df8afb8d9258f15fb591dc5f3",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:71"
+      ]
+    },
+    {
+      "descriptionSha256": "af14194ca55a916b85bc46fae76da1dde354a15f84c5f98990c0c0ded0237a12",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:80"
+      ]
+    },
+    {
+      "descriptionSha256": "98c621be7a18aabdaf9bf3c99f91643ce622899a8b55e4789d851ad5f309ffd0",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:81"
+      ]
+    },
+    {
+      "descriptionSha256": "5524a1df8254481d52a1c7f675e493f82afa38e3f2d8c5da9e15f5c3e79d6cb0",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:85"
+      ]
+    },
+    {
+      "descriptionSha256": "edd203e3673086ad142a7ac2267aa640b44e6b258c1e6fc023a69ca1f8400821",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:86"
+      ]
+    },
+    {
+      "descriptionSha256": "b5d8bb01378db8179d3bf6c6870a9c3db9f182a69a7c27a68ca2cf7257a3bf1e",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:87"
+      ]
+    },
+    {
+      "descriptionSha256": "ef2e7ebe25f859820dfbb5a21201b3532ad77ff97d565d2c8e2cdea828c1be69",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:88"
+      ]
+    },
+    {
+      "descriptionSha256": "e256875cec2588dd387d9715eb34357bd1113cc9a64bc694278a3c66447bf8f9",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:89"
+      ]
+    },
+    {
+      "descriptionSha256": "1471376fd39cef8b90b07a26388bf20225058293132ac1c832df23c1d9f195a1",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:90"
+      ]
+    },
+    {
+      "descriptionSha256": "eafc521f496daaddd561a219364d63cd6aa550043520b9010fb4de4cc5047ce0",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:91"
+      ]
+    },
+    {
+      "descriptionSha256": "e085cda36c1388bcb3019a9f38dc3e8083a3836e7d6f44bad5a4c239af5bfe5e",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:92"
+      ]
+    },
+    {
+      "descriptionSha256": "7c974c13ec202466ff4b8c98041872bf5bee3770a9c5ff8a97046f2d3f382c28",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:93"
+      ]
+    },
+    {
+      "descriptionSha256": "91a7db6b6ee650e992f302db4d79d5ac4f2333bcb06466f86c6d23e4f02086c2",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:94"
+      ]
+    },
+    {
+      "descriptionSha256": "b52764a8c4a6b82413b9be3746bb61b470454c292e6fe22fb5996f5c245e8d9e",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:95"
+      ]
+    },
+    {
+      "descriptionSha256": "faa98c7d8ad0320628ea4800680907a7d486ede71250ca4137fadbcab9249acb",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:96"
+      ]
+    },
+    {
+      "descriptionSha256": "6b9d44c1a7e6823e0d2cffcf4c32feb0d1390ac5594ff61df61263490f43d2e1",
+      "expectedUf": "MA",
+      "sourceRows": [
+        "Base:97"
+      ]
+    },
+    {
+      "descriptionSha256": "e7a0db0cb2479bceaf0f1678526098fc599533f996d27ce5d303958cf474f3a4",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:98"
+      ]
+    },
+    {
+      "descriptionSha256": "58fe57e1660b4f8409aadc911f367b0d188c069d95623c2c806134396e330ca1",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:99"
+      ]
+    },
+    {
+      "descriptionSha256": "ec24c25c48a4cf068f26186c73199b4e3bcd8d355b0d128e16c36c79edb4b75f",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:100"
+      ]
+    },
+    {
+      "descriptionSha256": "4e871268e5a7f095d5bc0ed6be9687a480c5fc19b3534ab0b4040d30bd29d340",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:101",
+        "Base:110"
+      ]
+    },
+    {
+      "descriptionSha256": "c7037536d376003347f49b7e6e77e14321814d501651e7b88c227dd1bc64ff82",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:102"
+      ]
+    },
+    {
+      "descriptionSha256": "e89b4074ee9a2d617dc4e6e211b651c450b88213aab3dea5e8f144766b6e4f7a",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:103"
+      ]
+    },
+    {
+      "descriptionSha256": "8789ba39b51ad10072de277a8fc2fa824b1b3f60b45342c687332319a11aac18",
+      "expectedUf": "MA",
+      "sourceRows": [
+        "Base:104"
+      ]
+    },
+    {
+      "descriptionSha256": "7dd29e3c878b128c170bbef03279804f80943e91ebd4b46f100738d80beb964c",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:105"
+      ]
+    },
+    {
+      "descriptionSha256": "84d7359c0446ac53f4e0f85ff2408ccf1b17b51cfcbde45dccb3a66d07cb1016",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:106"
+      ]
+    },
+    {
+      "descriptionSha256": "a823898f45e5a8aa8af4cb835c305352e9da6e3e371cda42909d2bbcacd3b4cf",
+      "expectedUf": "MA",
+      "sourceRows": [
+        "Base:107"
+      ]
+    },
+    {
+      "descriptionSha256": "6370397b39d9eed53e6c71f780d5a367b306d10648fd492335999291580d291a",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:108"
+      ]
+    },
+    {
+      "descriptionSha256": "f144447c935150e908364cd21356f637fcc48f0e2b8ff25470412d8a9d773e08",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:109"
+      ]
+    },
+    {
+      "descriptionSha256": "c1757362137667654e587558ef4a635d4c93f94bd7b69d3ba6e1a8afd01d0b34",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:111"
+      ]
+    },
+    {
+      "descriptionSha256": "c165d2417f40ccdb59ebdacff5d355474da534a73e7f4d5f4b400dcaf0493e1f",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:112"
+      ]
+    },
+    {
+      "descriptionSha256": "89ba1faff03a39ee06b9a3e758dbbe941a8c9760dc3de3b79109d711339f2626",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:113"
+      ]
+    },
+    {
+      "descriptionSha256": "a17845061a84a821c11af3389425c1ff04307c5459e10de87c1e8df0a63899b7",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:114"
+      ]
+    },
+    {
+      "descriptionSha256": "6b15e46d329ce63ee2ba4909ebe6c40ddf7bdb8ea4492038cbc4882eae1b27f5",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:115",
+        "Base:160"
+      ]
+    },
+    {
+      "descriptionSha256": "3305827ce9513a353b350c0553145fd56b34792e272b17aa9da7d789271f0d10",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:116",
+        "Base:164"
+      ]
+    },
+    {
+      "descriptionSha256": "34fdba1fcea300b6956cbf7f5139a7b1da9885b76df6d1aed57c6060db9f3c16",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:117",
+        "Base:166"
+      ]
+    },
+    {
+      "descriptionSha256": "74bd8ffe2f6ac9704c2bd275781a4584280d9339e37f897f5ef248deea6fd4b0",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:118",
+        "Base:165"
+      ]
+    },
+    {
+      "descriptionSha256": "107443f58661baad417537bfb15ca7be951f695e64125ad61b014a1613e56f97",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:119",
+        "Base:125",
+        "Base:161",
+        "Base:172"
+      ]
+    },
+    {
+      "descriptionSha256": "28ec86f30ddf98cf7e7b128397acdc7f87b41ad152fc9c5472ae3cd58c9129f7",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:120"
+      ]
+    },
+    {
+      "descriptionSha256": "1f518e067bb3011eea2e3a07ea2596c247f98623f82c55f9f2b0e225d316887e",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:121",
+        "Base:126"
+      ]
+    },
+    {
+      "descriptionSha256": "dfab95600518f17a7e72a5acf40c8d86ec2665128861dc520f76253828e4ee47",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:122",
+        "Base:130"
+      ]
+    },
+    {
+      "descriptionSha256": "91e49fd001e3015c2736b9784652e7bc735fe21d522b5c9aca394f78513993d1",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:123"
+      ]
+    },
+    {
+      "descriptionSha256": "ead0e154c65ea9fdba468ceead8fd4a633bbff3490602a7044879bef123bd09d",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:124",
+        "Base:127"
+      ]
+    },
+    {
+      "descriptionSha256": "eba15cd0148591e04e8a728d203791b328380f0013d5db1abe053fc4327c3b90",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:128"
+      ]
+    },
+    {
+      "descriptionSha256": "91519e6154a5d6e82c23da26b1bbab47b054ba63d7a021855b3bd343de188df4",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:129"
+      ]
+    },
+    {
+      "descriptionSha256": "06f123a4bf9e7c49873b89f7fc35c175486d93cb0ee73b34576e4d871483165c",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:131"
+      ]
+    },
+    {
+      "descriptionSha256": "e345744954dc38985749ea3b6f549bfcacc84ac38711039abe7d39c7cd9f1ef2",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:132"
+      ]
+    },
+    {
+      "descriptionSha256": "c23ac6057aeb13dba5a7252975ff5379201be499ea124b56a23bce7d8aa011d3",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:133"
+      ]
+    },
+    {
+      "descriptionSha256": "9b8bba35d561a2c2fa98e6ec6f132b90fa8497876c24ba2713c1d7d5444f2883",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:134"
+      ]
+    },
+    {
+      "descriptionSha256": "4fdd2d7268d85f7c791f6a7944f0c459b3505f5191093f8b871de2f55bd30a4b",
+      "expectedUf": "RJ",
+      "sourceRows": [
+        "Base:135"
+      ]
+    },
+    {
+      "descriptionSha256": "1f33974714cd4e9a21a7d05789424c198ee749ba4861a38ce1fee5e9c830b9e1",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:136"
+      ]
+    },
+    {
+      "descriptionSha256": "c3b2152520656cbc85bf9bc13a772a8a0330d27f311a261001ebfb69c666a0ba",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:137"
+      ]
+    },
+    {
+      "descriptionSha256": "710fdf256461d6413499a024543d9bbce275426b3d6227475fcc1e2e37c4dd4c",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:138"
+      ]
+    },
+    {
+      "descriptionSha256": "4a192377097ec6aac672cafa8387dd01f7a90a6c3c102e0670d8632cf3664221",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:139"
+      ]
+    },
+    {
+      "descriptionSha256": "9952839486b6dcb5564f4e3f5a4c54f6f3224da8f12c299623ddea655e48b0a2",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:140"
+      ]
+    },
+    {
+      "descriptionSha256": "89262688a66d3ba366b10abd77042be104d6b28d53fecf50b9c798f189cc9fe4",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:141"
+      ]
+    },
+    {
+      "descriptionSha256": "6f13ae1fceee869d4b0db6e872eed4bbf660696ed6e7c8bbb80658437d4225cf",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:142"
+      ]
+    },
+    {
+      "descriptionSha256": "5fc7862602663b6084d9a8db8fb9efa942eb3dc1efa9ba72972e89392dd59e70",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:143"
+      ]
+    },
+    {
+      "descriptionSha256": "d9a8d6f596c8b88ffb669beac1bbb7ee4a681719b069789cc46c864bcddefa6c",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:144"
+      ]
+    },
+    {
+      "descriptionSha256": "a556b52666e34e8180d649f02e9b0c94bd4bd1729db309e26b192f58e5eaced7",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:145"
+      ]
+    },
+    {
+      "descriptionSha256": "61d7fc962cf9c5aa336e686652d21c0c71d582fbaf55b2c8ffa2140c581c99d9",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:146"
+      ]
+    },
+    {
+      "descriptionSha256": "195581f1e0121f5bcfa630de77a84fc76c70ca193ead50ef4d8397da15bf75c5",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:147"
+      ]
+    },
+    {
+      "descriptionSha256": "5ec58cee902f6e7b8ecf145d9d7b114f9c4bcd7d6a83ab2bd0edd93217f60121",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:148"
+      ]
+    },
+    {
+      "descriptionSha256": "a66cbc87c0d2f53bfe51f05dc31b1300a563bbf9665de3f7bc3ac63cae06f45f",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:149"
+      ]
+    },
+    {
+      "descriptionSha256": "0808601458c46b17e505f1932fa6d82a80bd85d86dd738ca32b9c29c2c97c08d",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:150"
+      ]
+    },
+    {
+      "descriptionSha256": "a7c3aa3cca896b4c794c994caeb537800ed98c146dd9e19e58c893494010e7f0",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:151"
+      ]
+    },
+    {
+      "descriptionSha256": "a010a56bb91742930af86eea3c97f9ff77506675df94d6eeab03dcdd184771d1",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:152"
+      ]
+    },
+    {
+      "descriptionSha256": "9b0e4d514f85055db776fa532e2501d2c8aed3f60ac37820733be3bf83eb832c",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:153"
+      ]
+    },
+    {
+      "descriptionSha256": "78beb0249551802a04aa9d22b0da3885af26934768b3f1280c5bdac239424e69",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:154"
+      ]
+    },
+    {
+      "descriptionSha256": "e36772bdf7fed1d8d7f84b8944c2b6d3f47dfecc9e73606bbc3c2ae86da15f9b",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:155"
+      ]
+    },
+    {
+      "descriptionSha256": "fe80e3f32e6b44ecd7870e72ef83b8bacdfeefb61adc1013e20dfc0fc3b6b2fe",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:156"
+      ]
+    },
+    {
+      "descriptionSha256": "178f965c7b4b31b443bd919dca1bb5fad91d2c9f99623987205e3ce734b3b70e",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:157"
+      ]
+    },
+    {
+      "descriptionSha256": "a13277bf61c2602a885693bbd1cff20fa31c71ca4c19f05ea0b202d813a77857",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:158"
+      ]
+    },
+    {
+      "descriptionSha256": "080c39c3b8a8bae0a707f4649a59c73b59766f9c5a9d6f93bf3749cda40b03e3",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:159"
+      ]
+    },
+    {
+      "descriptionSha256": "8a7d524f5b18f90857b4bac7b82a0c52e538d40a844e9b6498633dbed8f809ef",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:162"
+      ]
+    },
+    {
+      "descriptionSha256": "e16e201383a7f5ad7cbf943249b3229befe9956e87c36bdca90a073589fa3294",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:163"
+      ]
+    },
+    {
+      "descriptionSha256": "231c7c7e04939464e2bf3a9625f6203751d336abb3db895d88f415a956277d4e",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:167"
+      ]
+    },
+    {
+      "descriptionSha256": "0b33981d58954be170f4e9f857172f014856a1fc598d6c24bec7ea20e5045b2e",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:168"
+      ]
+    },
+    {
+      "descriptionSha256": "2767257d2c830401123378bb931181430935a8bd6d657f8ce7ac85fc8da5e6e3",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:169"
+      ]
+    },
+    {
+      "descriptionSha256": "fb16509c243fd1498b49ced16dee1f4b6a9052b6050a1cded335f7d775cb73e3",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:170"
+      ]
+    },
+    {
+      "descriptionSha256": "f50fd501d7c5f00deaeb1fe918b3449d638b232633756ab11a665c718b2e3257",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:171"
+      ]
+    },
+    {
+      "descriptionSha256": "17da2f18ef548ea5ac3e528f7f1cafe54c6c8b29589badf97afa8c7760eef482",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:173"
+      ]
+    },
+    {
+      "descriptionSha256": "cec82cb3e7b60a4c880d335bc585d92c6833b73d9d3bb9894b3ad01680127d38",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:174"
+      ]
+    },
+    {
+      "descriptionSha256": "cd28cb2a5f4f34de331e241b663208e5a593819eb64ae3cf3144fbe5f86bd0c6",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:175"
+      ]
+    },
+    {
+      "descriptionSha256": "d40092a44cf45b38cbc2de06c06652c7fbef287a3785eea84618b7128994ab44",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:176"
+      ]
+    },
+    {
+      "descriptionSha256": "dacae969f49486319d07f8c091cf05e02da9f371aa39a25ab0d319059faeeb6d",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:177"
+      ]
+    },
+    {
+      "descriptionSha256": "2d8f1457757b17c5fe5a273d02bd7c03c64661eae34916beb562e7fe03e90dd0",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:178"
+      ]
+    },
+    {
+      "descriptionSha256": "237c73b54e8c09597356d696ffa403ec203f3c3a0a1b317bf296d470a96adc98",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:179"
+      ]
+    },
+    {
+      "descriptionSha256": "c3c9739a314f10d0be228522f900045cc5266a7544385c92706f9f6b1fa62d9c",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:180"
+      ]
+    },
+    {
+      "descriptionSha256": "55ec5cc2a5d8c659419e8028d67e5365f19e672b5d9b4dd0f1781d254cea8fbf",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:181"
+      ]
+    },
+    {
+      "descriptionSha256": "10555cc9493089276fee6e418006866f65c66020a1fe493be88b4602dd3f724f",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:182"
+      ]
+    },
+    {
+      "descriptionSha256": "41c3c8caafa2198806f0134d2bb3b8af5d091e2fc4be3ded384db43d3402eda2",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:183"
+      ]
+    },
+    {
+      "descriptionSha256": "234d918c051dfa9d435627c805a132c22dbd7e608d05f820f5cbc1d4bfbc3ac0",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:184"
+      ]
+    },
+    {
+      "descriptionSha256": "c21a571e6622afc82bbf0a068c7e81c78e53135b4a712e0a2f2cad65b32c5967",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:185"
+      ]
+    },
+    {
+      "descriptionSha256": "a8ce33ab092dc3bd8dc20014fa82ef2b7b4a03a8bf0063222bd6c67cd6c97900",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:186"
+      ]
+    },
+    {
+      "descriptionSha256": "475b7f0e8d066762054e95f8a5ff494e2c62135c4712c335afb4b12c3d74afa5",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:187"
+      ]
+    },
+    {
+      "descriptionSha256": "0e0024bb0b4efe871436370dd06ed52279ebf2b2ffd2821eb0e29300684848ed",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:188"
+      ]
+    },
+    {
+      "descriptionSha256": "8bd2b7bc287515962b44c7d7dc78efb718a8ea07c8835476c2ce9251a223ae82",
+      "expectedUf": "RJ",
+      "sourceRows": [
+        "Base:189",
+        "Base:190"
+      ]
+    },
+    {
+      "descriptionSha256": "adba4bc68ed57040056e0af8e033c6581a23b6d994ce4305374c22d517fc9e33",
+      "expectedUf": "RJ",
+      "sourceRows": [
+        "Base:191"
+      ]
+    },
+    {
+      "descriptionSha256": "4b03f29c21b0f36c9864879659af9811e54e58595c1536cc524973330bed9f9c",
+      "expectedUf": "RJ",
+      "sourceRows": [
+        "Base:192"
+      ]
+    },
+    {
+      "descriptionSha256": "a0c2592ca71ffc34f791858b6b994e8089bd3e735790b1bb55947c2db91e0da2",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:193"
+      ]
+    },
+    {
+      "descriptionSha256": "6184978b92b114c7a556017b945001010d461980330c1f3813b6531a32780013",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:194"
+      ]
+    },
+    {
+      "descriptionSha256": "0cb01cda1643166a5c5c618ccb1e42a9703bb75438a1ecb8db71d939bb3015eb",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:196"
+      ]
+    },
+    {
+      "descriptionSha256": "79a7e72d2520300dbeee04ebec28859ebe0d999809f63e1346eaa6cc28a9511a",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Base:197"
+      ]
+    },
+    {
+      "descriptionSha256": "7608875d69a30d5fdc996dec4560e7a38c134e5f7bf06d8a88283c5c88f7a47a",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Base:198"
+      ]
+    },
+    {
+      "descriptionSha256": "0f96a1ad6eca8d177158783dc0e15f6b21f93d12c9c09baf358228a756e1fc1c",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:199"
+      ]
+    },
+    {
+      "descriptionSha256": "fc56f6100f5b7764677063d231a0f0da25966411027bf390dd5eeda3b44dd312",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:200"
+      ]
+    },
+    {
+      "descriptionSha256": "23058b804717013bf28c3d89488ebe69c2760072299e6563419b87555fefd38f",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Base:201"
+      ]
+    },
+    {
+      "descriptionSha256": "16ce6c3a4143d06c14e743c3cd8e79b592b69d3d208f49a6ecb8a44eff6d5ddb",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:202"
+      ]
+    },
+    {
+      "descriptionSha256": "64e504add13a7d77a5c1f795b7d02c487bc6b52a4b35ca9b5279ce35fde0bb9c",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:203"
+      ]
+    },
+    {
+      "descriptionSha256": "2a38636fb66b0dd977876fe9b6985d8282d5def13f63a46b70c5214d922fe38c",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Base:204"
+      ]
+    },
+    {
+      "descriptionSha256": "06ff33ff1a9512bb132ff3dad9ba35e7c63598606c6320f3498bf65bfd80b6e1",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:205"
+      ]
+    },
+    {
+      "descriptionSha256": "e809b87fc6c48da8c908551865afedf3bbefbde1e4fe2d552eff7f6cec0e0edc",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:206",
+        "Base:207"
+      ]
+    },
+    {
+      "descriptionSha256": "cb597a292d4f5e544af8a7306f88f20120d83378374d3bb028fcbf8b5f812507",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Base:208"
+      ]
+    },
+    {
+      "descriptionSha256": "566dbfd1893a7d01725ec0d44d4d1a345de5babd27c12efd1aeb72579b784f44",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Base:209"
+      ]
+    },
+    {
+      "descriptionSha256": "072af224e2c725e7411d07c0a176c8bf5dfe63defcfdf91a98fd08a13b86eb5b",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Base:210"
+      ]
+    },
+    {
+      "descriptionSha256": "dad91b170e560da1572d9eef86bbeb0e35dc457479b846a59360103dee18ff33",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Base:211"
+      ]
+    },
+    {
+      "descriptionSha256": "5b0b51317a8dc432e424c15d60bc401d29a26a2e35b408d918aa6cd09591179c",
+      "expectedUf": null,
+      "sourceRows": [
+        "Base:212"
+      ]
+    },
+    {
+      "descriptionSha256": "b779217431a8ec78cc6f1a1c268e052b792112ca95205f0f7c34dcbfea19e44b",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:2"
+      ]
+    },
+    {
+      "descriptionSha256": "3700c0d330acf638e557daab2694298a541abe3a754e4aae81e1eebbd97e7ecf",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:3"
+      ]
+    },
+    {
+      "descriptionSha256": "da516ca40408b0d9740e8351b220ecc2df659c2f10195a5392a9544e145b441b",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:4"
+      ]
+    },
+    {
+      "descriptionSha256": "2a16e53857231bd771b8b96646771a5d6b5d716c0867142276be0e6629a1d20e",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:5"
+      ]
+    },
+    {
+      "descriptionSha256": "b3bf01da2610e8d4d599c3b8fa2aaf93b40a6b5c01bd7005dcb3ac6860307ebf",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:6"
+      ]
+    },
+    {
+      "descriptionSha256": "28b619415cef64f58a0fefadf45ad49a9dbd1da63756407c4c9ac781c094b97d",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:7"
+      ]
+    },
+    {
+      "descriptionSha256": "8da9cc6523ca0c4eb3a1a450ebe43d8365453af1e65c3e3c41274271ab720c8d",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:8"
+      ]
+    },
+    {
+      "descriptionSha256": "5b33f57453dc0e5ba6d8e30dd8a6d96e6d01b7d0d4b9db24f8f394bed43364bb",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Notícia Programa:9"
+      ]
+    },
+    {
+      "descriptionSha256": "fe5de11dade26d533ec87b7f0bdd5117952213c18e8e508cd595501da289496a",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Notícia Programa:10"
+      ]
+    },
+    {
+      "descriptionSha256": "425fcbc8c14bc7db40f3779c4c4df51379decf0931a1ec43f4b72e5dbb729122",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Notícia Programa:11"
+      ]
+    },
+    {
+      "descriptionSha256": "6a569102af761ea4790d3adcf98e2428790cde505a5e97ebf1cf5582a6c74eb0",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Notícia Programa:12",
+        "Notícia Programa:13"
+      ]
+    },
+    {
+      "descriptionSha256": "80e018c6b68f7f13ce39dfa57edeb7af1ba74aa5b7ad42fdb19130ba9b0dfcd3",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Notícia Programa:14"
+      ]
+    },
+    {
+      "descriptionSha256": "471fab47404f365027e439ed2f27755658c9d704c9677c7ccb3effa0ca1a3c98",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Notícia Programa:15"
+      ]
+    },
+    {
+      "descriptionSha256": "7579bf724f78f3ee7f3ebb63134f4f008ff79dc943b22483cbba3ac55a1b9648",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:16"
+      ]
+    },
+    {
+      "descriptionSha256": "9757343e4e26ca3a5bd28d1b059fda10ddb9ea2d2a665d454acf5d5366a431c8",
+      "expectedUf": "BA",
+      "sourceRows": [
+        "Notícia Programa:17"
+      ]
+    },
+    {
+      "descriptionSha256": "425a57a849b2f07f009c0d99138056a6118a8f471c36baa3b05a3e95f217d5c1",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:18",
+        "Notícia Programa:23"
+      ]
+    },
+    {
+      "descriptionSha256": "318e00e70236503adb5af145f2621aa7fe84085b0b1bc7c061591391a6239726",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:19"
+      ]
+    },
+    {
+      "descriptionSha256": "8a2ffb6721b548586b2f5754bbd55f1335cf52f51589d33b096f60770e7f51d2",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Notícia Programa:20",
+        "Notícia Programa:56"
+      ]
+    },
+    {
+      "descriptionSha256": "1884ca43bf99b17b88f2f876f7de5fe8b714d0a8a8ba489155a9688c7e761cfd",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:21"
+      ]
+    },
+    {
+      "descriptionSha256": "a28170a82cce046deb0d113c3f2d3365e6ae88ebf16e75ca83da96bf42855e33",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:22",
+        "Notícia Programa:59"
+      ]
+    },
+    {
+      "descriptionSha256": "b8a196472b3f2039460974eef89d10425d855d42dd8789896b5af9b4830c31d0",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Notícia Programa:24",
+        "Notícia Programa:58"
+      ]
+    },
+    {
+      "descriptionSha256": "34d51e01eacb11b95d6f3e17f023afe326406b575bbd374d61f7f02834acbf97",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Notícia Programa:25",
+        "Notícia Programa:57"
+      ]
+    },
+    {
+      "descriptionSha256": "77510bd22ff265f24cddf62c04be0c7764bcd02d206d7801f43e9bf533eb867e",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:26"
+      ]
+    },
+    {
+      "descriptionSha256": "2d82f9ff400038a1e12ab40df5a57f794b6bc99a8387eedb701c18a418383911",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Notícia Programa:27"
+      ]
+    },
+    {
+      "descriptionSha256": "0b9a159e0eac86b1fe0c020055ed0a5cd23f2ca8ec08f5a7dc7f9ea0620fd29d",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Notícia Programa:28"
+      ]
+    },
+    {
+      "descriptionSha256": "199b24efe8991e6a4f8c7c2260f2ca894b53c0c4afc3ed1a952cf94a7ec64a31",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:29"
+      ]
+    },
+    {
+      "descriptionSha256": "1a6d0b8ef5c89641daab8236dc24d38330395e2e27213c5921dbf78a7b2712a5",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:30"
+      ]
+    },
+    {
+      "descriptionSha256": "534346f2a1403022b26456fb4ae0dc569975bf8cb7ae568ce1a81beed97e88cd",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Notícia Programa:31"
+      ]
+    },
+    {
+      "descriptionSha256": "724a6c7a27d65116fe05aa92c798e6af5343a4688ece51f5d6d2b6095e2c038f",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Notícia Programa:32"
+      ]
+    },
+    {
+      "descriptionSha256": "4f47db43fc97c947b68c78c72fe98a3a49de14ee31ba6c8ddf6552455a0b605f",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:33"
+      ]
+    },
+    {
+      "descriptionSha256": "e712b00860f740ea2c602a5387120e2001af68c2242426a728315b4081c0120e",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:34"
+      ]
+    },
+    {
+      "descriptionSha256": "c3ed470cdaddc41da8e8601790ed3438bebb424e87016878f5962c6e2e3794a8",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Notícia Programa:35",
+        "Notícia Programa:40"
+      ]
+    },
+    {
+      "descriptionSha256": "cdbb59ed310cb0f0e169260370569d069137611b83c9e19d379a41ff498b9637",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:36"
+      ]
+    },
+    {
+      "descriptionSha256": "3ad9f69a2086aea9c6c6d75f8b5982bd33555778749476b92e81b3781c334c65",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Notícia Programa:37",
+        "Notícia Programa:60"
+      ]
+    },
+    {
+      "descriptionSha256": "0688c29de6e3398f923954a99381655f083301410a614e34812078cf5ea9d306",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:38"
+      ]
+    },
+    {
+      "descriptionSha256": "96bf90e2c97ba9f5af3b49d7ef304a464ba66fb5e2d0bed038ab147cd1dc6aa9",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:39"
+      ]
+    },
+    {
+      "descriptionSha256": "ecd566a386104549c270e1a35b1db2fff2c3edde9dbec3fe9709653dc800b305",
+      "expectedUf": "CE",
+      "sourceRows": [
+        "Notícia Programa:41"
+      ]
+    },
+    {
+      "descriptionSha256": "c4a970f54434fe9d90c3323b42320a5547b6e760169b7f75d080d0b554e64619",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:42"
+      ]
+    },
+    {
+      "descriptionSha256": "dbd59a4224612ec2815a6740737079042c85783296e5555937812c814ead0321",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:43"
+      ]
+    },
+    {
+      "descriptionSha256": "cf86da2add44d55f12e1226c2eab533bf78a8faa46d1c827a354f47e8b47ec5d",
+      "expectedUf": "RS",
+      "sourceRows": [
+        "Notícia Programa:44"
+      ]
+    },
+    {
+      "descriptionSha256": "a4391b22ab1d6e18adcf6d59fa2c4ae467f0ac2d17c2d8117ebaa9d789c16b29",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:45"
+      ]
+    },
+    {
+      "descriptionSha256": "8a600fa800dc623fc84c23772544ff922e1544aa4f2c4e7c170f1c0e36c9c76b",
+      "expectedUf": "ES",
+      "sourceRows": [
+        "Notícia Programa:46"
+      ]
+    },
+    {
+      "descriptionSha256": "3397da7dc2ec373587c15940bd3016dc892aac6462e9c9159f84dcb9d60eba78",
+      "expectedUf": "PB",
+      "sourceRows": [
+        "Notícia Programa:47"
+      ]
+    },
+    {
+      "descriptionSha256": "cf255450b8e53394bc60a1b26b89acfddf2d9476d1ae6bd8e780ef8dd2dd563d",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:48"
+      ]
+    },
+    {
+      "descriptionSha256": "783f51cf1a58a8d5d8669b41b326e98681da8961a45b0368245b8eb4964add2c",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:49"
+      ]
+    },
+    {
+      "descriptionSha256": "c6a25f20fe2b8654d37df64891e6b5c6944848eb2519abcb7df700c4005baa4d",
+      "expectedUf": "MG",
+      "sourceRows": [
+        "Notícia Programa:50"
+      ]
+    },
+    {
+      "descriptionSha256": "9a1d351b9e7565540552d7471c178a79333be023182afbcd00ddc858555bbe94",
+      "expectedUf": "SC",
+      "sourceRows": [
+        "Notícia Programa:51"
+      ]
+    },
+    {
+      "descriptionSha256": "633a959e010592d48867882372d6d67c5556bb2213b2e5de396ed62db246cd53",
+      "expectedUf": "AM",
+      "sourceRows": [
+        "Notícia Programa:52"
+      ]
+    },
+    {
+      "descriptionSha256": "e84462641fad436024223750a4fb406f106628a53ffd6ef3e57847b41832e2c5",
+      "expectedUf": null,
+      "sourceRows": [
+        "Notícia Programa:53",
+        "Notícia Programa:54"
+      ]
+    },
+    {
+      "descriptionSha256": "45f1f9a2793a444f8520c517a2a376d21646d0f918716daf0de08d6ffe5c2e0c",
+      "expectedUf": "SP",
+      "sourceRows": [
+        "Notícia Programa:55"
+      ]
+    }
+  ]
+}

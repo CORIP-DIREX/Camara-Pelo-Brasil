@@ -1,5 +1,21 @@
 # Validação da entrega
 
+## Revisão atual — 08/12/2026
+
+- Fonte atual reimportada de `Z:\Fale Conosco\Camara_Pelo_Brasil.xlsx`, preservando os bytes no projeto. SHA-256: `8c6deaae3c3d36f24f3b025b578d2ffda32cab724e4aedb51a2823de8db618c4`.
+- 211 postagens diretas e 59 indiretas; linha vazia 61 de Notícia Programa ignorada. Leitura integral de 217 textos distintos e conferência das 270 classificações contra expectativas registradas por assinatura do texto.
+- 183 diretas e 46 indiretas com UF; 28 e 13, respectivamente, em branco. Somente a primeira referência válida determina a UF, excluindo partidos e UFs de deputados.
+- 12 testes Python aprovados, incluindo ordem e renomeação das abas. 42 testes JavaScript aprovados, sem falhas; um teste de totais da fonte inicial foi corretamente ignorado porque a fonte mudou.
+- Reconciliação independente de todos os textos e das quatro métricas com o XLSX. Auditoria CSV relida: 270 registros, identidades, abas, linhas, UFs e evidências conferidos. Posições das evidências verificadas contra as descrições originais.
+- Mapa e ranking testados para uma única UF por postagem, estados sem cidade explícita, primeira cidade antes de outras UFs, exclusão de identificações políticas, ausências e zeros.
+- Primeira aba do Excel vinculada a Do Programa e segunda a Sobre o Programa, independentemente do nome. Os nomes e posições efetivos são registrados em `meta.sourceSheets` e conferidos com a origem.
+- Build local concluído em `dist/`, versão `fa00f7c4b6961da4`. Nenhuma publicação externa realizada. A revisão atual da interface foi coberta pelos testes de renderização HTML; a inspeção de navegador abaixo pertence à entrega histórica.
+- Resultados, comparação com o critério anterior e lista de casos em branco em [Análise dos dados](ANALISE_DOS_DADOS.md).
+
+## Registro histórico da entrega inicial
+
+Os números e as verificações abaixo pertencem à fonte inicial; não representam a base atual.
+
 Verificações realizadas em 04/12/2026. A aplicação foi executada localmente, sem publicação externa. Runtime de verificação: Node.js 24.22.3 e openpyxl 3.1.5.
 
 ## Fonte e reconciliação

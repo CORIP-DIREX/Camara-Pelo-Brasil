@@ -1,7 +1,5 @@
 {
   "workbook": "data/source/Camara_Pelo_Brasil.xlsx",
-  "analyticsSheet": "Base",
-  "newsSheet": "Notícia Programa",
   "output": "public/data/dashboard.json",
   "places": "data/config/places.json"
 }

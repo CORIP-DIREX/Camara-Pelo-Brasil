@@ -14,7 +14,10 @@ export function filterRecords(records, filters) {
     (!proposal?.length || proposal.some(value=>value===UNKNOWN ? !r.proposal : r.proposal===value)));
 }
 export function recordsInState(records,uf='') {
-  return uf?records.filter(record=>record.places.some(place=>place.uf===uf)):records;
+  return uf?records.filter(record=>primaryState(record)===uf):records;
+}
+export function primaryState(record) {
+  return record.geography ? record.geography.uf : (record.places[0]?.uf ?? null);
 }
 export function sumKnown(records,key) {
   const values=records.map(r=>r[key]).filter(v=>v!==null && v!==undefined);
@@ -27,7 +30,7 @@ export function overview(records) {
     interactions:informed.length ? informed.reduce((n,s)=>n+s.value,0) : null,
     completeInteractions:records.filter(r=>['likes','comments','shares'].every(k=>r[k]!==null&&r[k]!==undefined)).length,
     networks:new Set(records.map(r=>r.network)).size,
-    located:records.filter(r=>r.places.length).length,
+    located:records.filter(r=>primaryState(r)).length,
     cityCount:new Set(records.flatMap(r=>r.places.map(p=>p.city))).size};
 }
 export function byNetwork(records,metric='views') {
@@ -46,7 +49,9 @@ export function byCity(records) {
 }
 export function byState(records) {
   const groups=new Map();
-  for(const record of records)for(const uf of new Set(record.places.map(place=>place.uf).filter(Boolean))) {
+  for(const record of records) {
+    const uf=primaryState(record);
+    if(!uf)continue;
     if(!groups.has(uf))groups.set(uf,[]);
     groups.get(uf).push(record);
   }

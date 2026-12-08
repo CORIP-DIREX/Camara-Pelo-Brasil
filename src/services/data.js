@@ -12,6 +12,10 @@ export function validateData(data) {
       if(!row.id || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || typeof row.description!=='string' || typeof row.network!=='string' || !Array.isArray(row.places)) throw new Error('Publicação incompleta no arquivo de dados.');
       if(ids.has(row.id))throw new Error('Publicação repetida dentro da mesma visão. Revise a planilha.');
       ids.add(row.id);
+      if(row.geography) {
+        const geo=row.geography;
+        if(!Array.isArray(geo.mentions) || (geo.uf!==null && (!/^[A-Z]{2}$/.test(geo.uf) || geo.evidence?.uf!==geo.uf || geo.mentions[0]?.uf!==geo.uf)) || (geo.uf===null && (geo.evidence!==null || geo.mentions.length))) throw new Error('Classificação geográfica inválida. Execute a importação da planilha.');
+      }
       for(const key of ['views','likes','comments','shares']) if(row[key]!==null && (!Number.isSafeInteger(row[key]) || row[key]<0)) throw new Error('Métrica inválida no arquivo de dados.');
     }
   }

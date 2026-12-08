@@ -12,10 +12,17 @@ import re
 import statistics
 import unicodedata
 import openpyxl
+from geography import classify_geography
+from audit_geography import write_geography_audit
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADERS = ['Data', 'Rede', 'Rede Local Post', 'Post - Descrição', 'Post - Link', 'Proposta', 'Visualização', 'Curtida', 'Comentário', 'Compartilhamento']
 METRICS = dict(zip(HEADERS[6:], ['views', 'likes', 'comments', 'shares']))
+
+def source_sheets(workbook):
+    if len(workbook.worksheets) < 2:
+        raise ValueError('A planilha deve conter pelo menos duas abas: primeira para Do Programa e segunda para Sobre o Programa.')
+    return workbook.worksheets[0].title, workbook.worksheets[1].title
 
 def resolve_source(config, override=None, root=ROOT):
     chosen = override
@@ -65,8 +72,7 @@ def safe_url(value):
         return None
 
 def places_in(text, dictionary):
-    normalized = fold(text)
-    return [{k:p[k] for k in ('city','uf','region')} for p in dictionary if any(re.search(r'(?<!\w)' + re.escape(fold(alias)) + r'(?!\w)', normalized) for alias in p['aliases'])]
+    return classify_geography(text, dictionary)[0]
 
 def text_excerpt(text, limit):
     text = ' '.join(text.split())
@@ -104,13 +110,14 @@ def read_sheet(workbook, name, dictionary):
         if record_id in seen:
             raise ValueError(f'{name}, linha {row}: identidade de publicação repetida; revisar sem remover automaticamente.')
         seen.add(record_id)
+        places, geography = classify_geography(values['Post - Descrição'], dictionary)
         records.append({
             'id': record_id, 'sourceSheet': name, 'sourceRow': row, 'date': post_date,
             'network': {'Youtube':'YouTube', 'Rede X':'X'}.get(values['Rede'].strip(), values['Rede'].strip()),
             'originalNetwork': values['Rede'], 'format': values['Rede Local Post'].strip(),
             'description': values['Post - Descrição'], 'url': safe_url(values['Post - Link']),
             'rawLink': raw_link, 'proposal': proposal,
-            'places': places_in(values['Post - Descrição'], dictionary),
+            'places': places, 'geography': geography,
             **{key:metric(values[h], f'{name}, linha {row}, {h}') for h,key in METRICS.items()}
         })
     return records, blank_rows
@@ -130,6 +137,10 @@ def quality(records):
         'missingProposal':sum(r['proposal'] is None for r in records),
         'invalidLinks':sum(r['url'] is None for r in records),
         'withoutPlace':sum(not r['places'] for r in records),
+        'withoutState':sum(not r['geography']['uf'] for r in records),
+        'states':dict(sorted(Counter(r['geography']['uf'] for r in records if r['geography']['uf']).items())),
+        'geographyStatuses':dict(Counter(r['geography']['status'] for r in records)),
+        'multipleStatesMentioned':sum(len({m['uf'] for m in r['geography']['mentions']}) > 1 for r in records),
         'networks':dict(Counter(r['network'] for r in records)),
         'completeInteractions':sum(all(r[k] is not None for k in ['likes','comments','shares']) for r in records),
         'proposalTextMismatches': [{'row':r['sourceRow'],'column':r['proposal'],'text':sorted(set(re.findall(r'\b(?:PLP|PEC|PL)\s+\d+/\d{3,4}\b',r['description'])))} for r in records if r['proposal'] and re.search(r'\b(?:PLP|PEC|PL)\s+\d+/\d{3,4}\b', r['description']) and r['proposal'] not in re.findall(r'\b(?:PLP|PEC|PL)\s+\d+/\d{3,4}\b',r['description'])]
@@ -144,23 +155,25 @@ def main():
     dictionary = json.loads((ROOT/config['places']).read_text(encoding='utf-8'))
     source_bytes = source.read_bytes()
     workbook = openpyxl.load_workbook(BytesIO(source_bytes), data_only=False)
-    records, blanks = read_sheet(workbook, config['analyticsSheet'], dictionary)
-    news_records, news_blanks = read_sheet(workbook, config['newsSheet'], dictionary)
+    analytics_sheet, news_sheet = source_sheets(workbook)
+    records, blanks = read_sheet(workbook, analytics_sheet, dictionary)
+    news_records, news_blanks = read_sheet(workbook, news_sheet, dictionary)
     if not records:
-        raise ValueError('A Base não contém publicações. O JSON anterior foi preservado.')
+        raise ValueError('A primeira aba não contém publicações. O JSON anterior foi preservado.')
     news = []
     for record in news_records:
         flat = ' '.join(record['description'].split())
         first_sentence = re.split(r'(?<=[.!?])\s+', flat, maxsplit=1)[0]
         title = text_excerpt(first_sentence, 145)
         summary_text = flat[len(first_sentence):].strip() if len(first_sentence)<len(flat) else ''
-        news.append({**record, 'title':title, 'summary':text_excerpt(summary_text, 300), 'category':record['proposal'], 'image':None, 'imageAlt':'', 'featured':False, 'origin':'Planilha · '+config['newsSheet']})
+        news.append({**record, 'title':title, 'summary':text_excerpt(summary_text, 300), 'category':record['proposal'], 'image':None, 'imageAlt':'', 'featured':False, 'origin':'Planilha · '+news_sheet})
     report = quality(records)
     report['newsInBase'] = sum(n['id'] in {r['id'] for r in records} for n in news)
-    report['ignoredBlankRows'] = {config['analyticsSheet']:blanks, config['newsSheet']:news_blanks}
+    report['ignoredBlankRows'] = {analytics_sheet:blanks, news_sheet:news_blanks}
     report['newsQuality'] = quality(news_records)
     dates = sorted(r['date'] for r in records)
-    data = {'schemaVersion':1, 'meta':{'sourceFile':source.name,'sourceSha256':hashlib.sha256(source_bytes).hexdigest(),'importedAt':datetime.now(timezone.utc).isoformat(),'dateStart':dates[0],'dateEnd':dates[-1],'metricCollectionDate':None}, 'quality':report, 'records':records, 'news':news}
+    data = {'schemaVersion':1, 'meta':{'sourceFile':source.name,'sourceSha256':hashlib.sha256(source_bytes).hexdigest(),'importedAt':datetime.now(timezone.utc).isoformat(),'dateStart':dates[0],'dateEnd':dates[-1],'metricCollectionDate':None,
+            'sourceSheets':{'records':{'position':1,'name':analytics_sheet},'news':{'position':2,'name':news_sheet}}}, 'quality':report, 'records':records, 'news':news}
     # Preserva os mesmos bytes usados na importação, sem escrever na fonte externa.
     snapshot = (ROOT/config['workbook']).resolve()
     if source != snapshot and snapshot.is_relative_to(ROOT):
@@ -174,6 +187,7 @@ def main():
     temporary.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     temporary.replace(output)
     (ROOT/'data/quality-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    write_geography_audit(ROOT/'data/geography-audit.csv', records+news_records)
     print(f'Importação concluída: {len(records)} publicações, {len(news)} notícias. Visualizações informadas: {report["metrics"]["views"]["total"]}.')
 
 if __name__ == '__main__':

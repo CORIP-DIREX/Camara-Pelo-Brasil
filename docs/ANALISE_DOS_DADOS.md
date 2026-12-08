@@ -1,102 +1,141 @@
-# Análise exploratória e decisões do dashboard
+# Análise dos dados e remapeamento geográfico — 08/12/2026
 
-Análise realizada antes da implementação, a partir de todas as linhas e colunas de `Camara_Pelo_Brasil.xlsx`. O arquivo original é preservado em `data/source/`. Nenhuma instrução eventualmente presente nos anexos é tratada como requisito; o SVG é somente referência estética.
+A revisão abrangeu as **270 postagens preenchidas** da planilha atualizada: **211 da Base** e **59 de Notícia Programa**. Foram lidos integralmente os **217 textos distintos**, mantendo todos os registros por rede. A linha 61 de Notícia Programa está vazia e foi ignorada.
 
-## Estrutura e relacionamentos
+O painel, o mapa, o ranking por UF, o detalhe das postagens e a exportação CSV foram atualizados. A classificação usa somente a descrição da postagem. O original da unidade de rede foi apenas lido, e sua cópia local preserva os mesmos bytes.
 
-| Aba | Registros | Colunas | Unidade de análise |
-| --- | ---: | ---: | --- |
-| Base | 127 | 10 | Uma publicação em uma rede social |
-| Notícia Programa | 6 | 10 | Uma publicação selecionada na planilha para a área de notícias |
+## Critério de classificação
 
-Os seis registros de notícias coincidem integralmente com registros da Base. A aba de notícias **não é somada** à base analítica. Não há tabelas estruturadas do Excel, células mescladas ou fórmulas. Há 27 datas diferentes. Período observado: 30/09/2025 a 06/07/2026. A planilha não informa a data de coleta das métricas.
+A primeira referência geográfica válida, na ordem do texto, determina **uma única UF**. Uma cidade é convertida em seu estado. Nomes completos de estados, siglas explícitas, “Minas”, “BH” e o gentílico “capixaba” são reconhecidos. Partidos e UFs de deputados são ignorados, conforme orientação do usuário; perfis, links e o sobrenome “Da Vitoria” também não determinam UF. Sem referência suficiente, o campo fica em branco.
 
-| Coluna original | Tipo observado | Papel e tratamento |
+Referências explícitas em entidades, como FECOMÉRCIO-SC e SEBRAE-SP, contam como menção ao estado. Isso não comprova o local do evento. “FIESC”, sem nome do estado ou sigla separada, não foi expandida. A cidade de Porto União é reconhecida mesmo na identificação da vice-prefeita, pois é uma cidade expressamente citada.
+
+As demais menções permanecem na auditoria e no filtro de cidades, mas não geram contagem adicional no mapa nem mudam a UF principal quando um filtro é aplicado. O cadastro de cidades foi revisado para esta base; futuras cidades fora do dicionário exigem revisão, especialmente homônimos.
+
+## Resultado da revisão
+
+| Visão | Postagens | Com UF | UF em branco | Somente identificação política | Visualizações | Interações |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Do Programa | 211 | 183 | 28 | 4 | 275.285 | 5.448 |
+| Sobre o Programa | 59 | 46 | 13 | 5 | 70.114 | 2.033 |
+
+São **229 postagens com UF (84,8%)** e **41 em branco (15,2%)**. Das 41 em branco, nove apresentam apenas identificação política descartada e 32 não contêm referência geográfica reconhecível. Essa divisão serve à auditoria; os indicadores das duas visões continuam separados.
+
+| UF | Estado | Do Programa | Sobre o Programa | Interações diretas | Interações indiretas |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MG | Minas Gerais | 38 | 9 | 818 | 140 |
+| RS | Rio Grande do Sul | 27 | 3 | 536 | 7 |
+| SP | São Paulo | 21 | 9 | 834 | 1.010 |
+| SC | Santa Catarina | 25 | 4 | 706 | 44 |
+| AM | Amazonas | 19 | 4 | 621 | 32 |
+| BA | Bahia | 15 | 3 | 318 | 31 |
+| PB | Paraíba | 9 | 5 | 325 | 114 |
+| ES | Espírito Santo | 7 | 6 | 573 | 92 |
+| CE | Ceará | 10 | 3 | 74 | 11 |
+| RJ | Rio de Janeiro | 6 | 0 | 83 | 0 |
+| MA | Maranhão | 6 | 0 | 220 | 0 |
+
+Os números representam postagens e interações informadas, não eventos, pessoas únicas ou cobertura territorial do programa. Valores ausentes continuam ausentes; as somas não estimam métricas faltantes.
+
+## O que mudou na base
+
+A comparação por identidade de postagem com o JSON anterior, importado em 2026-12-04, encontrou **13 postagens transferidas entre abas**: sete de Sobre o Programa para Do Programa e seis no sentido inverso. A versão anterior tinha 210 diretas e 60 indiretas; a atual tem 211 e 59. Nenhuma identidade foi acrescentada ou retirada do conjunto das duas abas. Foram encontradas 0 alterações nas quatro métricas por identidade.
+
+As mudanças nos totais de cada visão decorrem da reorganização da fonte. O remapeamento geográfico altera a distribuição por UF, preservando os textos e os valores da planilha.
+
+## Erros corrigidos no mapeamento
+
+A comparação abaixo aplica o **critério anterior à base atual**, para separar o efeito da nova regra do efeito da mudança de aba. Antes, só nove cidades eram reconhecidas e uma postagem podia contar em várias UFs.
+
+| Visão | Sem UF antes | Sem UF agora | Postagens com associação corrigida | Associações UF antes | Associações UF agora |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Do Programa | 65 | 28 | 42 | 149 | 183 |
+| Sobre o Programa | 22 | 13 | 10 | 38 | 46 |
+
+Exemplos conferidos no texto integral:
+
+| Aba/linha atual | Problema anterior | Resultado revisado |
 | --- | --- | --- |
-| Data | Data Excel, 127 preenchidas | Data da publicação, preservada; não é data de coleta nem necessariamente do evento |
-| Rede | Texto, 6 categorias | Dimensão; Youtube → YouTube e Rede X → X apenas na apresentação |
-| Rede Local Post | Texto, 3 categorias | Formato/local da postagem: Feed, Stories - Instagram, Shorts - YouTube; não é localidade geográfica |
-| Post - Descrição | Texto, 90 textos distintos | Conteúdo original; base para título/excerto e identificação explícita de cidades |
-| Post - Link | 85 textos URL e 42 números | Somente HTTP(S) válido vira link. Números de Stories são preservados como identificadores de origem, sem inventar URL |
-| Proposta | Texto, 6 códigos e marcador “-” | Dimensão mantida literalmente; “-” vira ausência |
-| Visualização | 119 inteiros e 8 “-” | Somente valores informados entram na soma |
-| Curtida | 87 inteiros e 40 “-” | Ausentes continuam ausentes, não são zeros |
-| Comentário | 87 inteiros e 40 “-” | Ausentes continuam ausentes, não são zeros |
-| Compartilhamento | 127 inteiros | Informação completa na base recebida |
+| Base 19, 21 e 26 | Espírito Santo e Vitória ausentes do cadastro; Salvador posterior levava a BA | ES, pela primeira menção “Espírito Santo” |
+| Base 18 e 22 | Belo Horizonte e Salvador geravam MG e BA | MG, pela primeira cidade “Belo Horizonte” |
+| Base 54 | Florianópolis antecedia Belo Horizonte no dicionário; ambas entravam no mapa | MG, pois “BELO HORIZONTE” aparece primeiro no texto |
+| Base 55, 68, 74, 97, 104 e 107 | São Luís não era reconhecida | MA |
+| Base 92 e 111 | SP sem nome de cidade ficava fora | SP |
+| Base 181 | Porto União não era reconhecida | SC |
+| Notícia Programa 19 | São Paulo e Porto Alegre geravam SP e RS | SP, primeira referência |
+| Notícia Programa 45 | BH não era reconhecida | MG |
+| Base 66, 132, 147 e 150 | Só há UF de deputado/partido | Em branco |
+| Notícia Programa 5 | “Da Vitoria” é sobrenome | Em branco |
 
-## Reconciliação independente
+## Postagens mantidas em branco
 
-| Indicador | Resultado da Base |
-| --- | ---: |
-| Publicações | 127 |
-| Visualizações informadas | 145.320 |
-| Curtidas informadas | 1.069 |
-| Comentários informados | 634 |
-| Compartilhamentos informados | 267 |
-| Interações informadas (soma das três métricas acima) | 1.970 |
-| Registros com todas as três métricas de interação | 87 |
-| Redes | 6 |
+A lista completa contém texto integral e justificativa em [geography-audit.csv](../data/geography-audit.csv). Abaixo estão todas as linhas sem UF, para revisão direta na fonte.
 
-Interações não são pessoas únicas. Visualizações tampouco são alcance único; a mesma pessoa pode aparecer várias vezes. Definições e disponibilidade das métricas variam entre plataformas. Não há denominador para estimar participação da população ou taxa de conversão. Não exibimos uma taxa de engajamento combinando bases incompletas.
+### Base
 
-## Qualidade, inconsistências e limites
+| Linha | Motivo | Texto inicial |
+| ---: | --- | --- |
+| 4 | Sem referência suficiente | Câmara pelo Brasil |
+| 13 | Sem referência suficiente | Câmara pelo Brasil - 30/09/25 |
+| 23 | Sem referência suficiente | CÂMARA PELO BRASIL: AMPLIAÇÃO DA CODEVASF HOJE 26/03, ÀS 15H |
+| 58 | Sem referência suficiente | CÂMARA PELO BRASIL, CID QUEIROZ REPÓRTER |
+| 66 | Somente partido/UF de deputado | CÂMARA PELO BRASIL. ESCALA 6X1DEP. RUBENS PEREIRA JÚNIOR PT - MA |
+| 81 | Sem referência suficiente | CÂMARA PELO BRASIL, MÔNICA DONATO JORNALISTA |
+| 103 | Sem referência suficiente | Fim da escala 6x1: Paulo Pimenta destaca ampliação do debate no Câmara pelo Brasil - 15/05 #shorts |
+| 119 | Sem referência suficiente | As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em vári… |
+| 125 | Sem referência suficiente | As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em vári… |
+| 132 | Somente partido/UF de deputado | ATUALIZAÇÃO DO MEI E DO SIMPLES, DEP. JORGE GOETTEN REPUBLICANOS - SC |
+| 139 | Sem referência suficiente | CÂMARA PELO BRASIL ALFREDO COTAIT NETO PRESIDENTE DA CONFED. ASSOCIAÇÕES COMERCIAIS E EMPRESARIAIS DO BRASIL |
+| 140 | Sem referência suficiente | CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. ROSE DEDEKIND, VICE-PRESIDENTE DA CONAMPE, (CONFEDERAÇÃO NACIONAL… |
+| 141 | Sem referência suficiente | CÂMARA PELO BRASIL, COMBATE À MISOGINIA, RACHEL RIPANI REPRESENTANTE DO LEVANTE MULHERES VIVAS |
+| 142 | Sem referência suficiente | CÂMARA pelo Brasil Comissão Especial sobre o Novo Enquadramento do Microempreendedor Individual (MEI) - PL 108/2021 |
+| 145 | Sem referência suficiente | CÂMARA PELO BRASIL ANA CLÁUDIA COTAIT PRESIDENTE DO CONSELHO DA MULHER EMPREENDEDORA E DA CULTURA |
+| 147 | Somente partido/UF de deputado | ATUALIZAÇÃO DO MEI E DO SIMPLES, DEP. DOMINGOS SÁVIO PL -MG |
+| 149 | Sem referência suficiente | AS MUDANÇAS NAS REGRAS DO MICROEMPREENDEDOR INDIVIDUAL (MEI) E DE ENQUADRAMENTO DAS MICRO E PEQUENAS EMPRESAS [PLP 108/2021] VÃO SER DEBATIDAS EM VÁRI… |
+| 150 | Somente partido/UF de deputado | CÂMARA PELO BRASIL DEP. JORGE GOETTEN REPUBLICANOS-SC |
+| 152 | Sem referência suficiente | CÂMARA PELO BRASIL, COMBATE À MISOGINIA, DJAMILA RIBEIRO FILISOFA, PROFESSORA E ESCRITORA |
+| 155 | Sem referência suficiente | CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. PABLO BITTENCOURT, ECONOMISTA-CHEFE DA FIESC |
+| 156 | Sem referência suficiente | CÂMARA PELO BRASIL COMBATE À MISOGINIA RACHEL RIPANI REPRESENTANTE D OLEVANTE MULHERES VIVAS |
+| 159 | Sem referência suficiente | CÂMARA PELO BRASIL. MODERNIZAÇÃO E AMPLIAÇÃO DO LIMITE DO MEI E DO SIMPLES NACIONAL. PAULO PEREIRA, MINISTRO DO EMPREENDEDORISMO, DA MICROEMPRESA E DA… |
+| 161 | Sem referência suficiente | As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em vári… |
+| 172 | Sem referência suficiente | As mudanças nas regras do Microempreendedor Individual (MEI) e de enquadramento das micro e pequenas empresas [PLP 108/2021] vão ser debatidas em vári… |
+| 184 | Sem referência suficiente | Câmara pelo Brasil: uma iniciativa que aproxima o Parlamento das realidades regionais - 19/06/2026 |
+| 187 | Sem referência suficiente | Deputados comentam modernização do MEI e do Simples Nacional no Câmara pelo Brasil - 26/06/2026 |
+| 193 | Sem referência suficiente | Modernização do MEI e do Simples Nacional - Comissão Novo Enquadramento do MEI - 06/07/26 |
+| 212 | Sem referência suficiente | Câmara pelo Brasil discute a atualização do limite do faturamento do MEI e do Simples - 23/06/2026 |
 
-- Nenhuma linha integralmente duplicada; nenhum link/identificador repetido dentro da Base. Textos iguais em plataformas diferentes são publicações distintas, não duplicações a remover.
-- As oito visualizações ausentes pertencem ao Bluesky. Não classificamos esse canal como zero visualizações.
-- Há 40 registros com curtidas e comentários ausentes, todos em Stories do Instagram. Os outros dois Stories têm números; não aplicamos uma regra artificial a todos os Stories.
-- Há 23 propostas não informadas. `PLP 10/2021` ocorre uma vez (Base, linha 5) e permanece distinto de `PLP 108/2021`. Na linha 4, a coluna informa PLP 108/2021 e o texto menciona PLP 10/2021: ponto para revisão editorial, sem correção automática.
-- Os textos das linhas 70–72 mencionam `PLP 108/202`, enquanto a coluna informa `PLP 108/2021`. As duas informações são preservadas; o filtro usa a coluna estruturada.
-- A linha 119 está datada em 15/04/2026 e tem conteúdo semelhante ao das publicações de 15/06/2026 sobre Florianópolis. A data é válida e foi mantida; a semelhança é motivo para conferência, não prova de erro.
-- Os 42 identificadores numéricos de Stories ultrapassam 15 dígitos; a precisão pode já ter sido perdida no Excel. Não reconstruímos esses identificadores nem tratamos os números como links.
-- Não há datas inválidas, métricas negativas ou valores numéricos fracionários nos indicadores recebidos. Há intervalos sem registros, que não comprovam inatividade do programa.
-- Valores extremos de visualização pelo critério exploratório Q3 + 1,5 × IQR: 11 registros acima de 2.696,5, máximo de 8.876. Não são erros comprovados e não foram removidos. Curtidas, comentários e compartilhamentos também apresentam cauda longa; são mantidos integralmente.
-- Julho de 2026 só tem registros até o dia 6. Setembro de 2025 começa no dia 30. Não comparamos meses como períodos completos e não mostramos crescimento percentual.
+### Notícia Programa
 
-## Geografia: o que é possível afirmar
+| Linha | Motivo | Texto inicial |
+| ---: | --- | --- |
+| 2 | Sem referência suficiente | O presidente da Câmara, Hugo Motta, lançou o programa Câmara pelo Brasil, que busca aproximar a Câmara dos Deputados de gestores estaduais e municipai… |
+| 3 | Sem referência suficiente | O presidente da Câmara, @HugoMottaPB , lançou o programa Câmara pelo Brasil, que busca aproximar a Câmara dos Deputados de gestores estaduais e munici… |
+| 4 | Sem referência suficiente | Câmara pelo Brasil: coordenador fala das expectativas do programa - 30/09/2025 #paineleletrônico |
+| 5 | Sem referência suficiente | Deputado Da Vitoria explica como será coordenado o programa - Câmara pelo Brasil - 21/10/25 |
+| 6 | Sem referência suficiente | Programa Câmara pelo Brasil quer ampliar diálogo do Legislativo com a sociedade - 20/10/25 |
+| 7 | Sem referência suficiente | Câmara pelo Brasil: confira o 1º encontro do programa - 26/02/2026 #shorts |
+| 8 | Sem referência suficiente | O presidente da Câmara, @hugomottapb , lançou o programa Câmara pelo Brasil, que busca aproximar a Câmara dos Deputados de gestores estaduais e munici… |
+| 33 | Sem referência suficiente | Câmara pelo Brasil: porque a democracia não pode parar! |
+| 34 | Somente partido/UF de deputado | Governo apresentará proposta para modernizar as regras do MEI, afirma ministro em reunião do programa Câmara pelo Brasil. O relator da proposta em aná… |
+| 38 | Somente partido/UF de deputado | Governo apresentará proposta para modernizar as regras do MEI, afirma ministro em reunião do programa Câmara pelo Brasil. O relator da proposta em aná… |
+| 43 | Somente partido/UF de deputado | Governo apresentará proposta para modernizar as regras do MEI, afirma ministro em reunião do programa Câmara pelo Brasil. O relator da proposta em aná… |
+| 53 | Somente partido/UF de deputado | Está lançado o Câmara pelo Brasil! O objetivo do programa é aproximar a Câmara dos Deputados da população, dos gestores estaduais e municipais e das o… |
+| 54 | Somente partido/UF de deputado | Está lançado o Câmara pelo Brasil! O objetivo do programa é aproximar a Câmara dos Deputados da população, dos gestores estaduais e municipais e das o… |
 
-Não há colunas de município, UF, região, evento, público ou coordenadas. Um dicionário explícito reconhece nomes de cidades escritos nos textos, ignorando diferenças de acento e caixa. Siglas partidárias, UF de parlamentares e sedes de entidades **não** determinam o local do evento. A cidade pode ser apenas uma menção, divulgação ou referência retrospectiva.
+## Qualidade e rastreabilidade
 
-Há 100 publicações com uma cidade reconhecida e 27 sem cidade identificada. Na base inicial não há publicações com mais de uma cidade reconhecida. O modelo suporta múltiplas menções; nesses casos uma publicação conta uma vez em cada cidade, mas uma vez no total de publicações. O painel explica essa diferença. O dicionário pode ser expandido em `data/config/places.json` após revisão.
+| Visão | Sem visualizações | Sem curtidas | Sem comentários | Sem compartilhamentos | Sem URL navegável | Sem proposta |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Do Programa | 10 | 67 | 67 | 0 | 69 | 55 |
+| Sobre o Programa | 7 | 0 | 0 | 0 | 0 | 17 |
 
-| Cidade citada | UF | Região | Publicações |
-| --- | --- | --- | ---: |
-| Porto Alegre | RS | Sul | 27 |
-| Belo Horizonte | MG | Sudeste | 20 |
-| Florianópolis | SC | Sul | 16 |
-| Fortaleza | CE | Nordeste | 12 |
-| Salvador | BA | Nordeste | 7 |
-| São Paulo | SP | Sudeste | 7 |
-| Rio de Janeiro | RJ | Sudeste | 5 |
-| Manaus | AM | Norte | 4 |
-| João Pessoa | PB | Nordeste | 2 |
+Não foram reconstruídos links numéricos, corrigidos códigos de propostas ou preenchidos indicadores ausentes. A data é a da publicação, não a da coleta das métricas.
 
-Não usar “municípios atendidos”, “eventos realizados” ou “cobertura nacional”. Escolhemos barras para as menções: elas permitem comparação precisa sem sugerir uma cobertura territorial que a planilha não mede. Uma futura base de eventos, com ID, data, município e UF, permitiria um mapa de presença real.
-
-## Histórias sustentadas pela base
-
-- Instagram reúne 98.212 das 145.320 visualizações informadas (67,6%). Isso descreve o total informado, sem ajustar diferenças de medição entre redes.
-- Junho de 2026 concentra 74 das 127 publicações (58,3%). A série temporal mostra volume de publicações, não visualizações ocorridas naquele mês.
-- Porto Alegre é a cidade mais citada, com 27 publicações. João Pessoa tem duas menções na seleção; não se conclui menor atividade real do programa.
-- A coluna Proposta concentra 61 publicações em PLP 108/2021. Os códigos são exibidos como fornecidos, sem afirmar tramitação atual ou validar o mérito legislativo.
-- O maior número de visualizações pertence à publicação do Instagram de 09/06/2026, com 8.876. O destaque decorre da métrica selecionada, não de uma escolha editorial oculta.
-
-## Narrativa e função de cada visualização
-
-Exatamente duas abas principais: **Visão geral** e **Notícias**. Metodologia e detalhes aparecem em diálogos ou expansões, não em novas abas.
-
-| Componente | Pergunta | Leitura e relevância |
-| --- | --- | --- |
-| Contexto e três indicadores | O que esta base registra e qual a dimensão da comunicação? | Contagem de publicações, visualizações informadas e interações informadas, com cobertura de preenchimento |
-| Barras mensais | Quando se concentram as publicações? | Distribuição por data de publicação; meses sem registros ficam visíveis, sem inferir inatividade |
-| Barras por rede | Onde se concentram as visualizações informadas? | Concentração entre canais, com indisponibilidade explicitada |
-| Barras por cidade citada | Que lugares aparecem nos textos? | Comparação de menções, com total não identificado e sem confundir menção com atuação |
-| Destaque e lista paginada | Quais publicações explicam esses números? | Maior valor informado, links válidos, texto original, métricas e linha de origem para auditoria |
-| Notícias | O que foi selecionado para acompanhar o programa? | Seis publicações da aba própria, em cinco conteúdos após agrupar textos idênticos na mesma data, com excertos da descrição; destaque padrão é o mais recente; todas as origens são preservadas |
-
-Filtros do painel: mês, rede, cidade citada e proposta. Filtros de notícias independentes: busca e rede, com ordenação cronológica. Opções e agregações vêm dos dados. A interface apresenta estado vazio, ausência de métrica e ação de limpar filtros. Sem gráficos decorativos, mapa fictício, estimativa de alcance ou taxa sem denominador adequado.
-
-## Adaptação visual e arquitetura decididas antes da implementação
-
-O SVG completo (1440 × 1780) foi interpretado e renderizado. Paleta predominante: #092E36, #CADBDE, #EEF7F9, #F2F9FA, branco e acentos #00FFBB / #35CDA4. Referência de composição: cabeçalho escuro, navegação horizontal, cards compactos, divisórias finas e bastante respiro. Os caracteres estão convertidos em contornos; a família tipográfica exata não é recuperável de atributos de texto. Usamos Segoe UI e fontes de sistema, sem dependência de rede. Textos, números, gráficos, imagens e assinaturas do relatório de referência não são reutilizados.
-
-Arquitetura: XLSX original → importador Python com leitura tipada → JSON normalizado e relatório de qualidade → métricas JavaScript puras → componentes de gráficos/listas → páginas. HTML/CSS e ES modules, sem framework ou dependências de navegador, são adequados ao volume e simplificam manutenção. Node.js fornece servidor local, testes e build estático; Python/openpyxl é necessário somente para atualizar a planilha. Notícias editoriais opcionais ficam em JSON separado. README, testes e contrato documentam a atualização.
+- Fonte atual: `Z:\Fale Conosco\Camara_Pelo_Brasil.xlsx`; SHA-256 `8c6deaae3c3d36f24f3b025b578d2ffda32cab724e4aedb51a2823de8db618c4`.
+- Fonte anterior: SHA-256 `c8836be118472026285f44de007e2fae9764c65f69006fcc98b7777d3baacd0d`.
+- Período das publicações: 30/09/2025 a 06/07/2026.
+- Cada registro conserva aba, linha, identidade, descrição integral, primeira evidência e demais menções.
+- O arquivo `tests/fixtures/geography-review.json` registra as 217 expectativas revisadas por assinatura do texto; os testes conferem as 270 postagens.
+- Reconciliação independente: todos os textos e as quatro métricas comparados linha a linha com o XLSX; assinatura da cópia local conferida.
+- Verificação de contagem: a soma das postagens por UF corresponde às postagens com UF, sem duplicação entre estados.
+- Cadastro geográfico: [Vitória/ES — IBGE](https://www.ibge.gov.br/cidades-e-estados/es/vitoria.html), [São Luís/MA — IBGE](https://www.ibge.gov.br/cidades-e-estados/ma/sao-luis) e [Porto União/SC — mapa municipal IBGE](https://geoftp.ibge.gov.br/cartas_e_mapas/mapas_municipais/colecao_de_mapas_municipais/2022/SC/porto_uniao/A0_4213609_MM.pdf).

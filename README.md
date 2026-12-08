@@ -14,7 +14,7 @@ O mapa usa a malha das 27 UFs do IBGE e acompanha os filtros do painel. Tons mai
 
 Clique ou toque em uma UF (ou pressione Enter com o estado em foco) para exibir no ranking apenas as publicações daquele estado, mantendo os filtros de período, rede, cidade e proposta. O estado permanece selecionado enquanto esses filtros mudam. Para voltar ao ranking geral da seleção, clique novamente na UF, use Escape no mapa ou remova a indicação do estado no ranking.
 
-As UFs vêm das cidades reconhecidas nos textos. Uma postagem conta uma vez em cada UF citada, mesmo quando menciona várias cidades do mesmo estado. Postagens sem cidade identificada ficam fora do mapa. Estados sem postagens, métricas ausentes e engajamento zero têm tratamentos distintos. A fonte geográfica e a geração do SVG estão em [data/geography/README.md](data/geography/README.md).
+Cada postagem conta em uma única UF: a primeira referência geográfica da descrição, seja estado, sigla ou cidade convertida em UF. Partidos e UFs de deputados são ignorados. Sem referência suficiente, a UF fica em branco e a postagem fica fora do mapa. A UF e o trecho usado na classificação aparecem no detalhe e no CSV exportado. A auditoria integral é regenerada em `data/geography-audit.csv`. Estados sem postagens, métricas ausentes e engajamento zero têm tratamentos distintos. A fonte geográfica e a geração do SVG estão em [data/geography/README.md](data/geography/README.md).
 
 ## Executar no VS Code
 
@@ -102,8 +102,8 @@ python -m pip install -r requirements.txt
 No Windows, se o executável for `py`, use `py -3 -m pip install -r requirements.txt`. Em Linux/macOS, geralmente é `python3`. Uma opção é instalar em ambiente virtual; se usar um, ative-o antes de executar a importação e defina `PYTHON` para seu executável quando necessário.
 
 1. Guarde um backup da fonte anterior.
-2. Substitua `data/source/Camara_Pelo_Brasil.xlsx` pelo novo arquivo. **Não altere a estrutura só para atender ao painel.** Se o nome ou as abas mudarem por decisão da equipe, ajuste `data/config/source.json`.
-3. Mantenha as abas `Base` e `Notícia Programa`, cabeçalhos na linha 1 e registros a partir da linha 2. As dez colunas obrigatórias são:
+2. Substitua `data/source/Camara_Pelo_Brasil.xlsx` pelo novo arquivo. **Não altere a estrutura só para atender ao painel.** Se o caminho do arquivo mudar, ajuste a configuração da fonte. O vínculo com o relatório segue a posição das abas do Excel, independentemente de seus nomes.
+3. A **primeira aba do Excel** alimenta **Do Programa** e a **segunda** alimenta **Sobre o Programa**. Atualmente elas se chamam `Base` e `Notícia Programa`. Renomear uma aba não muda seu destino; reordená-las muda o destino. Abas posteriores não alimentam o relatório. Mantenha cabeçalhos na linha 1 e registros a partir da linha 2. As dez colunas obrigatórias são:
 
 ```text
 Data | Rede | Rede Local Post | Post - Descrição | Post - Link | Proposta |
@@ -130,14 +130,14 @@ $env:PYTHON = 'C:\caminho\para\python.exe'
 npm run data:update
 ```
 
-Para expandir o reconhecimento de cidades, revise `data/config/places.json`, acrescente somente nomes e aliases inequívocos e execute a importação novamente. Não use UF de parlamentares como local do evento. Esse dicionário não é um cadastro de presença do programa.
+O classificador em `scripts/geography.py` reconhece as 27 UFs e ordena as referências pela posição no texto. Para expandir o reconhecimento de cidades, revise `data/config/places.json`, acrescente somente nomes e aliases inequívocos e execute a importação novamente. Não use UF de parlamentares como local do evento. Esse dicionário não é um cadastro de presença do programa.
 
 ## As duas visões do Programa
 
-- **Do Programa** usa exclusivamente as linhas da aba `Base`: publicações produzidas diretamente no âmbito do Câmara pelo Brasil. Inclui indicadores, distribuição mensal e por rede, mapa por UF, ranking geográfico e exploração das publicações.
-- **Sobre o Programa** usa exclusivamente as linhas da aba `Notícia Programa`: postagens indiretas que citam, comentam ou repercutem o Programa. Apresenta um panorama mais simples com os mesmos três indicadores, distribuição mensal, interações por rede e lista ordenada por engajamento.
+- **Do Programa** usa exclusivamente as linhas da primeira aba do Excel (atualmente `Base`): publicações produzidas diretamente no âmbito do Câmara pelo Brasil. Inclui indicadores, distribuição mensal e por rede, mapa por UF, ranking geográfico e exploração das publicações.
+- **Sobre o Programa** usa exclusivamente as linhas da segunda aba do Excel (atualmente `Notícia Programa`): postagens indiretas que citam, comentam ou repercutem o Programa. Apresenta um panorama mais simples com os mesmos três indicadores, distribuição mensal, interações por rede e lista ordenada por engajamento.
 
-A classificação vem da aba da planilha. Cada linha é uma publicação; textos iguais e redes diferentes não reduzem sua contagem. As duas visões aplicam as mesmas fórmulas e mantêm filtros independentes de período, rede, cidade e proposta. A busca da segunda aba também filtra seus indicadores e gráficos. Trocar de aba preserva a seleção de cada visão.
+A classificação entre as visões vem da posição da aba da planilha. As duas abas usam o mesmo critério geográfico: primeira referência válida, sem partidos ou UFs de deputados, e UF em branco quando não identificada. Cada linha é uma publicação; textos iguais e redes diferentes não reduzem sua contagem. As duas visões aplicam as mesmas fórmulas e mantêm filtros independentes de período, rede, cidade e proposta. A busca da segunda aba também filtra seus indicadores e gráficos. Trocar de aba preserva a seleção de cada visão.
 
 Publicações são contagens de registros; visualizações somam valores informados; interações somam curtidas, comentários e compartilhamentos conhecidos. Ausências permanecem ausências, e zero informado continua sendo zero. Os gráficos mensais e de redes mantêm os demais filtros para permitir comparação. Os períodos disponíveis são calculados a partir dos registros de cada visão.
 
@@ -170,4 +170,4 @@ O teste com totais históricos da primeira entrega só é aplicado quando a assi
 
 Manutenção sugerida: versionar o projeto, revisar o relatório de qualidade em toda atualização, testar seleção vazia e dados ausentes, conferir desktop/celular e manter as duas abas. O código escapa textos de origem, admite somente links HTTP(S) e protege a exportação CSV contra interpretação de textos como fórmulas. A disponibilidade externa dos links não é monitorada.
 
-Os números da entrega inicial, as ressalvas de geografia, propostas e datas, e a função de cada gráfico estão em [Análise dos dados](docs/ANALISE_DOS_DADOS.md). As evidências de execução estão em [Validação](docs/VALIDACAO.md).
+Os resultados da revisão de 08/12/2026, as correções por UF e os casos em branco estão em [Análise dos dados](docs/ANALISE_DOS_DADOS.md). As evidências de execução estão em [Validação](docs/VALIDACAO.md).

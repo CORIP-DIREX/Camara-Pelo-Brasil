@@ -53,7 +53,7 @@ test('mapa e ranking compartilham um único quadro, com legenda abaixo de ambos 
 });
 
 test('selecionar Amazonas restringe o ranking às postagens daquela UF',()=>{
-  const expected=data.records.filter(record=>record.places.some(place=>place.uf==='AM'));
+  const expected=recordsInState(data.records,'AM');
   const ranked=mostEngagedPosts(expected);
   const html=engagementRanking(data.records,{uf:'AM'});
   assert.ok(expected.length>0);
@@ -66,7 +66,7 @@ test('selecionar Amazonas restringe o ranking às postagens daquela UF',()=>{
 test('o filtro de UF não duplica publicações e não inclui posts de outros estados ou sem cidade',()=>{
   const rows=[row('am',{places:[{uf:'AM'},{uf:'AM'},{uf:'PA'}],likes:5}),row('rs',{places:[{uf:'RS'}],likes:999}),row('unknown',{likes:1000})];
   assert.deepEqual(recordsInState(rows,'AM').map(post=>post.id),['am']);
-  assert.deepEqual(recordsInState(rows,'PA').map(post=>post.id),['am']);
+  assert.deepEqual(recordsInState(rows,'PA').map(post=>post.id),[]);
   const html=engagementRanking(rows,{uf:'AM'});
   assert.equal((html.match(/class="engagement-card"/g)||[]).length,1);
   assert.ok(html.includes('data-post="am"'));
@@ -75,9 +75,9 @@ test('o filtro de UF não duplica publicações e não inclui posts de outros es
 });
 
 test('a UF selecionada é preservada ao atualizar os demais filtros e uma UF vazia não usa o ranking geral',()=>{
-  const sample=data.records.find(record=>record.places.some(place=>place.uf==='AM'));
+  const sample=recordsInState(data.records,'AM')[0];
   const filters={...EMPTY_FILTERS,network:[sample.network],period:[sample.date.slice(0,7)]};
-  const rows=filterRecords(data.records,filters),expected=rows.filter(record=>record.places.some(place=>place.uf==='AM'));
+  const rows=filterRecords(data.records,filters),expected=recordsInState(rows,'AM');
   const html=renderDashboard(data,{filters,page:1,order:'date',mapUf:'AM'});
   const ranking=html.slice(html.indexOf('<aside class="territory-sidebar"'),html.indexOf('</aside>'));
   assert.ok(html.includes('data-pinned="AM"'));

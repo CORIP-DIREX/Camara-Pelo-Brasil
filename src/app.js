@@ -87,7 +87,7 @@ function switchTab(tab) {
 }
 function downloadSelection(scope='direct') {
   const rows=selectedRecords(scope);
-  const lines=[['Visão','Data','Rede','Formato','Descrição','Link','Proposta','Visualizações','Curtidas','Comentários','Compartilhamentos','Interações informadas','Cidades citadas','Aba de origem','Linha de origem'],...rows.map(r=>[scope==='indirect'?'Sobre o Programa':'Do Programa',r.date,r.network,r.format,r.description,r.url,r.proposal,r.views,r.likes,r.comments,r.shares,postEngagement(r),r.places.map(p=>p.city+'/'+p.uf).join(' | '),r.sourceSheet,r.sourceRow])];
+  const lines=[['Visão','Data','Rede','Formato','Descrição','Link','Proposta','Visualizações','Curtidas','Comentários','Compartilhamentos','Interações informadas','Cidades citadas','UF atribuída','Primeira referência geográfica','Aba de origem','Linha de origem'],...rows.map(r=>[scope==='indirect'?'Sobre o Programa':'Do Programa',r.date,r.network,r.format,r.description,r.url,r.proposal,r.views,r.likes,r.comments,r.shares,postEngagement(r),r.places.map(p=>p.city+'/'+p.uf).join(' | '),r.geography?.uf,r.geography?.evidence?.text,r.sourceSheet,r.sourceRow])];
   const blob=new Blob(['\ufeff'+lines.map(row=>row.map(csvValue).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download=`camara-pelo-brasil-${scope==='indirect'?'sobre-o-programa':'do-programa'}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
