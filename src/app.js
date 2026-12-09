@@ -9,6 +9,7 @@ import {engagementRanking} from './components/engagement-ranking.js';
 import {showPost,showMethodology,showSummary} from './components/modal.js';
 import {initSelects,closeSelects} from './components/select.js';
 import {initMaps} from './charts/brazil-map.js';
+import {setTheme,syncThemeButtons} from './components/theme.js';
 import {dateRange,escape as e,csvValue,number as n} from './utils/format.js';
 const state={filters:{...EMPTY_FILTERS},page:1,order:'date',mapUf:''};
 const newsState={filters:{...EMPTY_FILTERS},search:'',page:1,order:'engagement'};
@@ -30,6 +31,7 @@ function updateDock() {
   document.querySelector('#dock-filters').hidden=!filtersExpanded;
   document.querySelector('#analytics-filters').hidden=isNews;
   document.querySelector('#news-filters').hidden=!isNews;
+  syncThemeButtons();
 }
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dock.getBoundingClientRect().height+'px')).observe(dock);
 function renderAnalytics(restoreId,refreshControls=true) {
@@ -118,6 +120,7 @@ document.addEventListener('click',event=>{
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)center.animate?.([{opacity:.65,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;updateDock();resetFilterScroll();}
+  if(target.hasAttribute('data-theme-toggle'))setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
   if(target.hasAttribute('data-proposals-only'))applyFilter('onlyProposals',target.getAttribute('aria-pressed')==='true'?[]:['yes'],target.id,true,scope);
   if(target.dataset.scrollTo){
     const section=document.getElementById(target.dataset.scrollTo);

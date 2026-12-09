@@ -1,7 +1,7 @@
 import {overview,byFormat,monthlyViews,filterValues} from '../data/metrics.js';
 import {number as n,percent,escape as e,month,fullMonth} from '../utils/format.js';
 
-const colors=['#147763','#529ac2','#d5a047'];
+const colors=['var(--chart-green)','var(--chart-blue)','var(--chart-amber)'];
 function donutSector(start,end) {
   const point=(percent,radius)=>{const angle=percent*Math.PI/50-Math.PI/2;return `${50+Math.cos(angle)*radius},${50+Math.sin(angle)*radius}`;};
   const pieces=[];

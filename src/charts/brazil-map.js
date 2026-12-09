@@ -3,9 +3,9 @@ import {byState} from '../data/metrics.js';
 import {escape as e,number as n} from '../utils/format.js';
 import {scaledPixels} from '../utils/layout.js';
 
-export const engagementColors=['#d5eae3','#a4cdbc','#6eaf92','#368160','#075438'];
+export const engagementColors=['var(--map-1)','var(--map-2)','var(--map-3)','var(--map-4)','var(--map-5)'];
 export function stateFill(item,max) {
-  if(!item?.count)return '#e8eef0';
+  if(!item?.count)return 'var(--map-empty)';
   if(item.engagement===null)return 'url(#map-missing-metrics)';
   return engagementColors[max>0?Math.min(4,Math.floor(item.engagement/max*5)):0];
 }
@@ -23,7 +23,7 @@ export function mapParts(records,{selectedUf=''}={}) {
     const item=lookup.get(state.uf)||{count:0,engagement:null,complete:0};
     const fill=stateFill(item,max),offset=offsets[state.uf];
     const [x,y]=offset?[state.x+offset[0],state.y+offset[1]]:[state.x,state.y];
-    const labelColor=!offset&&engagementColors.indexOf(fill)>=3?'#fff':'#264c55';
+    const labelColor=!offset&&engagementColors.indexOf(fill)>=3?'var(--map-label-strong)':'var(--map-label)';
     const label=`${state.name} (${state.uf}): ${n(item.count)} postagens; ${item.count?n(item.engagement)+' interações informadas':'sem postagens identificadas'}.`;
     return `<g class="map-state${selected?' is-selected':''}" data-map-uf="${state.uf}" tabindex="${selectedUf?selected?'0':'-1':index===0?'0':'-1'}" role="button" aria-pressed="${selected}" aria-label="${e(label)}"><path class="map-state-shape" d="${state.d}" fill="${fill}" fill-rule="evenodd"/>${state.uf==='DF'?`<circle class="map-df-marker" cx="${state.x}" cy="${state.y}" r="5.5" fill="${fill}"/>`:''}${offset?`<path class="map-label-line" d="M${state.x},${state.y}L${x-9},${y}"/>`:''}<text class="map-state-label" x="${x}" y="${y}" fill="${labelColor}" text-anchor="middle" dominant-baseline="central">${state.uf}</text></g>`;
   }).join('');
@@ -31,7 +31,7 @@ export function mapParts(records,{selectedUf=''}={}) {
     const item=lookup.get(state.uf)||{count:0,engagement:null,complete:0};
     return `<template data-map-detail="${state.uf}">${details(state,item)}</template><template data-map-tooltip="${state.uf}">${details(state,item,true)}</template>`;
   }).join('');
-  const canvas=`<div class="map-canvas"><svg class="brazil-map" viewBox="0 0 ${width+50} ${height}" role="group" aria-labelledby="brazil-map-title brazil-map-description"><title id="brazil-map-title">Mapa do engajamento por unidade da federação</title><desc id="brazil-map-description">Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou use as setas do teclado para consultar postagens e engajamento. Toque para fixar um estado.</desc><defs><pattern id="map-missing-metrics" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f4f1e6"/><path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="#b8b7a6" stroke-width="1.5"/></pattern></defs>${shapes}</svg><div class="map-tooltip" role="tooltip" hidden></div></div>`;
+  const canvas=`<div class="map-canvas"><svg class="brazil-map" viewBox="0 0 ${width+50} ${height}" role="group" aria-labelledby="brazil-map-title brazil-map-description"><title id="brazil-map-title">Mapa do engajamento por unidade da federação</title><desc id="brazil-map-description">Tons mais escuros indicam um total maior de curtidas, comentários e compartilhamentos informados. Passe o mouse ou use as setas do teclado para consultar postagens e engajamento. Toque para fixar um estado.</desc><defs><pattern id="map-missing-metrics" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--map-pattern-bg)"/><path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="var(--map-pattern-line)" stroke-width="1.5"/></pattern></defs>${shapes}</svg><div class="map-tooltip" role="tooltip" hidden></div></div>`;
   const legend=`<div class="map-legend"><div class="map-scale"><span>Engajamento informado</span>${max>0?`<div class="map-scale-bar" aria-label="Escala de zero a ${n(max)} interações">${engagementColors.map(color=>`<i style="background:${color}"></i>`).join('')}</div><div class="map-scale-values"><span>0</span><span>${n(max)} interações</span></div>`:`<p>${items.some(item=>item.engagement===0)?'Engajamento informado: 0.':'Sem valores de engajamento informados nesta seleção.'}</p>`}</div><div class="map-legend-missing"><span><i class="no-state-posts"></i>Sem postagens identificadas</span>${items.some(item=>item.engagement===null)?'<span><i class="no-state-metrics"></i>Engajamento não informado</span>':''}</div></div>`;
   const selected=brazilStates.find(state=>state.uf===selectedUf);
   const readout=`<div class="map-readout" aria-live="polite" aria-atomic="true">${selected?details(selected,lookup.get(selectedUf)||{count:0,engagement:null,complete:0}):'<p class="map-idle"><strong>Explore os estados</strong>Passe o mouse ou use as setas para consultar. Clique, toque ou pressione Enter para filtrar o ranking.</p>'}</div>`;
