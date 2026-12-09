@@ -115,6 +115,7 @@ document.addEventListener('click',event=>{
     const center=panel.querySelector('[data-donut-center]');
     center.querySelector('strong').textContent=target.dataset.compositionPercent;
     center.querySelector('span').textContent=target.dataset.compositionLabel.toLowerCase();
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)center.animate?.([{opacity:.65,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;updateDock();resetFilterScroll();}
   if(target.hasAttribute('data-proposals-only'))applyFilter('onlyProposals',target.getAttribute('aria-pressed')==='true'?[]:['yes'],target.id,true,scope);
