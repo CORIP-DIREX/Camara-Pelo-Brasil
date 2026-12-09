@@ -22,11 +22,13 @@ export function renderNews(news,state) {
   const rows=selectNews(news,state).records;
   if(!rows.length)return `<div class="empty-state">${icon('search')}<h3>Nenhuma publicação indireta nesta seleção</h3><p>Experimente outra busca ou remova um dos filtros.</p><button class="button primary-button" id="reset-news">Limpar busca e filtros</button></div>`;
   const stats=overview(rows),range=dateExtent(news),filters=state.filters||{};
-  const series=monthSeries(selectNews(news,{...state,filters:{...filters,period:[]}}).records,range.start,range.end);
+  const periodComparison=selectNews(news,{...state,filters:{...filters,period:[]}}).records;
+  const formatComparison=selectNews(news,{...state,filters:{...filters,format:[]}}).records;
+  const series=monthSeries(periodComparison,range.start,range.end);
   const comparison=byNetwork(selectNews(news,{...state,filters:{...filters,network:[]}}).records,'interactions');
   return `${statCards(stats,{scope:'indirect'})}
     <p class="metric-note">${icon('info')} Interações = curtidas + comentários + compartilhamentos. Dados ausentes não viram zero.</p>
-    ${analyticsGrid({rows,series,comparison,filters,scope:'indirect'})}
+    ${analyticsGrid({rows,series,comparison,periodComparison,formatComparison,filters,scope:'indirect'})}
     <section class="panel publications-panel mentions-publications"><div class="list-heading"><div><span class="eyebrow">Por trás da repercussão</span><h3>Quais postagens geraram mais engajamento?</h3><p>Abra uma publicação para consultar o texto, as métricas e a fonte original.</p></div><div class="list-actions">${selectField({id:'news-order',label:'Ordenar por',options:[['engagement','Mais engajamento'],['date','Mais recentes'],['views','Mais visualizações']],value:state.order||'engagement',cls:'sort-label'})}<button class="button subtle" id="news-download-csv">${icon('download')}Baixar seleção</button></div></div>${postList(rows,state.page||1,5,{scope:'indirect',metric:'interactions'})}</section>
     <div class="data-transparency">${icon('info')}<div><strong>Uma leitura própria da repercussão</strong><p>Os indicadores desta aba usam somente as publicações sobre o Programa. As postagens diretas têm seus indicadores na aba Do Programa.</p></div><button class="text-button" data-methodology>Entenda os dados</button></div>`;
 }

@@ -1,5 +1,5 @@
 import {loadData} from './services/data.js';
-import {EMPTY_FILTERS,filterRecords,filterValues,toggleFilterValue,dateExtent,postEngagement} from './data/metrics.js';
+import {EMPTY_FILTERS,UNKNOWN,filterRecords,filterValues,toggleFilterValue,dateExtent,postEngagement} from './data/metrics.js';
 import {selectNews} from './data/news.js';
 import {renderDashboard} from './pages/dashboard.js';
 import {newsControls,newsFilterBar,renderNews} from './pages/news.js';
@@ -19,7 +19,7 @@ initSelects();
 initMaps();
 const analytics=document.querySelector('#analytics-panel'),news=document.querySelector('#news-panel');
 const dock=document.querySelector('#dashboard-dock');
-const resetFilterScroll=initScrollFilters({dock,isExpanded:()=>filtersExpanded,collapse:()=>{closeSelects();filtersExpanded=false;updateDock();}});
+const resetFilterScroll=initScrollFilters({dock,isExpanded:()=>filtersExpanded,collapse:()=>{closeSelects();filtersExpanded=false;updateDock();},expand:()=>{filtersExpanded=true;updateDock();}});
 function updateDock() {
   const isNews=analytics.hidden;
   const count=Object.values((isNews?newsState:state).filters).reduce((sum,value)=>sum+filterValues(value).length,0)+(isNews?Number(Boolean(newsState.search)):0);
@@ -62,7 +62,10 @@ function announceSelection(scope='direct') {
 function applyFilter(key,value,restoreId,refreshControls=true,scope='direct') {
   const current=scope==='indirect'?newsState:state;
   if(!Object.hasOwn(current.filters,key))return;
-  current.filters[key]=filterValues(value);current.page=1;
+  const selected=filterValues(value);
+  if(key==='onlyProposals'&&selected.length)current.filters.proposal=filterValues(current.filters.proposal).filter(item=>item!==UNKNOWN);
+  if(key==='proposal'&&selected.includes(UNKNOWN)){current.filters.onlyProposals=[];refreshControls=true;}
+  current.filters[key]=selected;current.page=1;
   if(scope==='indirect'){renderNewsControls(refreshControls);refreshNews(refreshControls?(restoreId||'news-filter-'+key+'-trigger'):null);}
   else renderAnalytics(refreshControls?(restoreId||'filter-'+key+'-trigger'):null,refreshControls);
   announceSelection(scope);
@@ -103,10 +106,18 @@ document.addEventListener('map-selection-change',event=>{
   root.querySelector('.territory-sidebar').innerHTML=engagementRanking(filterRecords(data.records,state.filters),{embedded:true,uf:state.mapUf});
 });
 document.addEventListener('click',event=>{
-  const target=event.target.closest('button');
+  const target=event.target.closest('button,[role="button"][data-chart-filter],[role="button"][data-composition-metric]');
   if(!target||!data)return;
   const scope=scopeFor(target),current=scope==='indirect'?newsState:state;
-  if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;resetFilterScroll();updateDock();}
+  if(target.hasAttribute('data-composition-metric')) {
+    const panel=target.closest('.composition-panel');
+    for(const choice of panel.querySelectorAll('[data-composition-metric]'))choice.setAttribute('aria-pressed',String(choice.dataset.compositionLabel===target.dataset.compositionLabel));
+    const center=panel.querySelector('[data-donut-center]');
+    center.querySelector('strong').textContent=target.dataset.compositionPercent;
+    center.querySelector('span').textContent=target.dataset.compositionLabel.toLowerCase();
+  }
+  if(target.id==='toggle-filters'){closeSelects();filtersExpanded=!filtersExpanded;updateDock();resetFilterScroll();}
+  if(target.hasAttribute('data-proposals-only'))applyFilter('onlyProposals',target.getAttribute('aria-pressed')==='true'?[]:['yes'],target.id,true,scope);
   if(target.dataset.scrollTo){
     const section=document.getElementById(target.dataset.scrollTo);
     closeSelects();filtersExpanded=false;updateDock();
@@ -132,6 +143,10 @@ document.addEventListener('click',event=>{
   if(target.id==='download-csv'||target.id==='news-download-csv') downloadSelection(scope);
   if(target.id==='news-next-page'||target.id==='news-previous-page') {newsState.page+=target.id==='news-next-page'?1:-1;refreshNews();news.querySelector('.publications-panel').scrollIntoView({block:'start'});}
   if(target.id==='reset-news'||target.id==='news-reset-filters') {Object.assign(newsState,{search:'',filters:{...EMPTY_FILTERS},page:1});document.querySelector('#news-search').value='';renderNewsControls();refreshNews();document.querySelector(target.id==='reset-news'?'#news-search':'#news-filter-period-trigger').focus({preventScroll:true});announceSelection('indirect');}
+});
+document.addEventListener('keydown',event=>{
+  const point=event.target.closest('[role="button"][data-chart-filter],[role="button"][data-composition-metric]');
+  if(point&&['Enter',' '].includes(event.key)){event.preventDefault();point.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
 });
 document.addEventListener('change',event=>{
   if(!data)return;

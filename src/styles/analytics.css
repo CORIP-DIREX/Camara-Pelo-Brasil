@@ -30,18 +30,23 @@
   .insight-foot>.text-button{min-height:1.75rem;color:#12634e;font-size:.75rem}
   .chart-context{font-size:.6875rem;color:var(--muted)}.chart-context summary,.chart-data summary{cursor:pointer;color:#315e52;min-height:1.75rem;align-content:center}
   .chart-context[open]{flex-basis:100%}.chart-context p{margin-top:.5rem}
-  .interaction-donut{display:grid;place-items:center;flex-shrink:0;width:9rem;aspect-ratio:1;margin:0 auto 1rem;border-radius:50%;background:var(--donut-fill);print-color-adjust:exact}
+  .interaction-donut{position:relative;display:grid;place-items:center;flex-shrink:0;width:9rem;aspect-ratio:1;margin:0 auto 1rem;border-radius:50%;background:var(--donut-fill);print-color-adjust:exact}
+  .interaction-donut svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .donut-sector{cursor:pointer}.donut-sector path{fill:transparent;pointer-events:all}
+  .donut-sector:hover path,.donut-sector:focus-visible path,.donut-sector[aria-pressed=true]:focus-visible path{stroke:#082f38;stroke-width:1.5}
   .interaction-donut>div{display:flex;flex-direction:column;align-items:center;justify-content:center;width:73%;height:73%;border-radius:50%;background:var(--surface)}
   .interaction-donut strong{font-size:1.6rem;letter-spacing:-.04em}.interaction-donut span{font-size:.6875rem;color:var(--muted);max-width:90%;text-align:center}
   .composition-legend{display:grid;gap:.6rem;margin-bottom:.875rem}
-  .composition-legend>div{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;align-items:baseline}
-  .composition-legend dt{display:flex;align-items:center;gap:.4rem;overflow-wrap:anywhere}
+  .composition-choice{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;align-items:baseline;width:100%;padding:.1rem .2rem;border:1px solid transparent;border-radius:.35rem;text-align:left}
+  .composition-choice:hover,.composition-choice[aria-pressed=true]{background:#eaf3ee;border-color:#cde1d5}
+  .composition-choice>span{display:flex;align-items:center;gap:.4rem;overflow-wrap:anywhere}
   .composition-legend i{display:block;width:.5rem;height:.5rem;border-radius:50%;flex-shrink:0}
-  .composition-legend dd{white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+  .composition-choice strong{white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
   .composition-legend small{font-size:.625rem;color:var(--muted);font-weight:400;margin-left:.4rem}
   .format-chart{list-style:none;padding:0;display:grid;gap:1.25rem;margin:1rem 0 1.25rem}
-  .format-chart li>div{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;font-size:.8125rem;margin-bottom:.5rem}
-  .format-chart li>div>span{overflow-wrap:anywhere}.format-chart strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .format-choice{display:block;width:100%;padding:.2rem .3rem;border-radius:.35rem}
+  .format-heading{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;font-size:.8125rem;margin-bottom:.5rem}
+  .format-heading>span{overflow-wrap:anywhere}.format-chart strong{white-space:nowrap;font-variant-numeric:tabular-nums}
   .format-chart small{font-weight:400;color:var(--muted);font-size:.6875rem}
   .format-track{display:block;height:.65rem;border-radius:.25rem;background:#e8efec;overflow:hidden}.format-track i{display:block;height:100%;border-radius:.25rem;print-color-adjust:exact}
   .insight-caption{font-size:.6875rem;line-height:1.5;margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
@@ -49,6 +54,7 @@
   .trend-gridline{stroke:#e2eae7;stroke-width:1;stroke-dasharray:4 5}.trend-axis{fill:#536e70;font-size:12px;font-family:inherit}.trend-axis-year{font-size:10px;fill:#67838a}
   .trend-area{fill:#529ac21a}.trend-line{fill:none;stroke:#397d9e;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
   .trend-dot{fill:#397d9e;stroke:white;stroke-width:2;vector-effect:non-scaling-stroke}
+  .trend-hit{fill:transparent;pointer-events:all}.trend-point{cursor:pointer}.trend-point:hover .trend-dot,.trend-point[aria-pressed=true] .trend-dot,.trend-point:focus-visible .trend-dot{fill:#0a665e;stroke:#0a665e;stroke-width:4}
   .chart-data{border-top:1px solid var(--line);padding-top:.5rem;font-size:.75rem;color:var(--muted);margin-top:auto}
   .chart-data p{font-size:.6875rem;line-height:1.6;margin-top:.75rem}
   .chart-table-scroll{overflow-x:auto}.chart-data table{width:100%;border-collapse:collapse;font-size:.6875rem;margin-top:.75rem}
@@ -97,7 +103,7 @@
     .analytics-grid .interaction-donut{width:7.5rem;margin-bottom:.55rem}
     .analytics-grid .composition-legend{gap:.3rem;margin-bottom:.5rem}
     .analytics-grid .format-chart{gap:.7rem;margin:.5rem 0 .7rem}
-    .analytics-grid .format-chart li>div{margin-bottom:.3rem}
+    .analytics-grid .format-heading{margin-bottom:.3rem}
     .analytics-grid .format-track{height:.5rem}
     .analytics-grid .views-trend{min-height:0;margin:.1rem 0 .35rem}
   }

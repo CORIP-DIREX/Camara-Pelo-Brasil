@@ -26,6 +26,8 @@ test('cada publicação entra em um formato, incluindo formato ausente',()=>{
 test('rosca distingue soma parcial, zero e ausência, sem inventar percentuais',()=>{
   const partial=interactionPanel([row('2026-01-01',{likes:30,comments:10})]);
   assert.match(partial,/>75%<\/strong>/);assert.match(partial,/Soma parcial/);
+  assert.equal((partial.match(/class="donut-sector"/g)||[]).length,2);
+  assert.match(partial,/data-composition-label="Curtidas"/);
   const empty=interactionPanel([row('2026-01-01')]),zero=interactionPanel([row('2026-01-01',{likes:0,comments:0,shares:0})]);
   assert.ok(empty.includes('Sem dados'));assert.ok(!empty.includes('conic-gradient'));
   assert.ok(zero.includes('<strong>0</strong>'));assert.ok(!zero.includes('Soma parcial'));
@@ -46,11 +48,13 @@ test('os novos gráficos das duas abas refletem apenas a seleção, conciliando 
     const rows=filterRecords(records,filters),stats=overview(rows),state={filters,page:1,order:'date',search:''};
     const html=scope==='direct'?renderDashboard(data,state):renderNews(data.news,state);
     assert.ok(html.includes(interactionPanel(rows,{scope})));
-    assert.ok(html.includes(formatPanel(rows)));
+    const formatComparison=filterRecords(records,{...filters,format:[]});
+    const periodComparison=filterRecords(records,{...filters,period:[]});
     const range=scope==='direct'?{start:data.meta.dateStart,end:data.meta.dateEnd}:dateExtent(data.news);
-    const months=monthSeries(filterRecords(records,{...filters,period:[]}),range.start,range.end).map(item=>item.key);
-    assert.deepEqual(monthlyViews(rows,range).map(item=>item.key),months);
-    assert.ok(html.includes(viewsPanel(rows,{range})));
+    const months=monthSeries(periodComparison,range.start,range.end).map(item=>item.key);
+    assert.deepEqual(monthlyViews(periodComparison,range).map(item=>item.key),months);
+    assert.ok(html.includes(formatPanel(rows,{comparisonRows:formatComparison,selectedFormat:filters.format,scope})));
+    assert.ok(html.includes(viewsPanel(rows,{comparisonRows:periodComparison,selectedPeriod:filters.period,scope,range:{start:months[0],end:months.at(-1)}})));
     assert.equal(monthlyViews(rows).reduce((sum,item)=>sum+(item.value??0),0),stats.views.value??0);
     assert.equal(byFormat(rows).reduce((sum,item)=>sum+item.count,0),stats.count);
   }
